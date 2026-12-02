@@ -118,6 +118,35 @@ return {
 			speed = 0.08
 		},
 		
+		handicapidleright = {
+            frames = {{0,15}}
+        },
+		handicapidleleft = {
+			frames = {{5,15}}
+		},
+		handicapidledown = {
+			frames = {{10,14}}
+		},
+		handicapidleup = {
+			frames = {{10,15}}
+		},
+		handicapwalkright = {
+			frames = {{1,15},{2,15},{3,15},{4,15}},
+			speed = 0.2
+		},
+		handicapwalkleft = {
+			frames = {{6,15},{7,15},{8,15},{9,15}},
+			speed = 0.2
+		},
+		handicapwalkdown = {
+			frames = {{11,14},{12,14},{13,14},{14,14}},
+			speed = 0.2
+		},
+		handicapwalkup = {
+			frames = {{11,15},{12,15},{13,15},{14,15}},
+			speed = 0.2
+		},
+		
 		stepback = {
 		    frames = {{0,2},{1,2},{0,2},{5,2}},
 			speed = 0.5
@@ -423,6 +452,9 @@ return {
 		},
 		sit_questionmark_cane = {
 			frames = {{7,14}}
+		},
+		sit_lookdown = {
+			frames = {{8,14}}
 		},
 		
 		younghug1 = {

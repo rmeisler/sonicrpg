@@ -73,7 +73,9 @@ end
 function SpriteNode:trySetAnimation(name)
 	if self.animationOverrideStack[name] or self.animations[name] then
 		self:setAnimation(name)
+		return true
 	end
+	return false
 end
 
 function SpriteNode:pushOverride(name, overrideName)

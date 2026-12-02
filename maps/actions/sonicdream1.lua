@@ -154,7 +154,7 @@ return function(scene, hint)
 					Wait(2.7),
 					PlayAudio("sfx", "battlestart", 1, true),
 					Do(function()
-						scene:changeScene{map="sonicshut_scrapheap", hint="scrapheap", fadeOutSpeed=2, fadeInSpeed=2, fadeOutMusic=true}
+						scene:changeScene{map="sonicshut_scrapheap", hint="intro", fadeOutSpeed=2, fadeInSpeed=2, fadeOutMusic=true}
 					end)
 				}
 			}

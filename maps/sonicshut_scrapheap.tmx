@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="46">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="52">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/sonicshut_scrapheap.lua"/>
@@ -218,7 +218,9 @@
   </object>
   <object id="23" name="Spawn 1" type="Player" gid="4565" x="384" y="384" width="32" height="32">
    <properties>
+    <property name="movespeed" type="float" value="3"/>
     <property name="orientation" value="down"/>
+    <property name="statePrefix" value="handicap"/>
    </properties>
   </object>
   <object id="24" name="Sonic" type="BasicNPC" gid="4565" x="352" y="224" width="32" height="32">
@@ -239,65 +241,7 @@
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="ghost" type="bool" value="true"/>
-    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
-local MessageBox = require &quot;actions/MessageBox&quot;
-local Ease = require &quot;actions/Ease&quot;
-local Do = require &quot;actions/Do&quot;
-local Menu = require &quot;actions/Menu&quot;
-local PlayAudio = require &quot;actions/PlayAudio&quot;
-local BlockPlayer = require &quot;actions/BlockPlayer&quot;
-local Action = require &quot;actions/Action&quot;
-
-local Transform = require &quot;util/Transform&quot;
-local Layout = require &quot;util/Layout&quot;
-
-return function(self)
-    if GameState.leader ~= &quot;sonic&quot; then
-        return Action()
-    end
-
-    local prevMusic = self.scene.audio:getCurrentMusic()
-    local prevVolume = self.scene.audio:getMusicVolume()
-    return BlockPlayer { Menu {
-        layout = Layout {
-            {Layout.Text(&quot;Play guitar?&quot;), selectable = false},
-            {Layout.Text(&quot;Yes&quot;), choose = function(menu)
-                menu:close()
-                self.scene:run {
-                    menu,
-                    MessageBox {
-                        message = &quot;Sonic: Eh, {p40}a little heavy metal isn't the worst way to start the morning...&quot;,
-                        blocking = true
-                    },
-                    Do(function()
-                        self.hidden = true
-                        self.scene.player.noIdle = true
-                        self.scene.player.sprite:setAnimation(&quot;guitarstrum&quot;)
-                    end),
-                    PlayAudio(&quot;music&quot;, &quot;sonicguitar&quot;, 1.0),
-                    MessageBox {
-                        message = &quot;Sonic: Way past cool! {p40}I need to play this thing more.&quot;,
-                        blocking = true
-                    },
-                    Do(function()
-                        self.scene.player.noIdle = false
-                        self.hidden = false
-                    end),
-                    PlayAudio(&quot;music&quot;, prevMusic, prevVolume, true),
-                }
-            end},
-            {Layout.Text(&quot;No&quot;), choose = function(menu) menu:close() end},
-        },
-        cancellable = true,
-        transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30),
-        selectedRow = 2,
-        blocking = true
-    },
-    Do(function() self:refreshKeyHint() end)
-    }
-end</property>
     <property name="sprite" type="file" value="../art/sprites/guitar.png"/>
-    <property name="usableBy" value="sonic"/>
    </properties>
   </object>
   <object id="38" name="Pot4" type="BasicNPC" gid="6839" x="224" y="416" width="32" height="32">
@@ -361,11 +305,72 @@ end</property>
     <property name="align" value="bottom_left"/>
     <property name="defaultAnim" value="sit_smileaway"/>
     <property name="hidden" type="bool" value="true"/>
+    <property name="ignoreMapCollision" type="bool" value="true"/>
     <property name="nocollision" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/sally.png"/>
    </properties>
   </object>
+  <object id="46" name="Breezie" type="BasicNPC" gid="4565" x="352" y="576" width="32" height="32">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="defaultAnim" value="idledown"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="nocollision" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/breezie.png"/>
+   </properties>
+  </object>
+  <object id="47" name="ExitWP" type="BasicNPC" gid="4565" x="384" y="640" width="32" height="32">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="48" name="ExitWP2" type="BasicNPC" gid="4565" x="448" y="640" width="32" height="32">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="49" name="SallyWP1" type="BasicNPC" gid="4565" x="320" y="448" width="32" height="32">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="51" name="SonicHutDoor" type="SceneEdge" gid="6839" x="368" y="576" width="64" height="32">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
+    <property name="key" value="down"/>
+    <property name="movespeed" type="float" value="3"/>
+    <property name="no_run" type="bool" value="true"/>
+    <property name="orientation" value="up"/>
+    <property name="scene" type="file" value="scrapheap.lua"/>
+    <property name="spawn_point" value="SonicHutDoor"/>
+    <property name="statePrefix" value="handicap"/>
+   </properties>
+  </object>
  </objectgroup>
+ <layer name="scrapheapabove" width="25" height="20" opacity="0">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10846,10847,10848,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10875,10876,10877,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10904,10905,10906,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10933,10934,10935,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
  <layer name="Collision" width="25" height="20" visible="0">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

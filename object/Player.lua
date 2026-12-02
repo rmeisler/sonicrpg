@@ -63,7 +63,7 @@ function Player:construct(scene, layer, object)
 	self.collisionX = 0
 	self.collisionY = 0
 	self.baseMoveSpeed = 4
-	self.movespeed = self.baseMoveSpeed
+	self.movespeed = object.properties.movespeed or self.baseMoveSpeed
 	self.speedModifier = 1.0
 	self.partyMovespeed = {}
 	self.layer = layer
@@ -138,7 +138,8 @@ function Player:construct(scene, layer, object)
 	self.y = object.y
 	
 	self.color = {255,255,255,255}
-	
+
+	self.statePrefix = object.properties.statePrefix
 	self.state = object.properties.orientation and "idle"..object.properties.orientation or Player.STATE_IDLEDOWN
 	
 	self:updateSprite()
@@ -490,7 +491,11 @@ function Player:split(orderedParty, horizontal)
 					end)
 				},
 				Do(function()
-					self.partySprites[id].sprite:setAnimation(idleAnim)
+					local state = self.statePrefix and (self.statePrefix .. idleAnim) or idleAnim
+					local sprite = self.partySprites[id].sprite
+					if not sprite:trySetAnimation(state) then
+						sprite:setAnimation(idleAnim)
+					end
 				end)
 			}
 		)
@@ -791,7 +796,10 @@ function Player:updateVisuals()
 						sprite.transform.y = sprite.transform.y - sprite.h/10
 					end
 
-					sprite:setAnimation(self.state)
+					local state = self.statePrefix and (self.statePrefix .. self.state) or self.state
+					if not sprite:trySetAnimation(state) then
+						sprite:setAnimation(self.state)
+					end
 				end
 			end
 		else
@@ -885,7 +893,10 @@ function Player:basicUpdate(dt)
 		self.dontfuckingmove
 	then
 		if not self.noIdle then
-			self.sprite:setAnimation(self.state)
+			local state = self.statePrefix and (self.statePrefix .. self.state) or self.state
+			if not self.sprite:trySetAnimation(state) then
+				self.sprite:setAnimation(self.state)
+			end
 		end
 		return
 	end
@@ -1218,7 +1229,10 @@ function Player:basicUpdate(dt)
 		self.sprite.animations[self.state]:reset()
 	end
 	
-	self.sprite:setAnimation(self.state)
+	local state = self.statePrefix and (self.statePrefix .. self.state) or self.state
+	if not self.sprite:trySetAnimation(state) then
+		self.sprite:setAnimation(self.state)
+	end
 end
 
 function Player:updateCollisionObj()

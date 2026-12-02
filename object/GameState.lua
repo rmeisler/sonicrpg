@@ -112,6 +112,12 @@ function GameState:addToParty(member, level, new, unmarkDisabled)
 	self.leader = member
 end
 
+function GameState:unmarkDisabled(member)
+	if self.inactiveMembers[member] then
+		self.disabledMembers[member] = nil
+	end
+end
+
 function GameState:addBackToParty(member, unmarkDisabled)
     if self.inactiveMembers[member] then
 		self.party[member] = self.inactiveMembers[member]
