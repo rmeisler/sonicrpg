@@ -171,11 +171,14 @@ function TitleSplashScene:onExit(args)
 end
 
 function TitleSplashScene:newGame()
+	-- TODO fix me
 	GameState:addToParty("sally", 10, true)
-	GameState:addToParty("b", 10, true)
-	
+	--GameState:addToParty("b", 10, true)
 	GameState:addToParty("sonic", 10, true)
-	GameState.leader = "sonic"
+	
+	GameState:removeFromParty("sonic", true)
+	
+	GameState.leader = "sally"
 
 	self.exiting = true
 	self.sceneMgr:switchScene {class = "Region", manifest = "maps/ep6intromanifest.lua"}
@@ -184,7 +187,7 @@ end
 
 function TitleSplashScene:continue()
 	-- Make sure we have images ready for this screen
-	local party = {"sonic", "sally", "bunny", "rotor", "antoine", "logan", "b", "tails", "babyt"}
+	local party = {"sonic", "sonic_handicapped", "sally", "bunny", "rotor", "antoine", "logan", "b", "tails", "babyt"}
 	for _, member in pairs(party) do
 		self.images["sprites/"..member] = love.graphics.newImage("art/sprites/"..member..".png")
 		self.animations["sprites/"..member] = love.filesystem.load("art/sprites/"..member..".lua")()

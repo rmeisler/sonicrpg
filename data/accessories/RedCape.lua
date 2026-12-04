@@ -4,7 +4,7 @@ return {
 	name = "Red Cape",
 	desc = "Increases chance to dodge.",
 	type = ItemType.Accessory,
-	usableBy = {"bunny", "antoine", "sally", "sonic", "b", "tails", "rotor", "logan"},
+	usableBy = {"bunny", "antoine", "sally", "sonic", "sonic_handicapped", "b", "tails", "rotor", "logan"},
 	stats = {
 		speed = 10,
 	}

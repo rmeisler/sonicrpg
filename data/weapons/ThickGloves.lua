@@ -7,7 +7,7 @@ return {
 	desc = "Gloves made of thick leather.",
 	type = ItemType.Weapon,
 	subtype = WeaponType.Sword,
-	usableBy = {"sonic"},
+	usableBy = {"sonic", "sonic_handicapped"},
 	sprite = "sword",
 	color = {200,200,0,255},
 	stats = {

@@ -7,7 +7,7 @@ return {
 	desc = "Elegantly stitched gloves from the Great War.",
 	type = ItemType.Weapon,
 	subtype = WeaponType.Sword,
-	usableBy = {"sonic"},
+	usableBy = {"sonic_handicapped", "sonic"},
 	sprite = "sword",
 	color = {200,200,0,255},
 	stats = {

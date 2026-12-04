@@ -5,7 +5,7 @@ return {
 	name = "Swatbot Helmet",
 	desc = "Metal helmet worn by Swatbots.",
 	type = ItemType.Accessory,
-	usableBy = {"antoine", "sally", "sonic", "rotor", "bunny", "logan"},
+	usableBy = {"antoine", "sally", "sonic", "sonic_handicapped", "rotor", "bunny", "logan"},
 	stats = {
 		defense = 3,
 		speed = -1,

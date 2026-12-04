@@ -52,10 +52,8 @@ return function(scene, hint)
 		Wait(1),
 		Do(function() scene.player.sprite:setAnimation("idleleft") end),
 		MessageBox{message="Sally: Wait a second... {p60}where's B?"},
-		Wait(0.5),
-		MessageBox{message="Sonic: He's gotta be around here somewhere."},
 		Do(function()
-			GameState:removeFromParty("b")
+			GameState:unmarkDisabled("b")
 			scene.player.noIdle = false
 			scene.player.dropShadow.hidden = false
 			scene.objectLookup.Sonic:remove()

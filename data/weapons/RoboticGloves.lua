@@ -7,7 +7,7 @@ return {
 	desc = "Gloves built from bot parts.",
 	type = ItemType.Weapon,
 	subtype = WeaponType.Sword,
-	usableBy = {"sonic", "sally", "antoine", "rotor", "logan"},
+	usableBy = {"sonic", "sonic_handicapped", "sally", "antoine", "rotor", "logan"},
 	sprite = "sword",
 	color = {200,200,0,255},
 	stats = {

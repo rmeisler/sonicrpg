@@ -514,8 +514,7 @@ return {
           visible = true,
           properties = {
             ["movespeed"] = 3,
-            ["orientation"] = "down",
-            ["statePrefix"] = "handicap"
+            ["orientation"] = "down"
           }
         },
         {
@@ -799,10 +798,10 @@ return {
           name = "SonicHutDoor",
           type = "SceneEdge",
           shape = "rectangle",
-          x = 368,
-          y = 576,
+          x = 352,
+          y = 608,
           width = 64,
-          height = 32,
+          height = 64,
           rotation = 0,
           gid = 6839,
           visible = true,
@@ -813,8 +812,7 @@ return {
             ["no_run"] = true,
             ["orientation"] = "up",
             ["scene"] = "scrapheap.lua",
-            ["spawn_point"] = "SonicHutDoor",
-            ["statePrefix"] = "handicap"
+            ["spawn_point"] = "SonicHutDoor"
           }
         }
       }

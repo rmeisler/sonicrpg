@@ -2,6 +2,7 @@ return function(scene, hint)
 	local Transform = require "util/Transform"
 	local Rect = unpack(require "util/Shapes")
 	local Layout = require "util/Layout"
+	local ItemType = require "util/ItemType"
 
 	local Action = require "actions/Action"
 	local TypeText = require "actions/TypeText"
@@ -78,7 +79,6 @@ return function(scene, hint)
 		scene:findLayer("scrapheap2"),
 		scene:findLayer("scrapheapabove"),
 	}
-	
 	if hint == "intro" then
 		return BlockPlayer {
 			Do(function()
@@ -145,10 +145,10 @@ return function(scene, hint)
 			Wait(1),
 			Animate(scene.objectLookup.Sonic.sprite, "wake_head2"),
 			MessageBox{message="Sonic: Oh man...{p60} how long was I out?", textSpeed=3},
-			AudioFade("music", 0.8, 0, 0.5),
 			Animate(scene.objectLookup.Sally.sprite, "thinking"),
 			MessageBox{message="Sally: Yeah{p60}, about that...", textSpeed=3},
 			MessageBox{message="Sonic: What? {p60}Like a day?"},
+			AudioFade("music", 0.8, 0, 0.5),
 			Wait(1),
 			MessageBox{message="Sally: You've been unconscious for {h three days}, Sonic."},
 			Animate(scene.objectLookup.Sonic.sprite, "shock"),
@@ -263,9 +263,16 @@ return function(scene, hint)
 			Do(function()
 				scene.objectLookup.Sonic:remove()
 				scene.player.state = "idledown"
-				GameState:addBackToParty("sonic", true)
 				GameState:removeFromParty("sally")
 				GameState:unmarkDisabled("b")
+				GameState:unequip("sonic", ItemType.Weapon)
+				GameState:unequip("sonic", ItemType.Armor)
+				GameState:unequip("sonic", ItemType.Legs)
+				GameState:unequip("sonic", ItemType.Accessory)
+				GameState:unmarkDisabled("sonic")
+				GameState:addToParty("sonic_handicapped", GameState.inactiveMembers["sonic"].level, true, true)
+				GameState.party["sonic_handicapped"].xp = GameState.inactiveMembers["sonic"].xp
+				GameState.leader = "sonic_handicapped"
 				scene.player.sprite.visible = true
 				scene.player.dropShadow.hidden = false
 				scene.player:updateSprite()

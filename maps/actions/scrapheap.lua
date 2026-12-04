@@ -28,9 +28,6 @@ local BlockPlayer = require "actions/BlockPlayer"
 local BasicNPC = require "object/BasicNPC"
 
 return function(scene, hint)
-	scene.audio:stopMusic()
-	scene.audio:stopSfx()
-	
 	local subtext = TypeText(
 		Transform(10, 470),
 		{255, 255, 255, 0},
@@ -46,27 +43,10 @@ return function(scene, hint)
 		100
 	)
 	
-	if GameState:isFlagSet("ep6_oneweeklater") then
-		return BlockPlayer {
-			Spawn(Serial {
-				Wait(2),
-				subtext,
-				text,
-				PlayAudio("music", "scrapheap", 1.0, true, true),
-				Parallel {
-					Ease(text.color, 4, 255, 1),
-					Ease(subtext.color, 4, 255, 1),
-				},
-				Wait(2),
-				Parallel {
-					Ease(text.color, 4, 0, 1),
-					Ease(subtext.color, 4, 0, 1)
-				}
-			})
-		}
-	end
-	
 	if hint == "intro" then
+		scene.audio:stopMusic()
+		scene.audio:stopSfx()
+
 		scene.player.sprite.visible = false
 		scene.player.dropShadow.hidden = true
 		return BlockPlayer {
@@ -183,7 +163,32 @@ return function(scene, hint)
 		}
 	end
 	
+	scene.objectLookup.CageFront.hidden = true
+	scene.objectLookup.CageBack.hidden = true
+	scene.objectLookup.Coconuts.hidden = true
+	scene.objectLookup.Scratch.hidden = true
+	scene.objectLookup.Grounder.hidden = true
+	scene.objectLookup.Breezie.hidden = true
+	scene.objectLookup.Sonic.hidden = true
+	scene.objectLookup.Sally.hidden = true
+	scene.objectLookup.B.hidden = true
+	scene.objectLookup.IntroEvent:remove()
+
 	return BlockPlayer {
-		PlayAudio("music", "scrapheap", 1, true, true)
+		Spawn(Serial {
+			Wait(2),
+			subtext,
+			text,
+			PlayAudio("music", "scrapheap", 1.0, true, true),
+			Parallel {
+				Ease(text.color, 4, 255, 1),
+				Ease(subtext.color, 4, 255, 1),
+			},
+			Wait(2),
+			Parallel {
+				Ease(text.color, 4, 0, 1),
+				Ease(subtext.color, 4, 0, 1)
+			}
+		})
 	}
 end

@@ -5,7 +5,7 @@ return {
 	desc = "Regenerates 100 hp per turn.",
 	type = ItemType.Armor,
 	color = {0,0,0,255},
-	usableBy = {"tails", "b", "sonic", "sally", "logan", "rotor", "antoine", "bunnie"},
+	usableBy = {"tails", "b", "sonic", "sonic_handicapped", "sally", "logan", "rotor", "antoine", "bunnie"},
 	regen = {stat = "hp", per_turn = 100},
 	stats = {
 		defense = 1,

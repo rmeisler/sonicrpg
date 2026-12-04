@@ -62,7 +62,7 @@ return {
 		},
 	},
 	
-	specialmove = require "data/specialmoves/b",
+	specialmove = require "data/specialmoves/disabled",
 
 	battle = {
 		require "data/battle/BHit",
