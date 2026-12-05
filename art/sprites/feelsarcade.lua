@@ -1,6 +1,6 @@
 return {
     image = "feelsarcade.png",
-    starting = "off",
+    starting = "on",
     w = 53,
     h = 71,
 

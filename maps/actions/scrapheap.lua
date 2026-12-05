@@ -172,11 +172,18 @@ return function(scene, hint)
 	scene.objectLookup.Sonic.hidden = true
 	scene.objectLookup.Sally.hidden = true
 	scene.objectLookup.B.hidden = true
+	scene.objectLookup.Pat.hidden = false
+	scene.objectLookup.Len.hidden = false
+	scene.objectLookup.Polaroid.hidden = false
+	scene.objectLookup.CaterpillarBot.hidden = false
+	scene.objectLookup.BatBot.hidden = false
+	scene.objectLookup.FactoryBot.hidden = false
+	scene.objectLookup.BunnieBot.hidden = false
+	scene.objectLookup.RoverBot.hidden = false
 	scene.objectLookup.IntroEvent:remove()
 
 	return BlockPlayer {
 		Spawn(Serial {
-			Wait(2),
 			subtext,
 			text,
 			PlayAudio("music", "scrapheap", 1.0, true, true),

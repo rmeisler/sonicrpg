@@ -152,8 +152,23 @@ return {
     },
 	{
         type = "map",
-		file = "maps/sonicshut_scrapheap.lua",
-		primary = true
+		file = "maps/sonicshut_scrapheap.lua"
+    },
+	{
+        type = "map",
+		file = "maps/sallyhut_scrapheap.lua",
+    },
+	{
+        type = "map",
+		file = "maps/coconuts_hut.lua",
+    },
+	{
+        type = "map",
+		file = "maps/scratch_hut.lua",
+    },
+	{
+        type = "map",
+		file = "maps/breezie_hut.lua",
     },
 	{
         type = "map",
@@ -1028,6 +1043,11 @@ return {
 	{
 		type = "sound",
 		file = "audio/music/robotrouble.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/troublefanfare.ogg",
 		category = "music"
 	},
 	{

@@ -280,14 +280,6 @@ return function(scene, hint)
 			PlayAudio("music", "scrapheap", 1, true, true),
 		}
 	else
-		local text = TypeText(
-			Transform(50, 500),
-			{255, 255, 255, 0},
-			FontCache.Techno,
-			scene.map.properties.regionName,
-			100
-		)
-
 		scene.objectLookup.Sonic:remove()
 		scene.objectLookup.Guitar:remove()
 		scene.objectLookup.Pot1:remove()
@@ -304,12 +296,6 @@ return function(scene, hint)
 		scrapheapLayers[2].opacity = 1
 		scrapheapLayers[3].opacity = 1
 
-		return Spawn(Serial {
-			Wait(0.5),
-			text,
-			Ease(text.color, 4, 255, 1),
-			Wait(2),
-			Ease(text.color, 4, 0, 1)
-		})
+		return Action()
 	end
 end

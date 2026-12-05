@@ -6,7 +6,7 @@ return {
 
     animations = {
 		pose = {
-			frames = {{16,4}}
+			frames = {{0,4}}
 		},
 		
 		climb_1 = {
@@ -73,6 +73,36 @@ return {
 		walkup = {
 			frames = {{1,3}, {2,3}, {3,3}, {4,3}},
 			speed = 0.2
+		},
+		
+		worriedlookupright = {
+            frames = {{5,0}}
+        },
+		worriedlookupleft = {
+			frames = {{5,1}}
+		},
+		worriedlookupdown = {
+			frames = {{5,2}}
+		},
+		worriedlookupup = {
+			frames = {{0,3}}
+		},
+		
+		smilelookupright = {
+            frames = {{6,0}}
+        },
+		smilelookupleft = {
+			frames = {{6,1}}
+		},
+		smilelookupdown = {
+			frames = {{6,2}}
+		},
+		smilelookupup = {
+			frames = {{0,3}}
+		},
+		
+		shock = {
+			frames = {{6,2}}
 		},
     }
 }
