@@ -180,8 +180,15 @@ return function(scene, hint)
 	scene.objectLookup.FactoryBot.hidden = false
 	scene.objectLookup.BunnieBot.hidden = false
 	scene.objectLookup.RoverBot.hidden = false
+	scene.objectLookup.CamBot2.hidden = false
+	scene.objectLookup.Scratch2.hidden = false
+	scene.objectLookup.Grounder2.hidden = false
+	scene.objectLookup.Coconuts2.hidden = false
 	scene.objectLookup.IntroEvent:remove()
 
+	local megamuckLayer1 = scene:findLayer("megamuck1")
+	local megamuckLayer2 = scene:findLayer("megamuck2")
+	
 	return BlockPlayer {
 		Spawn(Serial {
 			subtext,
@@ -196,6 +203,20 @@ return function(scene, hint)
 				Ease(text.color, 4, 0, 1),
 				Ease(subtext.color, 4, 0, 1)
 			}
-		})
+		}),
+		
+		-- Mud effect
+		Spawn(Repeat(Serial {
+			Do(function()
+				megamuckLayer1.opacity = 0
+				megamuckLayer2.opacity = 1
+			end),
+			Wait(0.2),
+			Do(function()
+				megamuckLayer1.opacity = 1
+				megamuckLayer2.opacity = 0
+			end),
+			Wait(0.2),
+		}))
 	}
 end

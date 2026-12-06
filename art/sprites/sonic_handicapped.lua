@@ -102,7 +102,7 @@ return {
 		},
 		
 		shock = {
-			frames = {{6,2}}
+			frames = {{1,4}}
 		},
     }
 }

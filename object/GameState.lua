@@ -241,6 +241,10 @@ function GameState:hasItem(name)
 	return self.items[name] ~= nil
 end
 
+function GameState:hasItems(name, count)
+	return self.items[name] ~= nil and self.items[name].count >= count
+end
+
 function GameState:getItem(name)
 	return self.items[name]
 end
