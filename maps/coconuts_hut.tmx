@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="53">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="54">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
-  <property name="regionName" value="Coconut's Hut"/>
+  <property name="onload" type="file" value="actions/coconuts_hut.lua"/>
+  <property name="regionName" value="B's Hut"/>
  </properties>
  <tileset firstgid="1" name="knotholehut" tilewidth="32" tileheight="32" tilecount="1044" columns="29">
   <image source="../art/tiles/knotholehutinterior.png" trans="000000" width="950" height="1170"/>
@@ -77,6 +78,55 @@
     <property name="orientation" value="up"/>
     <property name="scene" type="file" value="scrapheap.lua"/>
     <property name="spawn_point" value="CoconutsHutDoor"/>
+   </properties>
+  </object>
+  <object id="53" name="B" type="BasicNPC" gid="6902" x="384" y="352" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_center"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="idledown"/>
+    <property name="hidden" type="bool" value="false"/>
+    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
+local Do = require &quot;actions/Do&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Wait = require &quot;actions/Wait&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Action = require &quot;actions/Action&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+local DialogueChoice = require &quot;actions/DialogueChoice&quot;
+
+local Transform = require &quot;util/Transform&quot;
+local Layout = require &quot;util/Layout&quot;
+
+local NPC = require &quot;object/NPC&quot;
+
+return function(self)
+    local lastState = self.scene.player.state
+    if self.sprite.selected == &quot;pose&quot; then
+        return BlockPlayer {MessageBox{message=&quot;B: Is this home? {p80}I wish I could remember...&quot;}}
+    end
+
+    return BlockPlayer {
+        Wait(1),
+        PlayAudio(&quot;music&quot;, &quot;bsad&quot;, 1.0, true, true),
+        MessageBox{message=&quot;B: You... {p60}look familiar...&quot;},
+        Animate(self.sprite, &quot;pose&quot;),
+        MessageBox{message=&quot;B: We know eachother...{p60} don't we?&quot;},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;saddown&quot; end),
+        MessageBox{message=&quot;Sonic: *sigh* {p60}It's ok, big guy. {p80}We'll help ya jog the ol' memory, soon as we get back to Knothole...&quot;},
+        Do(function()
+            self.scene.player.state = lastState
+            self:refreshKeyHint()
+        end)
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/b.png"/>
    </properties>
   </object>
  </objectgroup>

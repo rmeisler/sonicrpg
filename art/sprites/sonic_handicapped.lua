@@ -101,6 +101,13 @@ return {
 			frames = {{0,3}}
 		},
 		
+		saddown = {
+			frames = {{2,4}}
+		},
+		annoyeddown = {
+			frames = {{3,4}}
+		},
+		
 		shock = {
 			frames = {{1,4}}
 		},

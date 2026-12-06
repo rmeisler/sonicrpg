@@ -2521,7 +2521,7 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/feelsarcade.png"/>
    </properties>
   </object>
-  <object id="335" name="Coconuts2" type="BasicNPC" gid="2374" x="1568" y="672" width="64" height="64">
+  <object id="335" name="Coconuts2" type="BasicNPC" gid="2374" x="1568" y="672" width="64" height="96">
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
@@ -2603,7 +2603,7 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/coconuts.png"/>
    </properties>
   </object>
-  <object id="337" name="Grounder2" type="BasicNPC" gid="2374" x="1728" y="736" width="64" height="64">
+  <object id="337" name="Grounder2" type="BasicNPC" gid="2374" x="1728" y="736" width="64" height="96">
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
@@ -2642,7 +2642,7 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/grounder.png"/>
    </properties>
   </object>
-  <object id="338" name="Scratch2" type="BasicNPC" gid="2374" x="1408" y="736" width="64" height="64">
+  <object id="338" name="Scratch2" type="BasicNPC" gid="2374" x="1408" y="736" width="64" height="96">
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
@@ -2674,9 +2674,11 @@ return function(self)
         self:hop(),
         Do(function() self.sprite:setAnimation(&quot;laugh&quot;) end),
         MessageBox{message=&quot;Scratch: Ba-HA-ha-HAAA! {p80}Nice cane, hedgehog! {p80}Wanna race?&quot;},
-        MessageBox{message=&quot;Sonic: Very funny...&quot;},
+        Do(function() self.scene.player.state = &quot;annoyeddown&quot; end),
+        MessageBox{message=&quot;Sonic: Real funny...&quot;},
         Animate(self.sprite, &quot;idleright&quot;),
         Do(function()
+            self.scene.player.state = lastState
             self:refreshKeyHint()
         end)
     }

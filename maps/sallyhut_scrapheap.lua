@@ -8,10 +8,11 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 53,
+  nextobjectid = 56,
   properties = {
     ["ignorenight"] = true,
-    ["regionName"] = "Coconut's Hut"
+    ["onload"] = "actions/sallyhut_scrapheap.lua",
+    ["regionName"] = "Sally's Hut"
   },
   tilesets = {
     {
@@ -234,8 +235,8 @@ return {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10846, 10847, 10848, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10875, 10876, 10877, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10904, 10905, 10906, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10933, 10934, 10935, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -300,6 +301,65 @@ return {
             ["orientation"] = "up",
             ["scene"] = "scrapheap.lua",
             ["spawn_point"] = "SallyHutDoor"
+          }
+        },
+        {
+          id = 53,
+          name = "SallysStool",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 256,
+          y = 384,
+          width = 32,
+          height = 32,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["ghost"] = true,
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Parallel = require \"actions/Parallel\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal Action = require \"actions/Action\"\nlocal Wait = require \"actions/Wait\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal DescBox = require \"actions/DescBox\"\nlocal Do = require \"actions/Do\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal YieldUntil = require \"actions/YieldUntil\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nreturn function(self)\n    self.menuClosing = false\n    local descBox = MessageBox{\n        message=\"Computer: What would you like to do?\",\n        noPressX = true,\n        closeAction = YieldUntil(self, \"menuClosing\")\n    }\n\n    layout = {\n        {Layout.Text(\"Give me a hint\"), choose = function(menu)\n            menu:close()\n            self.menuClosing = true\n            local msg = \"\"\n            if GameState:isFlagSet(\"ep6intro\") then\n                msg = \"Everyone in Knothole has something to say. {p60}Try talking to each person as Sally, Sonic, and B.\"\n            elseif GameState:isFlagSet(\"ep5_knothole\") then\n                msg = \"Press left-shift to fly and left-shift again to fast fall!\"\n            elseif GameState:isFlagSet(\"ep4_tails_snowman\") then\n                msg = \"Ride the pulley out of Knothole and head to the Great Forest to get the Freedom Stormer!\"\n            elseif GameState:isFlagSet(\"ep4_introdone\") then\n                 msg = \"Tails could use some help with that snowman...\"\n            elseif GameState:isFlagSet(\"ep3_intro\") then\n                msg = \"It's a beautiful day outside! {p60}Why are you spending it inside on the computer?\"\n            elseif GameState:isFlagSet(\"ep3_knotholerun\") then\n                msg = \"It sounds like there's quite a bit of arguing between the Freedom Fighters and the Rebellion, doesn't it?\"\n            elseif GameState:isFlagSet(\"ep3_ffmeetingover\") then\n                msg = \"Ride the pulley out of Knothole and head East to the Dark Swamp!{p60}... But before you do that{p60}... maybe take a rest, huh?\"\n            elseif GameState:isFlagSet(\"ep3_sallynap\") then\n                msg = \"At this time of night, the view from the {h Lookout} must be breathtaking.\"\n            elseif GameState:isFlagSet(\"ep3_sallynap_over\") then\n                msg = \"Ride the pulley out of Knothole and head East to the Dark Swamp!\"\n            end\n\n            self.scene:run {\n                menu,\n                descBox,\n                MessageBox {\n                    message = \"Computer: \"..msg,\n                    blocking = true,\n                    textSpeed = 4\n                }\n            }\n        end, desc = \"Forgot what you were supposed to be doing?\"}\n    }\n\n    if not GameState:isFlagSet(\"ep5_knothole\") then\n        table.insert(layout, 1, {Layout.Text(\"Practice sneaking\"), choose = function(menu)\n                            self.scene:run {\n                                Parallel {menu,\n                                Menu {\n                                    layout = Layout {\n                                        {Layout.Text(\"Are you sure?\"), selectable = false},\n                                        {Layout.Text(\"Yes\"), choose = function(menu2)\n                                            menu:close()\n                                            menu2:close()\n                                            self.menuClosing = true\n                                            self.scene:run {\n                                                menu2,\n                                                menu,\n                                                descBox,\n                                                Do(function()\n                                                    self.scene.audio:stopMusic()\n                                                    self.scene:changeScene{map=\"stealthtut1\", fun=\"pushScene\", tutorial=true}\n                                                end),\n                                                MessageBox {\n                                                    message = \"Computer: Stealth simulation complete.\",\n                                                    blocking = true\n                                                },\n                                                -- Hack to fix bug returning from battle\n                                                Do(function()\n                                                    self.scene.player.cinematicStack = 1\n                                                end)\n                                            }\n                                        end},\n                                        {Layout.Text(\"No\"), choose = function(menu2)\n                                            menu2:close()\n                                        end}\n                                    },\n                                    cancellable = true,\n                                    transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2+30),\n                                    selectedRow = 2\n                                }}\n                            }\n                        end, desc = \"Fighting isn't the only option.\"})\n        table.insert(layout, 1, {Layout.Text(\"Practice fighting\"), choose = function(menu)\n                            local fightMenuOpts = {{Layout.Text(\"Which boss?\"), selectable = false}}\n                            local bots = {\"rover\", \"juggerbot\", \"cyclops\"}\n                            for _, name in pairs(bots) do\n                                local bot = require (\"data/monsters/\"..name)\n                                table.insert(fightMenuOpts, {Layout.Text(bot.name), choose = function(menu2)\n                                    self.scene:run {\n                                        Menu {\n                                            layout = Layout {\n                                                {Layout.Text(\"Fight \"..bot.name..\"?\"), selectable = false},\n                                                {Layout.Text(\"Yes\"), choose = function(menu3)\n                                                    menu:close()\n                                                    menu2:close()\n                                                    menu3:close()\n                                                    self.menuClosing = true\n                                                    self.scene:run {\n                                                        menu3,\n                                                        menu2,\n                                                        menu,\n                                                        descBox,\n                                                        self.scene:enterBattle {\n                                                            opponents = {name},\n                                                            music = \"boss\",\n                                                            bossBattle = true,\n                                                            practice = true\n                                                        },\n                                                        MessageBox{message=\"Computer: Fighting simulation complete.\", blocking = true},\n                                                        -- Hack to fix bug returning from battle\n                                                        Do(function()\n                                                            self.scene.player.cinematicStack = 1\n                                                        end)\n                                                    }\n                                                end},\n                                                {Layout.Text(\"No\"), choose = function(menu3)\n                                                    menu3:close()\n                                                end}\n                                            },\n                                            cancellable = true,\n                                            transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2+30),\n                                            selectedRow = 2\n                                        }\n                                    }\n                                end})\n                            end\n                            self.scene:run {\n                                Parallel {menu,\n                                Menu {\n                                    layout = Layout(fightMenuOpts),\n                                    cancellable = true,\n                                    transform = Transform(love.graphics.getWidth()/2 + 200, love.graphics.getHeight()/2 + 30),\n                                    selectedRow = 2\n                                }}\n                            }\n                        end, desc = \"Practice fighting against past bosses.\"})\n    end\n\n    return BlockPlayer {\n        PlayAudio(\"sfx\", \"nicolebeep\", 1.0, true),\n        Parallel {\n            descBox,\n            Serial {\n                Wait(1),\n                Menu {\n                    layout = Layout(layout),\n                    cancellable = true,\n                    withClose = Do(function() descBox:close() end),\n                    transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30)\n                }\n            }\n        },\n        Do(function()\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["sprite"] = "../art/sprites/stool.png"
+          }
+        },
+        {
+          id = 54,
+          name = "Sally",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 256,
+          y = 352,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["alignOffsetY"] = -32,
+            ["defaultAnim"] = "idleleft",
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n    return BlockPlayer {\n        MessageBox{message=\"Sally: Sonic? {p80}What are you doing out of bed?\"},\n        MessageBox{message=\"Sonic: Hey, I'm just strechin' my legs a bit! {p80}How's it goin' in here?\"},\n        MessageBox{message=\"Sally: *sigh* I'm trying to boost the signal of this comms system, but I think it needs to draw more power than I'm supplying to it...\"},\n        MessageBox{message=\"Sally: I don't think I have another {h Battery} here{p60}, so I probably need to go around Scrapheap and see if someone is willing to lend me one.\"},\n        MessageBox{message=\"Sonic: Is that all? I'll get it for ya, no prob!\"},\n        MessageBox{message=\"Sally: Really? {p80}Are you sure?\"},\n        MessageBox{message=\"Sonic: Absolutely! {p80}You just hang here, take a load off! {p80}I'll be back with the Power Cord before ya know it!\"},\n        MessageBox{message=\"Sally: {h Battery}.\"},\n        MessageBox{message=\"Sonic: Right! {p80}{h Battery}! {p80}That's what I said!\"},\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["sprite"] = "../art/sprites/sally.png"
+          }
+        },
+        {
+          id = 55,
+          name = "Breezie",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 256,
+          y = 480,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["alignOffsetY"] = -32,
+            ["defaultAnim"] = "idledown",
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n    return BlockPlayer {\n        self:hop(),\n        Animate(self.sprite, \"pose\"),\n        MessageBox{message=\"Breezie: I'm helping!\"},\n        Animate(self.sprite, \"idledown\"),\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["sprite"] = "../art/sprites/breezie.png"
           }
         }
       }

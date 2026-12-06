@@ -2564,7 +2564,7 @@ return {
           x = 1568,
           y = 672,
           width = 64,
-          height = 64,
+          height = 96,
           rotation = 0,
           gid = 2374,
           visible = true,
@@ -2585,7 +2585,7 @@ return {
           x = 1728,
           y = 736,
           width = 64,
-          height = 64,
+          height = 96,
           rotation = 0,
           gid = 2374,
           visible = true,
@@ -2606,7 +2606,7 @@ return {
           x = 1408,
           y = 736,
           width = 64,
-          height = 64,
+          height = 96,
           rotation = 0,
           gid = 2374,
           visible = true,
@@ -2615,7 +2615,7 @@ return {
             ["alignOffsetY"] = -32,
             ["defaultAnim"] = "idleright",
             ["hidden"] = true,
-            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n\n    return BlockPlayer {\n        self:hop(),\n        Do(function() self.sprite:setAnimation(\"laugh\") end),\n        MessageBox{message=\"Scratch: Ba-HA-ha-HAAA! {p80}Nice cane, hedgehog! {p80}Wanna race?\"},\n        MessageBox{message=\"Sonic: Very funny...\"},\n        Animate(self.sprite, \"idleright\"),\n        Do(function()\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n\n    return BlockPlayer {\n        self:hop(),\n        Do(function() self.sprite:setAnimation(\"laugh\") end),\n        MessageBox{message=\"Scratch: Ba-HA-ha-HAAA! {p80}Nice cane, hedgehog! {p80}Wanna race?\"},\n        Do(function() self.scene.player.state = \"annoyeddown\" end),\n        MessageBox{message=\"Sonic: Real funny...\"},\n        Animate(self.sprite, \"idleright\"),\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
             ["sprite"] = "../art/sprites/scratch.png"
           }
         }

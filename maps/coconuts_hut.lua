@@ -8,10 +8,11 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 53,
+  nextobjectid = 54,
   properties = {
     ["ignorenight"] = true,
-    ["regionName"] = "Coconut's Hut"
+    ["onload"] = "actions/coconuts_hut.lua",
+    ["regionName"] = "B's Hut"
   },
   tilesets = {
     {
@@ -300,6 +301,27 @@ return {
             ["orientation"] = "up",
             ["scene"] = "scrapheap.lua",
             ["spawn_point"] = "CoconutsHutDoor"
+          }
+        },
+        {
+          id = 53,
+          name = "B",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 384,
+          y = 352,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6902,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_center",
+            ["alignOffsetY"] = -32,
+            ["defaultAnim"] = "idledown",
+            ["hidden"] = false,
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n    if self.sprite.selected == \"pose\" then\n        return BlockPlayer {MessageBox{message=\"B: Is this home? {p80}I wish I could remember...\"}}\n    end\n\n    return BlockPlayer {\n        Wait(1),\n        PlayAudio(\"music\", \"bsad\", 1.0, true, true),\n        MessageBox{message=\"B: You... {p60}look familiar...\"},\n        Animate(self.sprite, \"pose\"),\n        MessageBox{message=\"B: We know eachother...{p60} don't we?\"},\n        Wait(1),\n        Do(function() self.scene.player.state = \"saddown\" end),\n        MessageBox{message=\"Sonic: *sigh* {p60}It's ok, big guy. {p80}We'll help ya jog the ol' memory, soon as we get back to Knothole...\"},\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["sprite"] = "../art/sprites/b.png"
           }
         }
       }

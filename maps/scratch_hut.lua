@@ -8,10 +8,10 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 53,
+  nextobjectid = 54,
   properties = {
     ["ignorenight"] = true,
-    ["regionName"] = "Coconut's Hut"
+    ["regionName"] = "Scratch's Hut"
   },
   tilesets = {
     {
@@ -300,6 +300,27 @@ return {
             ["orientation"] = "up",
             ["scene"] = "scrapheap.lua",
             ["spawn_point"] = "ScratchHutDoor"
+          }
+        },
+        {
+          id = 53,
+          name = "MessBot",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 384,
+          y = 352,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6902,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_center",
+            ["alignOffsetY"] = -32,
+            ["defaultAnim"] = "poison_idle",
+            ["hidden"] = false,
+            ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    local lastState = self.scene.player.state\n    if self.sprite.selected == \"poison_crouch\" then\n        return BlockPlayer{MessageBox{message=\"Lily: You didn't hear it from me...\"}}\n    end\n\n    return BlockPlayer {\n        Animate(self.sprite, \"poison_crouch\"),\n        self:hop(),\n        MessageBox{message=\"Lily: With all these bots down here, sometimes you hear things...\"},\n        MessageBox{message=\"Lily: ...Like I heard that Robotnik's big bad new bot...{p80} {h Project Firebird}...\\n{p80} is actually a roboticized dragon! {p8=100}Pretty wild, huh?\"},\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
+            ["sprite"] = "../art/sprites/messbot.png"
           }
         }
       }
