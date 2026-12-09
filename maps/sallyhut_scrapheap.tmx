@@ -291,7 +291,7 @@ return function(self)
         MessageBox{message=&quot;Sally: Sonic? {p80}What are you doing out of bed?&quot;},
         MessageBox{message=&quot;Sonic: Hey, I'm just strechin' my legs a bit! {p80}How's it goin' in here?&quot;},
         MessageBox{message=&quot;Sally: *sigh* I'm trying to boost the signal of this comms system, but I think it needs to draw more power than I'm supplying to it...&quot;},
-        MessageBox{message=&quot;Sally: I don't think I have another {h Battery} here{p60}, so I probably need to go around Scrapheap and see if someone is willing to lend me one.&quot;},
+        MessageBox{message=&quot;Sally: I don't think I have another {h Battery} here{p60}\n, so I probably need to go around Scrapheap and see if someone is willing to lend me one.&quot;},
         MessageBox{message=&quot;Sonic: Is that all? I'll get it for ya, no prob!&quot;},
         MessageBox{message=&quot;Sally: Really? {p80}Are you sure?&quot;},
         MessageBox{message=&quot;Sonic: Absolutely! {p80}You just hang here, take a load off! {p80}I'll be back with the Power Cord before ya know it!&quot;},

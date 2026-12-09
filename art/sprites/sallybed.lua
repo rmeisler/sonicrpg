@@ -21,6 +21,9 @@ return {
 		},
 		sit = {
 			frames = {{4,0}}
+		},
+		scrapheap = {
+			frames = {{5,0}}
 		}
     }
 }

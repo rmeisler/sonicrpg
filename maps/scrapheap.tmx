@@ -2398,7 +2398,7 @@ end</property>
    </properties>
   </object>
   <object id="329" name="Megamuck1" type="Megamuck" gid="1714" x="1216" y="3392" width="928" height="384" visible="0"/>
-  <object id="330" name="CamBot2" type="BasicNPC" gid="2374" x="1792" y="2784" width="64" height="64">
+  <object id="330" name="CamBot2" type="BasicNPC" gid="2374" x="1792" y="2784" width="64" height="96">
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
@@ -2428,13 +2428,13 @@ return function(self)
     if GameState:isFlagSet(&quot;scrapheap_trade_1&quot;) then
         return BlockPlayer {
             self:hop(),
-            MessageBox{message=&quot;Daryl: How ya likin' that Battery?&quot;}
+            MessageBox{message=&quot;Daryl: Thanks for the Scrap Metal!&quot;}
         }
     end
 
     return BlockPlayer {
         self:hop(),
-        MessageBox{message=&quot;Daryl: Would you be able to spare {h 3} pieces of\n{h Scrap Metal}?&quot;},
+        MessageBox{message=&quot;Daryl: Would you be able to spare {h 5} pieces of\n{h Scrap Metal}?&quot;},
         DialogueChoice(
             &quot;Give Scrap Metal?&quot;,
             {
@@ -2452,12 +2452,14 @@ return function(self)
                                 MessageBox{message=&quot;You received a {h Battery}!&quot;, sfx=&quot;levelup&quot;},
                             })
                         else
-                            self:run(BlockPlayer {MessageBox{message=&quot;Not enough {h Scrap Metal}!&quot;, sfx=&quot;error&quot;}})
+                            self:run(BlockPlayer {MessageBox{message=&quot;Daryl: It seems like you don't have enough Scrap Metal...&quot;, sfx=&quot;error&quot;}})
                         end
                     end},
                 {&quot;No&quot;,
                     function(menu)
                         menu:close()
+                        
+                        self:run(BlockPlayer {MessageBox{message=&quot;Daryl: Aw man...&quot;}})
                     end}
             }
         ),

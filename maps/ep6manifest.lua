@@ -794,6 +794,12 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/breeziebackstory.ogg",
+		category = "music",
+		looping=true
+	},
+	{
+		type = "sound",
 		file = "audio/music/sonicandsally.ogg",
 		category = "music",
 		looping=true
@@ -824,6 +830,12 @@ return {
 	{
 		type = "sound",
 		file = "audio/music/dumbbots.ogg",
+		category = "music",
+		looping = true
+	},
+	{
+		type = "sound",
+		file = "audio/music/ssss.ogg",
 		category = "music",
 		looping = true
 	},

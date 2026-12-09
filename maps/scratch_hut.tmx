@@ -2,6 +2,7 @@
 <map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="54">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
+  <property name="onload" type="file" value="actions/scratch_hut.lua"/>
   <property name="regionName" value="Scratch's Hut"/>
  </properties>
  <tileset firstgid="1" name="knotholehut" tilewidth="32" tileheight="32" tilecount="1044" columns="29">
@@ -114,7 +115,7 @@ return function(self)
         Animate(self.sprite, &quot;poison_crouch&quot;),
         self:hop(),
         MessageBox{message=&quot;Lily: With all these bots down here, sometimes you hear things...&quot;},
-        MessageBox{message=&quot;Lily: ...Like I heard that Robotnik's big bad new bot...{p80} {h Project Firebird}...\n{p80} is actually a roboticized dragon! {p8=100}Pretty wild, huh?&quot;},
+        MessageBox{message=&quot;Lily: ...Like I heard that Robotnik's big bad new bot...\n{p80}{h Project Firebird}...{p80} is actually a roboticized dragon!\n{p100}Pretty juicy, huh?&quot;},
         Do(function()
             self.scene.player.state = lastState
             self:refreshKeyHint()

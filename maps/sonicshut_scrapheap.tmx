@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="52">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="53">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/sonicshut_scrapheap.lua"/>
@@ -13,6 +13,7 @@
  <tileset firstgid="8029" source="cave.tsx"/>
  <tileset firstgid="10374" source="scrapheaphut.tsx"/>
  <tileset firstgid="11418" source="forest2.tsx"/>
+ <tileset firstgid="16593" source="knotholehut2.tsx"/>
  <layer name="floor" width="25" height="20">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -118,8 +119,8 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,870,866,867,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,899,895,896,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,928,924,925,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,899,1012,1013,1014,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,928,1041,1042,1043,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,953,954,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -190,8 +191,8 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,11065,11066,11067,10561,10562,10563,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,11094,11095,11096,10590,10591,10592,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,11123,11124,11125,10619,10620,10621,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11094,11095,11096,11385,11386,11387,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11123,11124,11125,11414,11415,11416,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,10648,10649,10650,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,10677,10678,10679,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -342,6 +343,13 @@
     <property name="orientation" value="up"/>
     <property name="scene" type="file" value="scrapheap.lua"/>
     <property name="spawn_point" value="SonicHutDoor"/>
+   </properties>
+  </object>
+  <object id="52" name="Chest2" type="Chest" gid="6839" x="480" y="288" width="64" height="64">
+   <properties>
+    <property name="ScrapMetal" type="int" value="1"/>
+    <property name="alphaOverride" type="int" value="0"/>
+    <property name="sprite" type="file" value="../art/sprites/chest2.png"/>
    </properties>
   </object>
  </objectgroup>

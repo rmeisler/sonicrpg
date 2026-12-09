@@ -112,8 +112,6 @@ return function(self)
     end
 
     return BlockPlayer {
-        Wait(1),
-        PlayAudio(&quot;music&quot;, &quot;bsad&quot;, 1.0, true, true),
         MessageBox{message=&quot;B: You... {p60}look familiar...&quot;},
         Animate(self.sprite, &quot;pose&quot;),
         MessageBox{message=&quot;B: We know eachother...{p60} don't we?&quot;},
@@ -121,7 +119,7 @@ return function(self)
         Do(function() self.scene.player.state = &quot;saddown&quot; end),
         MessageBox{message=&quot;Sonic: *sigh* {p60}It's ok, big guy. {p80}We'll help ya jog the ol' memory, soon as we get back to Knothole...&quot;},
         Do(function()
-            self.scene.player.state = lastState
+            self.scene.player.state = &quot;idledown&quot;
             self:refreshKeyHint()
         end)
     }

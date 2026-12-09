@@ -110,6 +110,7 @@ return function(scene, hint)
 				Ease(scene.objectLookup.Pot7.sprite.color, 4, 0, 0.3),
 				Ease(scene.objectLookup.Chest1.sprite.color, 4, 0, 0.3),
 				Ease(scene.objectLookup.Door.sprite.color, 4, 0, 0.3),
+				Ease(scene.objectLookup.Chest2.sprite.color, 4, 255, 0.3),
 			},
 			Wait(1),
 			Animate(scene.objectLookup.Sonic.sprite, "shock_wake_hugged_smile"),
@@ -291,11 +292,15 @@ return function(scene, hint)
 		scene.objectLookup.Pot7:remove()
 		scene.objectLookup.Chest1:remove()
 		scene.objectLookup.Door:remove()
+		scene.objectLookup.Chest2.sprite.color[4] = 255
 		
 		scrapheapLayers[1].opacity = 1
 		scrapheapLayers[2].opacity = 1
 		scrapheapLayers[3].opacity = 1
 
-		return Action()
+		return Serial {
+			AudioFade("music", 1, 0, 0.5),
+			PlayAudio("music", "sonicaimless", 1, true, true)
+		}
 	end
 end
