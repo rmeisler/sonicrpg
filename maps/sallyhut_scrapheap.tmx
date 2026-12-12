@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="56">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="62">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/sallyhut_scrapheap.lua"/>
@@ -48,11 +48,11 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10561,10562,10563,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10590,10591,10592,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10619,10620,10621,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10648,10649,10650,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10677,10678,10679,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,10904,10905,10906,0,0,0,0,0,0,0,0,0,0,0,
@@ -80,190 +80,10 @@
     <property name="spawn_point" value="SallyHutDoor"/>
    </properties>
   </object>
-  <object id="53" name="SallysStool" type="BasicNPC" gid="6839" x="256" y="384" width="32" height="32">
+  <object id="54" name="Sally" type="BasicNPC" gid="6839" x="288" y="352" width="64" height="96">
    <properties>
     <property name="align" value="bottom_left"/>
-    <property name="ghost" type="bool" value="true"/>
-    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
-local Parallel = require &quot;actions/Parallel&quot;
-local MessageBox = require &quot;actions/MessageBox&quot;
-local Menu = require &quot;actions/Menu&quot;
-local Action = require &quot;actions/Action&quot;
-local Wait = require &quot;actions/Wait&quot;
-local BlockPlayer = require &quot;actions/BlockPlayer&quot;
-local DescBox = require &quot;actions/DescBox&quot;
-local Do = require &quot;actions/Do&quot;
-local PlayAudio = require &quot;actions/PlayAudio&quot;
-local YieldUntil = require &quot;actions/YieldUntil&quot;
-
-local Transform = require &quot;util/Transform&quot;
-local Layout = require &quot;util/Layout&quot;
-
-return function(self)
-    self.menuClosing = false
-    local descBox = MessageBox{
-        message=&quot;Computer: What would you like to do?&quot;,
-        noPressX = true,
-        closeAction = YieldUntil(self, &quot;menuClosing&quot;)
-    }
-
-    layout = {
-        {Layout.Text(&quot;Give me a hint&quot;), choose = function(menu)
-            menu:close()
-            self.menuClosing = true
-            local msg = &quot;&quot;
-            if GameState:isFlagSet(&quot;ep6intro&quot;) then
-                msg = &quot;Everyone in Knothole has something to say. {p60}Try talking to each person as Sally, Sonic, and B.&quot;
-            elseif GameState:isFlagSet(&quot;ep5_knothole&quot;) then
-                msg = &quot;Press left-shift to fly and left-shift again to fast fall!&quot;
-            elseif GameState:isFlagSet(&quot;ep4_tails_snowman&quot;) then
-                msg = &quot;Ride the pulley out of Knothole and head to the Great Forest to get the Freedom Stormer!&quot;
-            elseif GameState:isFlagSet(&quot;ep4_introdone&quot;) then
-                 msg = &quot;Tails could use some help with that snowman...&quot;
-            elseif GameState:isFlagSet(&quot;ep3_intro&quot;) then
-                msg = &quot;It's a beautiful day outside! {p60}Why are you spending it inside on the computer?&quot;
-            elseif GameState:isFlagSet(&quot;ep3_knotholerun&quot;) then
-                msg = &quot;It sounds like there's quite a bit of arguing between the Freedom Fighters and the Rebellion, doesn't it?&quot;
-            elseif GameState:isFlagSet(&quot;ep3_ffmeetingover&quot;) then
-                msg = &quot;Ride the pulley out of Knothole and head East to the Dark Swamp!{p60}... But before you do that{p60}... maybe take a rest, huh?&quot;
-            elseif GameState:isFlagSet(&quot;ep3_sallynap&quot;) then
-                msg = &quot;At this time of night, the view from the {h Lookout} must be breathtaking.&quot;
-            elseif GameState:isFlagSet(&quot;ep3_sallynap_over&quot;) then
-                msg = &quot;Ride the pulley out of Knothole and head East to the Dark Swamp!&quot;
-            end
-
-            self.scene:run {
-                menu,
-                descBox,
-                MessageBox {
-                    message = &quot;Computer: &quot;..msg,
-                    blocking = true,
-                    textSpeed = 4
-                }
-            }
-        end, desc = &quot;Forgot what you were supposed to be doing?&quot;}
-    }
-
-    if not GameState:isFlagSet(&quot;ep5_knothole&quot;) then
-        table.insert(layout, 1, {Layout.Text(&quot;Practice sneaking&quot;), choose = function(menu)
-                            self.scene:run {
-                                Parallel {menu,
-                                Menu {
-                                    layout = Layout {
-                                        {Layout.Text(&quot;Are you sure?&quot;), selectable = false},
-                                        {Layout.Text(&quot;Yes&quot;), choose = function(menu2)
-                                            menu:close()
-                                            menu2:close()
-                                            self.menuClosing = true
-                                            self.scene:run {
-                                                menu2,
-                                                menu,
-                                                descBox,
-                                                Do(function()
-                                                    self.scene.audio:stopMusic()
-                                                    self.scene:changeScene{map=&quot;stealthtut1&quot;, fun=&quot;pushScene&quot;, tutorial=true}
-                                                end),
-                                                MessageBox {
-                                                    message = &quot;Computer: Stealth simulation complete.&quot;,
-                                                    blocking = true
-                                                },
-                                                -- Hack to fix bug returning from battle
-                                                Do(function()
-                                                    self.scene.player.cinematicStack = 1
-                                                end)
-                                            }
-                                        end},
-                                        {Layout.Text(&quot;No&quot;), choose = function(menu2)
-                                            menu2:close()
-                                        end}
-                                    },
-                                    cancellable = true,
-                                    transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2+30),
-                                    selectedRow = 2
-                                }}
-                            }
-                        end, desc = &quot;Fighting isn't the only option.&quot;})
-        table.insert(layout, 1, {Layout.Text(&quot;Practice fighting&quot;), choose = function(menu)
-                            local fightMenuOpts = {{Layout.Text(&quot;Which boss?&quot;), selectable = false}}
-                            local bots = {&quot;rover&quot;, &quot;juggerbot&quot;, &quot;cyclops&quot;}
-                            for _, name in pairs(bots) do
-                                local bot = require (&quot;data/monsters/&quot;..name)
-                                table.insert(fightMenuOpts, {Layout.Text(bot.name), choose = function(menu2)
-                                    self.scene:run {
-                                        Menu {
-                                            layout = Layout {
-                                                {Layout.Text(&quot;Fight &quot;..bot.name..&quot;?&quot;), selectable = false},
-                                                {Layout.Text(&quot;Yes&quot;), choose = function(menu3)
-                                                    menu:close()
-                                                    menu2:close()
-                                                    menu3:close()
-                                                    self.menuClosing = true
-                                                    self.scene:run {
-                                                        menu3,
-                                                        menu2,
-                                                        menu,
-                                                        descBox,
-                                                        self.scene:enterBattle {
-                                                            opponents = {name},
-                                                            music = &quot;boss&quot;,
-                                                            bossBattle = true,
-                                                            practice = true
-                                                        },
-                                                        MessageBox{message=&quot;Computer: Fighting simulation complete.&quot;, blocking = true},
-                                                        -- Hack to fix bug returning from battle
-                                                        Do(function()
-                                                            self.scene.player.cinematicStack = 1
-                                                        end)
-                                                    }
-                                                end},
-                                                {Layout.Text(&quot;No&quot;), choose = function(menu3)
-                                                    menu3:close()
-                                                end}
-                                            },
-                                            cancellable = true,
-                                            transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2+30),
-                                            selectedRow = 2
-                                        }
-                                    }
-                                end})
-                            end
-                            self.scene:run {
-                                Parallel {menu,
-                                Menu {
-                                    layout = Layout(fightMenuOpts),
-                                    cancellable = true,
-                                    transform = Transform(love.graphics.getWidth()/2 + 200, love.graphics.getHeight()/2 + 30),
-                                    selectedRow = 2
-                                }}
-                            }
-                        end, desc = &quot;Practice fighting against past bosses.&quot;})
-    end
-
-    return BlockPlayer {
-        PlayAudio(&quot;sfx&quot;, &quot;nicolebeep&quot;, 1.0, true),
-        Parallel {
-            descBox,
-            Serial {
-                Wait(1),
-                Menu {
-                    layout = Layout(layout),
-                    cancellable = true,
-                    withClose = Do(function() descBox:close() end),
-                    transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30)
-                }
-            }
-        },
-        Do(function()
-            self:refreshKeyHint()
-        end)
-    }
-end</property>
-    <property name="sprite" type="file" value="../art/sprites/stool.png"/>
-   </properties>
-  </object>
-  <object id="54" name="Sally" type="BasicNPC" gid="6839" x="256" y="352" width="64" height="96">
-   <properties>
-    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="-16"/>
     <property name="alignOffsetY" type="float" value="-32"/>
     <property name="defaultAnim" value="idleleft"/>
     <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
@@ -287,15 +107,100 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap&quot;) and GameState:hasItem(&quot;Battery&quot;) then
+        GameState:useItem(require &quot;data/items/Battery&quot;)
+        GameState:setFlag(&quot;ep6_spoketosally_scrapheap2&quot;)
+        return BlockPlayer {
+            Do(function() self:facePlayer() end),
+            self:hop(),
+            MessageBox{message=&quot;Sally: Oh! {p80}Uh... {p60}thank you!{p80}... &quot;},
+            Animate(self.sprite, &quot;thinking&quot;),
+            MessageBox{message=&quot;Sally: Actually{p60}, I was able to make due without a new Battery{p80}, but I will definitely find a use for this!&quot;, sfx=&quot;levelup&quot;},
+            Wait(1),
+            Do(function() self.scene.player.state = &quot;saddown&quot; end),
+            MessageBox{message=&quot;Sonic: ...&quot;},
+            Wait(1),
+            Animate(self.sprite, &quot;thinking3&quot;),
+            MessageBox{message=&quot;Sally: *sigh* What I could really use now is a {h Bidirectional Signal Amplifier}...&quot;},
+            Wait(1),
+            Animate(self.sprite, &quot;worriedleft&quot;),
+            MessageBox{message=&quot;Sally: But Breezie tells me that no one in Scrapheap has one.&quot;},
+            Do(function()
+                if lastState == &quot;idleleft&quot; then
+                    self.scene.player.state = &quot;smileleft&quot;
+                elseif lastState == &quot;idleright&quot; then
+                    self.scene.player.state = &quot;smileright&quot;
+                elseif lastState == &quot;idledown&quot; then
+                    self.scene.player.state = &quot;smiledown&quot;
+                end
+            end),
+            self.scene.player:hop(),
+            MessageBox{message=&quot;Sonic: There's gotta be one out there in the dump though, right?&quot;},
+            Animate(self.sprite, &quot;frustratedright&quot;),
+            self:hop(),
+            MessageBox{message=&quot;Sally: Don't even think about it, Sonic! {p80}In your condition{p60}, with the {h Cheetah bot} out there?! {p80}You don't stand a chance!&quot;},
+            Do(function() self.scene.player.state = &quot;annoyeddown&quot; end),
+            self.scene.player:hop(),
+            MessageBox{message=&quot;Sonic: Hey! {p60}I may be a little impaired, but I can still handle myself!&quot;},
+            Animate(self.sprite, &quot;thinking&quot;),
+            self:hop(),
+            MessageBox{message=&quot;Sally: Promise me you won't go!&quot;},
+            Wait(2),
+            Do(function() self.scene.player.state = &quot;saddown&quot; end),
+            MessageBox{message=&quot;Sonic: Ok.&quot;},
+            Do(function() self:facePlayer() end),
+            self:hop(),
+            MessageBox{message=&quot;Sally: Thank you!&quot;},
+            Wait(1),
+            Animate(self.sprite, &quot;thinking3&quot;),
+            MessageBox{message=&quot;Sally: We'll just have to find another way to make this thing work...&quot;},
+        }
+    end
+
+    if self.sprite.selected == &quot;thinking&quot; or GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap2&quot;) then
+        return BlockPlayer {
+            Animate(self.sprite, &quot;thinking&quot;),
+            MessageBox{message=&quot;Sally: I could use a break...&quot;},
+            Do(function() self.scene.objectLookup.Breezie:facePlayer() end),
+            self.scene.objectLookup.Breezie:hop(),
+            MessageBox{message=&quot;Breezie: If you're taking a break, I'll take one too!&quot;},
+            self:hop(),
+            MessageBox{message=&quot;Sally: *exasperated breath*&quot;}
+        }
+    end
+
+    GameState:setFlag(&quot;ep6_spoketosally_scrapheap&quot;)
     return BlockPlayer {
+        Do(function() self:facePlayer() end),
         MessageBox{message=&quot;Sally: Sonic? {p80}What are you doing out of bed?&quot;},
+        Do(function()
+            if lastState == &quot;idleleft&quot; then
+                self.scene.player.state = &quot;smileleft&quot;
+            elseif lastState == &quot;idleright&quot; then
+                self.scene.player.state = &quot;smileright&quot;
+            elseif lastState == &quot;idledown&quot; then
+                self.scene.player.state = &quot;smiledown&quot;
+            end
+        end),
         MessageBox{message=&quot;Sonic: Hey, I'm just strechin' my legs a bit! {p80}How's it goin' in here?&quot;},
-        MessageBox{message=&quot;Sally: *sigh* I'm trying to boost the signal of this comms system, but I think it needs to draw more power than I'm supplying to it...&quot;},
-        MessageBox{message=&quot;Sally: I don't think I have another {h Battery} here{p60}\n, so I probably need to go around Scrapheap and see if someone is willing to lend me one.&quot;},
+        Do(function() self.scene.objectLookup.Breezie:facePlayer() end),
+        self.scene.objectLookup.Breezie:hop(),
+        MessageBox{message=&quot;Breezie: It's going great!! {p80}Right, Sally?&quot;},
+        Animate(self.sprite, &quot;thinking&quot;),
+        self:hop(),
+        MessageBox{message=&quot;Sally: *exasperated breath*&quot;},
+        MessageBox{message=&quot;Sally: Actually{p60}, I'm running into an issue right now.&quot;},
+        Animate(self.sprite, &quot;thinking3&quot;),
+        MessageBox{message=&quot;Sally: I'm trying to boost the signal of this comms system{p80}, but I think it needs to draw more power than I'm supplying to it...&quot;},
+        MessageBox{message=&quot;Sally: I don't think I have another {h Battery} around\nhere{p60}, so I probably need to go around Scrapheap and\nsee if someone is willing to lend me one.&quot;},
         MessageBox{message=&quot;Sonic: Is that all? I'll get it for ya, no prob!&quot;},
+        Do(function() self:facePlayer() end),
         MessageBox{message=&quot;Sally: Really? {p80}Are you sure?&quot;},
-        MessageBox{message=&quot;Sonic: Absolutely! {p80}You just hang here, take a load off! {p80}I'll be back with the Power Cord before ya know it!&quot;},
-        MessageBox{message=&quot;Sally: {h Battery}.&quot;},
+        MessageBox{message=&quot;Sonic: Absolutely! {p80}You just hang here{p60}, take a load\noff!{p80} I'll be back with the {h Power Cord} before ya know it!&quot;},
+        self:hop(),
+        Animate(self.sprite, &quot;thinking&quot;),
+        MessageBox{message=&quot;Sally: {h Battery}!&quot;},
+        self.scene.player:hop(),
         MessageBox{message=&quot;Sonic: Right! {p80}{h Battery}! {p80}That's what I said!&quot;},
         Do(function()
             self.scene.player.state = lastState
@@ -306,7 +211,7 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/sally.png"/>
    </properties>
   </object>
-  <object id="55" name="Breezie" type="BasicNPC" gid="6839" x="256" y="480" width="64" height="96">
+  <object id="55" name="Breezie" type="BasicNPC" gid="6839" x="288" y="416" width="64" height="96">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="alignOffsetY" type="float" value="-32"/>
@@ -331,6 +236,10 @@ local Layout = require &quot;util/Layout&quot;
 local NPC = require &quot;object/NPC&quot;
 
 return function(self)
+    if self.scene.objectLookup.Sally.state == NPC.STATE_TOUCHING then
+        return Action()
+    end
+
     local lastState = self.scene.player.state
     return BlockPlayer {
         self:hop(),
@@ -344,6 +253,43 @@ return function(self)
     }
 end</property>
     <property name="sprite" type="file" value="../art/sprites/breezie.png"/>
+   </properties>
+  </object>
+  <object id="56" name="Computer" type="BasicNPC" gid="4565" x="224" y="352" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="-8"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="computer_idle"/>
+    <property name="nonight" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/p.png"/>
+   </properties>
+  </object>
+  <object id="57" name="Satellite" type="BasicNPC" gid="4565" x="192" y="416" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="-8"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="satellie_idle"/>
+    <property name="nonight" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/p.png"/>
+   </properties>
+  </object>
+  <object id="58" name="Generator" type="BasicNPC" gid="4565" x="320" y="256" width="64" height="64">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="-16"/>
+    <property name="alignOffsetY" type="float" value="8"/>
+    <property name="defaultAnim" value="old_battery_idle"/>
+    <property name="sprite" type="file" value="../art/sprites/p.png"/>
+   </properties>
+  </object>
+  <object id="60" name="Generator" type="BasicNPC" gid="4565" x="416" y="256" width="64" height="64">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetY" type="float" value="8"/>
+    <property name="defaultAnim" value="old_battery_idle"/>
+    <property name="sprite" type="file" value="../art/sprites/p.png"/>
    </properties>
   </object>
  </objectgroup>
@@ -379,13 +325,13 @@ end</property>
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,119,119,119,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,119,119,0,119,119,119,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,119,119,0,119,119,119,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,119,119,119,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,11084,11084,11084,11084,11084,11084,11084,11084,11084,11084,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,11084,11084,11084,11084,11084,11084,11084,11084,11084,11084,11084,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,
+0,0,0,0,0,0,11084,11084,0,0,0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,
+0,0,0,0,0,0,11084,11084,0,0,0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,
+0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,0,0,11084,11084,11084,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

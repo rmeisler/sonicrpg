@@ -298,9 +298,9 @@ return function(scene, hint)
 		scrapheapLayers[2].opacity = 1
 		scrapheapLayers[3].opacity = 1
 
-		return Serial {
+		return Spawn(Serial {
 			AudioFade("music", 1, 0, 0.5),
 			PlayAudio("music", "sonicaimless", 1, true, true)
-		}
+		})
 	end
 end

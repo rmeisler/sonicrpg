@@ -114,5 +114,11 @@ return {
 			frames = {{15,2},{16,2}},
 			speed = 0.2
 		},
+		satellie_idle = {
+			frames = {{16,3}}
+		},
+		old_battery_idle = {
+			frames = {{15,3}}
+		},
     }
 }

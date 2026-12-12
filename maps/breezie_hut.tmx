@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="54">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="56">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/breezie_hut.lua"/>
@@ -45,17 +45,17 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11202,11203,11204,11205,11206,11207,11208,11209,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11231,11232,11233,11234,11235,11236,11237,11238,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11260,11261,11262,11263,11264,11265,11266,11267,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11289,11290,11291,11292,11293,11294,11295,11296,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11318,11319,11320,11321,11322,11323,11324,11325,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,11347,11348,11349,11350,11351,11352,11353,11354,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,10875,10876,10877,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,10904,10905,10906,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10561,10562,10563,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,10691,10692,0,10590,10591,10592,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,10720,10721,0,10619,10620,10621,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10648,10649,10650,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10677,10678,10679,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11201,11202,11203,11204,11205,11206,11207,11208,11209,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11230,11231,11232,11233,11234,11235,11236,11237,11238,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11259,11260,11261,11262,11263,11264,11265,11266,11267,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11288,11289,11290,11291,11292,11293,11294,11295,11296,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11317,11318,11319,11320,11321,11322,11323,11324,11325,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,11346,11347,11348,11349,11350,11351,11352,11353,11354,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,10933,10934,10935,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -80,116 +80,43 @@
     <property name="spawn_point" value="BreezieHutDoor"/>
    </properties>
   </object>
-  <object id="53" name="SallysBed" type="BasicNPC" gid="6839" x="192" y="384" width="192" height="64">
+  <object id="55" name="Drawer" type="BasicNPC" gid="6839" x="256" y="288" width="64" height="64">
    <properties>
-    <property name="align" value="bottom_left"/>
-    <property name="alignOffsetX" type="float" value="8"/>
-    <property name="defaultAnim" value="scrapheap"/>
-    <property name="onInteract">local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+    <property name="ghost" type="bool" value="true"/>
+    <property name="onInteract">local MessageBox = require &quot;actions/MessageBox&quot;
 local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
 local Do = require &quot;actions/Do&quot;
-local MessageBox = require &quot;actions/MessageBox&quot;
-local Action = require &quot;actions/Action&quot;
-local Animate = require &quot;actions/Animate&quot;
-local PlayAudio = require &quot;actions/PlayAudio&quot;
-local AudioFade = require &quot;actions/AudioFade&quot;
-local Serial = require &quot;actions/Serial&quot;
-local Parallel = require &quot;actions/Parallel&quot;
-local Ease = require &quot;actions/Ease&quot;
-
 local Layout = require &quot;util/Layout&quot;
 local Transform = require &quot;util/Transform&quot;
 
 return function(self)
-    if GameState.leader == &quot;sally&quot; then
-        if GameState:isFlagSet(&quot;ep3_ffmeetingover&quot;) then
-            return BlockPlayer {
-                MessageBox{message=&quot;Sally: Hmmm...{p60} this bed looks so inviting.&quot;},
-                Do(function()
-                    self.scene.player.noIdle = true
-                    self.scene.player.sprite:setAnimation(&quot;thinking&quot;)
-                end),
-                MessageBox{message=&quot;Sally: Maybe I could lay down for just a second...{p60} to rest my eyes...&quot;},
-                Menu {
-                    layout = Layout {
-                        {Layout.Text(&quot;Take a rest?&quot;), selectable = false},
-                        {Layout.Text(&quot;Yes&quot;), choose = function(menu)
-                            menu:close()
-                            GameState:setFlag(&quot;ep3_sallynap&quot;)
-                            self.isInteractable = false
-                            self.usableBy = {}
-                            self.scene.player:removeKeyHint()
-                            self:run {
-                                menu,
-                                Do(function()
-                                    self.scene.player.sprite.visible = false
-                                    self.scene.player.dropShadow.hidden = true
-                                    self.scene.player.x = self.scene.objectLookup.SallysBed.x + 70
-                                    self.scene.player.y = self.scene.objectLookup.SallysBed.y + 90
-                                    self.scene.player:removeKeyHint()
-                                end),
-                                Do(function() self.scene.player:removeKeyHint() end),
-                                Animate(self.scene.objectLookup.SallysBed.sprite, &quot;sleeping&quot;),
-                                AudioFade(&quot;music&quot;, 1.0, 0.0, 0.5),
-                                PlayAudio(&quot;music&quot;, &quot;nap&quot;, 1.0, true),
-                                Do(function()
-                                    self.scene:changeScene {
-                                        map=&quot;sallyshut&quot;,
-                                        fadeOutSpeed=0.15,
-                                        fadeInSpeed=0.15,
-                                        hint = &quot;sleep&quot;,
-                                        nighttime = true
-                                    }
-                                end),
-                                Do(function() end)
-                            }
-                        end},
-                        {Layout.Text(&quot;No&quot;), choose = function(menu)
-                            menu:close()
-                            self:run {
-                                menu,
-                                Do(function() self:refreshKeyHint() end)
-                            }
-                        end},
-                        colWidth = 200
-                    },
-                    transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30),
-                    selectedRow = 2,
-                    cancellable = true
-                },
-                Do(function()
-                    self.scene.player.noIdle = false
-                end)
-            }
-        else
-            return BlockPlayer {
-                MessageBox{message=&quot;Sally: I definitely did not get enough sleep last night...{p60} and this bed looks so inviting...&quot;},
-                Do(function()
-                    self.scene.player.noIdle = true
-                    self.scene.player.sprite:setAnimation(&quot;thinking&quot;)
-                end),
-                MessageBox{message=&quot;Sally: No, no, Sally-girl.{p60} Stay strong!&quot;},
-                Do(function()
-                    self.scene.player.noIdle = false
-                    self.scene.player.sprite:setAnimation(&quot;idledown&quot;)
-                end)
-            }
-        end
-    else
-        return Action()
-    end
-end</property>
-    <property name="onScan">local BlockPlayer = require &quot;actions/BlockPlayer&quot;
-local MessageBox = require &quot;actions/MessageBox&quot;
-
-return function(self)
     return BlockPlayer {
-        MessageBox {message=&quot;Nicole: This is your bed, {p40}Sally.&quot;},
-        MessageBox {message=&quot;Nicole: ...{p40}are you tired or something?&quot;}
+        MessageBox {message = &quot;On the desk is Breezie's diary...&quot;, blocking = true, textSpeed = 3},
+        Menu {
+        layout = Layout {
+            {Layout.Text(&quot;Read it?&quot;), selectable = false},
+            {Layout.Text(&quot;Yes&quot;), choose = function(menu)
+                    menu:close()
+                    self.scene:run {
+                        menu,
+                        MessageBox{message=&quot;Diary: I can't believe I beat up Robotnik{p60} and then beat him in a race!&quot;, blocking = true, textSpeed = 3},
+                        MessageBox{message=&quot;Diary: Maybe he's not so tough after all...&quot;, blocking = true, textSpeed = 3}
+                    }
+                end},
+                {Layout.Text(&quot;No&quot;), choose = function(menu)
+                    menu:close()
+                end}
+            },
+            cancellable = true,
+            selectedRow = 2,
+            transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30)
+        },
+        Do(function()
+            self:refreshKeyHint()
+        end)
     }
 end</property>
-    <property name="sprite" type="file" value="../art/sprites/sallybed.png"/>
-    <property name="usableBy" value="sally"/>
    </properties>
   </object>
  </objectgroup>
@@ -199,12 +126,12 @@ end</property>
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10456,10457,10458,10459,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10485,10486,10487,10488,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10514,10515,10516,10517,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10543,10544,10545,10546,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10572,10573,10574,10575,10575,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,10601,10602,10603,0,10604,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,10575,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,10604,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,10604,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -225,10 +152,10 @@ end</property>
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,10911,10911,10992,10992,10992,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,10992,10911,10911,10992,10992,10992,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,10992,10992,10911,10992,10992,10992,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,10992,10992,10992,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="339">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="340">
  <properties>
   <property name="battlebg" type="file" value="../art/backgrounds/robotwastelandbg.png"/>
   <property name="bgm" type="file" value="../audio/music/battle.ogg"/>
@@ -1514,7 +1514,9 @@ return function(self)
     return BlockPlayer {
         Do(function()
             self.scene.player.hidekeyhints[self] = true
+            self.scene.player.state = &quot;smileright&quot;
         end),
+        self.scene.player:hop(),
         MessageBox{message=&quot;Sonic: Now we're talkin'! {p60}I'm starving!&quot;},
         DialogueChoice(
             &quot;Use Chilidog Vending Machine?&quot;,
@@ -1522,13 +1524,20 @@ return function(self)
                 {&quot;Yes&quot;,
                     function(menu)
                         menu:close()
-                        self.isOn = not self.isOn
 
                         self.scene:run(Spawn(BlockPlayer {
-                            Ease(smogLayer, &quot;opacity&quot;, self.isOn and 0 or 0.5, 0.5),
-                            Do(function() self.scene.player.state = self.isOn and &quot;pose&quot; or &quot;irritated&quot; end),
-                            MessageBox{message=self.isOn and &quot;Sonic: Hey, I can actually breath again!&quot; or &quot;Sonic: Why did I do that?&quot;, sfx=self.isOn and &quot;levelup&quot; or &quot;error&quot;},
+                            PlayAudio(&quot;sfx&quot;, &quot;cooking&quot;, 1, true),
+                            self:hop(),
+                            Wait(2),
+                            self:hop(),
+                            Wait(2),
+                            self:hop(),
+                            Wait(2),
+                            self:hop(),
+                            Wait(2),
+                            MessageBox{message=&quot;You received a {h Synthetic Chilidog}!&quot;, sfx=&quot;levelup&quot;},
                             Do(function()
+                                GameState:grantItem(require &quot;data/items/SyntheticChilidog&quot;, 1)
                                 self.scene.player.state = &quot;idledown&quot;
                                 self.scene.player.hidekeyhints[self] = false
                             end)
@@ -2425,14 +2434,64 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
-    if GameState:isFlagSet(&quot;scrapheap_trade_1&quot;) then
+    if not GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap&quot;) then
         return BlockPlayer {
+            Do(function() self:facePlayer() end),
             self:hop(),
-            MessageBox{message=&quot;Daryl: Thanks for the Scrap Metal!&quot;}
+            MessageBox{message=&quot;Daryl: Don't be alarmed by our robust security system!&quot;},
+            MessageBox{message=&quot;Daryl: Although we welcome all bots from the wasteland to live with us{p60}, we've found that it takes most bots a little while for their attack programming to cool down...&quot;}
+        }
+    end
+
+    if GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap2&quot;) and not GameState:isFlagSet(&quot;scrapheap_trade_2&quot;) then
+        return BlockPlayer {
+            Do(function() self:facePlayer() end),
+            self:hop(),
+            MessageBox{message=&quot;Daryl: Would you be able to spare {h 3 Synthetic Chilidogs}?&quot;},
+            DialogueChoice(
+                &quot;Give Scrap Metal?&quot;,
+                {
+                    {&quot;Yes&quot;,
+                        function(menu)
+                            menu:close()
+
+                            if GameState:hasItems(&quot;Synthetic Chilidogs&quot;, 3) then
+                                GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
+                                GameState:setFlag(&quot;scrapheap_trade_2&quot;)
+                                self:run(BlockPlayer {
+                                    self:hop(),
+                                    MessageBox{message=&quot;Daryl: Thanks!&quot;, sfx=&quot;levelup&quot;},
+                                    MessageBox{message=&quot;Daryl: Let me give you something in return...&quot;},
+                                    MessageBox{message=&quot;You received a {h Light Bulb}!&quot;, sfx=&quot;levelup&quot;},
+                                })
+                            else
+                                self:run(BlockPlayer {MessageBox{message=&quot;Daryl: It seems like you don't have enough Synthetic Chilidogs...&quot;, sfx=&quot;error&quot;}})
+                            end
+                        end},
+                    {&quot;No&quot;,
+                        function(menu)
+                            menu:close()
+                            
+                            self:run(BlockPlayer {MessageBox{message=&quot;Daryl: Aw man...&quot;}})
+                        end}
+                }
+            ),
+            Do(function()
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
+    if GameState:isFlagSet(&quot;scrapheap_trade_2&quot;) or GameState:isFlagSet(&quot;scrapheap_trade_1&quot;) then
+        return BlockPlayer {
+        Do(function() self:facePlayer() end),
+            self:hop(),
+            MessageBox{message=&quot;Daryl: I love to barter!&quot;}
         }
     end
 
     return BlockPlayer {
+        Do(function() self:facePlayer() end),
         self:hop(),
         MessageBox{message=&quot;Daryl: Would you be able to spare {h 5} pieces of\n{h Scrap Metal}?&quot;},
         DialogueChoice(
@@ -2442,7 +2501,7 @@ return function(self)
                     function(menu)
                         menu:close()
 
-                        if GameState:hasItems(&quot;Scrap Metal&quot;, 3) then
+                        if GameState:hasItems(&quot;Scrap Metal&quot;, 5) then
                             GameState:grantItem(require &quot;data/items/Battery&quot;, 1)
                             GameState:setFlag(&quot;scrapheap_trade_1&quot;)
                             self:run(BlockPlayer {
@@ -2550,7 +2609,7 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
-    if GameState:isFlagSet(&quot;scrapheap_trade_4&quot;) then
+    if GameState:isFlagSet(&quot;scrapheap_trade_3&quot;) then
         return BlockPlayer {
             MessageBox{message=&quot;Coconuts: I been lookin' for a new bulb for weeks!&quot;}
         }
@@ -2561,7 +2620,7 @@ return function(self)
             Animate(self.sprite, &quot;crouchleft&quot;),
             self:hop(),
             Animate(self.sprite, &quot;idleleft&quot;),
-            MessageBox{message=&quot;Coconuts: ...{p80} you doin' anything with that {h Light Bulb}?&quot;, textSpeed=3},
+            MessageBox{message=&quot;Coconuts: Hey there...{p80} you doin' anything with that {h Light Bulb}?&quot;, textSpeed=3},
             DialogueChoice(
                 &quot;Give Light Bulb?&quot;,
                 {
@@ -2569,7 +2628,7 @@ return function(self)
                         function(menu)
                             menu:close()
     
-                            GameState:setFlag(&quot;scrapheap_trade_4&quot;)
+                            GameState:setFlag(&quot;scrapheap_trade_3&quot;)
                             self:run(BlockPlayer {
                                 MessageBox{message=&quot;Coconuts: Pleasure doin' b'ness with ya!&quot;, sfx=&quot;levelup&quot;},
                                 Animate(self.sprite, &quot;crouchleft&quot;),
@@ -2577,7 +2636,21 @@ return function(self)
                                     self:hop(),
                                     Ease(self, &quot;x&quot;, function() return self.x - 64 end, 2, &quot;linear&quot;)
                                 },
-                                Animate(self.sprite, &quot;idleleft&quot;)
+                                Animate(self.sprite, &quot;idleleft&quot;),
+                                self.scene.objectLookup.Scratch:hop(),
+                                MessageBox{message=&quot;Scratch: Hey! {p80}Rust monkey! {p80}You're not supposed to let anyone leave!&quot;},
+                                MessageBox{message=&quot;Sonic: Chill, metal heads! {p80}I'll be back in a Sonic second.&quot;},
+                                self.scene.objectLookup.Grounder:hop(),
+                                MessageBox{message=&quot;Grounder: Duh{p80}, but Breezie says--&quot;},
+                                MessageBox{message=&quot;Sonic: Look{p60}, guys--{p80} I already told Breezie I'm goin' and she said it was fine! {p80}I'll see ya when I get back!&quot;},
+                                self.scene.objectLookup.Coconuts:hop(),
+                                MessageBox{message=&quot;Coconuts: Ya see? {p80}It's all koshah!&quot;},
+                                self.scene.objectLookup.Scratch:hop(),
+                                MessageBox{message=&quot;Scratch: You idiots! {p80}Ba-HA! {p80}Obviously the hedgehog is up to no good!&quot;},
+                                self.scene.objectLookup.Grounder:hop(),
+                                MessageBox{message=&quot;Grounder: Duh{p80}, uh oh! {p80}W-Whadda we do, Scratch?&quot;},
+                                self.scene.objectLookup.Scratch:hop(),
+                                MessageBox{message=&quot;Scratch: We follow him!&quot;}
                             })
                         end},
                     {&quot;No&quot;,
@@ -2686,6 +2759,12 @@ return function(self)
     }
 end</property>
     <property name="sprite" type="file" value="../art/sprites/scratch.png"/>
+   </properties>
+  </object>
+  <object id="339" name="Chest3" type="Chest" gid="2311" x="2720" y="2176" width="64" height="64">
+   <properties>
+    <property name="ScrapMetal" type="int" value="1"/>
+    <property name="sprite" type="file" value="../art/sprites/chest2.png"/>
    </properties>
   </object>
  </objectgroup>

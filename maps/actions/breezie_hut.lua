@@ -69,8 +69,8 @@ return function(scene, hint)
 		)
 	end
 
-	return Serial {
+	return Spawn(Serial {
 		AudioFade("music", 1, 0, 0.5),
 		PlayAudio("music", "breeziebackstory", 1, true, true)
-	}
+	})
 end

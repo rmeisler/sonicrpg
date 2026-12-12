@@ -12,7 +12,7 @@ return {
 	startingstats = {
 		startxp = 0,
 		maxhp   = 450,
-		maxsp   = 10,
+		maxsp   = 0,
 		attack  = 8,
 		defense = 7,
 		speed   = 10,
@@ -23,7 +23,7 @@ return {
 	maxstats = {
 		startxp = 95000,
 		maxhp   = 10000,
-		maxsp   = 100,
+		maxsp   = 0,
 		attack  = 80,
 		defense = 70,
 		speed   = 100,
@@ -51,6 +51,46 @@ return {
 	},
 	
 	levelup = {
+		[1] = {
+			messages = {},
+			skills = {
+				require "data/battle/skills/Spindash",
+			}
+		},
+		[2] = {
+			messages = {"Sonic learned \"Roundabout\"!"},
+			skills = {
+				require "data/battle/skills/Spindash",
+				require "data/battle/skills/Roundabout",
+			}
+		},
+		[4] = {
+			messages = {"Sonic learned \"Tease\"!"},
+			skills = {
+				require "data/battle/skills/Spindash",
+				require "data/battle/skills/Roundabout",
+				require "data/battle/skills/Tease"
+			}
+		},
+		[6] = {
+			messages = {"Sonic learned \"Slam\"!"},
+			skills = {
+				require "data/battle/skills/Spindash",
+				require "data/battle/skills/Roundabout",
+				require "data/battle/skills/Tease",
+				require "data/battle/skills/Slam"
+			}
+		},
+		[8] = {
+			messages = {"Sonic learned \"Pummel\"!"},
+			skills = {
+				require "data/battle/skills/Spindash",
+				require "data/battle/skills/Roundabout",
+				require "data/battle/skills/Tease",
+				require "data/battle/skills/Slam",
+				require "data/battle/skills/Pummel"
+			}
+		},
 	},
 	
 	specialmove = require "data/specialmoves/disabled",

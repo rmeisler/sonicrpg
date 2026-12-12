@@ -75,6 +75,19 @@ return {
 			speed = 0.2
 		},
 		
+		smileright = {
+            frames = {{7,0}}
+        },
+		smileleft = {
+			frames = {{7,1}}
+		},
+		smiledown = {
+			frames = {{7,2}}
+		},
+		smileup = {
+			frames = {{0,3}}
+		},
+		
 		worriedlookupright = {
             frames = {{5,0}}
         },
