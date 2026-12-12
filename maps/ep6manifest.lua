@@ -147,6 +147,11 @@ return {
     },
 	{
         type = "map",
+        file = "maps/robot_wasteland8.lua",
+		primary = true -- testing
+    },
+	{
+        type = "map",
         file = "maps/scrapheap.lua",
 		--primary = true -- testing
     },
