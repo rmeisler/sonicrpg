@@ -2462,11 +2462,11 @@ return function(self)
                 {&quot;Yes&quot;,
                     function(menu)
                         menu:close()
+                        self.scene.noBattleMusic = false
                         self.scene:run(Spawn(BlockPlayer{
                             AudioFade(&quot;music&quot;, 1, 0, 0.5),
-                            Do(function() self.scene.player.state = &quot;pose&quot; end),
                             MessageBox{message=&quot;Found a {h Bidirectional Signal Amplifier}!&quot;, sfx=&quot;levelup&quot;},
-                            Do(function() self.scene.player.state = &quot;idledown&quot; end),
+                            Do(function() self.scene.player.state = &quot;pose&quot; end),
                             MessageBox{message=&quot;Sonic: Time to bring this back to Sal!&quot;},
                             Do(function()
                                 self.scene.objectLookup.Cheetah.hidden = false
@@ -2474,10 +2474,16 @@ return function(self)
                             end),
                             PlayAudio(&quot;sfx&quot;, &quot;cheetarun&quot;, 1, true),
                             Move(self.scene.objectLookup.Cheetah, self.scene.objectLookup.CheetahWaypoint, &quot;run&quot;),
-                            Do(function() self.scene.objectLookup.Cheetah.sprite:setAnimation(&quot;idleup&quot;) end),
-                            Wait(1),
-                            PlayAudio(&quot;music&quot;, &quot;sonicscared&quot;, 1, true, true),
-                            Wait(2),
+                            Do(function()
+                                self.scene.objectLookup.Cheetah.sprite:setAnimation(&quot;idleup&quot;)
+                                self.scene.player.state = &quot;shock&quot;
+                            end),
+                            self.scene.player:hop(),
+                            self.scene:enterBattle {
+                                opponents = {&quot;cheetah2&quot;},
+                                initiative = &quot;cinematic&quot;,
+                                music = &quot;ep6trapped&quot;
+                            },
                             Do(function() self:permanentRemove() end)
                         }))
                     end},

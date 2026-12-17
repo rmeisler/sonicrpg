@@ -799,6 +799,11 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/sonictheme3.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
 		file = "audio/music/breeziebackstory.ogg",
 		category = "music",
 		looping=true

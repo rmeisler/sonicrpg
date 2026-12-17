@@ -117,7 +117,7 @@ return function(self, target)
 		
 		IfElse(
 			function() return self.keycodeSuccess end,
-			Serial {
+			target.onTalk and target:onTalk(self) or Serial {
 				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
 				Wait(1),

@@ -34,6 +34,12 @@ return {
 			frames = {{7,4},{8,4},{9,4},{9,4},{9,4},{9,4}},
 			speed = 0.1
 		},
+		worried1 = {
+			frames = {{7,5}}
+		},
+		worried2 = {
+			frames = {{8,5}}
+		},
 		legpain1 = {
 			frames = {{2,5}}
 		},
