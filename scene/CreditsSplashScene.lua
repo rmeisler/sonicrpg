@@ -125,7 +125,7 @@ Reggie Meisler/RedG
 Billy Adams
 Jesse Rose/GreenCauldron08
 AmeixaRoxa
-Artis Armageddon
+Asher L.
 Diego Leal E (Robotnik Boss Theme)
 Julia Jayhan Handschin (Ep 6 Credits Theme)
 Ilya Rappu/PicnikSonik
@@ -195,7 +195,7 @@ dataexpunded
 McMistle
 ScaleyFoxy
 Ilya Rappu/PicnikSonik
-Artis Armageddon
+Asher L.
 Fieryfurnace
 Jacob Berkley/Good Ol' Groovy Jake
 supermariobro58
