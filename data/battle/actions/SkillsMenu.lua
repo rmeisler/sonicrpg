@@ -25,13 +25,25 @@ return function(self, mainMenu)
 		Layout.Text(string.format("%2s", "")),
 		choose = function() end
 	}
-	local layout = {
+	local pages = {}
+	table.insert(pages, {
 		Layout.Columns{ columnTemplate, columnTemplate },
 		Layout.Columns{ columnTemplate, columnTemplate },
 		Layout.Columns{ columnTemplate, columnTemplate },
-	}
+	})
+	local pageIndex = 1
 	local index = 0
 	for _, skill in pairs(GameState:getSkills(self.id)) do
+		if index > 5 then
+			index = 0
+			pageIndex = pageIndex + 1
+			table.insert(pages, {
+				Layout.Columns{ columnTemplate, columnTemplate },
+				Layout.Columns{ columnTemplate, columnTemplate },
+				Layout.Columns{ columnTemplate, columnTemplate },
+			})
+		end
+
 		local chooseFun
 		if skill.target == TargetType.None then
 			chooseFun = function(menu)
@@ -86,7 +98,8 @@ return function(self, mainMenu)
 				end
 			end
 		end
-		layout[math.floor(index / 2) + 1].__columns[(index % 2) + 1] = {
+		print("pageIndex = "..tostring(pageIndex)..", index = "..tostring(index))
+		pages[pageIndex][math.floor(index / 2) + 1].__columns[(index % 2) + 1] = {
 			Layout.Text(string.format("%s%"..tostring(10 - skill.name:len()).."s", skill.name, "")),
 			Layout.Text{text={{255,255,0}, string.format("%s%"..tostring(skill.cost >= 10 and 0 or 1).."s", skill.cost, "")}},
 			choose = chooseFun,
@@ -96,10 +109,11 @@ return function(self, mainMenu)
 	end
 
 	local menu = Menu {
-		layout = Layout(layout),
+		layout = Layout(pages[1]),
 		cancellable = true,
 		transform = Transform(315, love.graphics.getHeight() - 85),
-		color = {255,255,255,255}
+		color = {255,255,255,255},
+		pages = pages
 	}
 	
 	local remainingSp = Menu {

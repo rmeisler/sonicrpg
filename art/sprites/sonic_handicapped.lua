@@ -1,12 +1,56 @@
 return {
     image = "sonic_handicapped.png",
-    starting = "idleright",
+    starting = "idle",
     w = 47,
     h = 55,
 
     animations = {
 		pose = {
 			frames = {{0,4}}
+		},
+		victory = {
+			frames = {{0,4}}
+		},
+		
+		idle = {
+			frames = {{0,1}}
+		},
+		backward = {
+			frames = {{0,0}}
+		},
+		crouch = {
+			frames = {{4,5}}
+		},
+		leap = {
+			frames = {{5,5}}
+		},
+		leap_dodge = {
+			frames = {{6,5}}
+		},
+		spin = {
+			frames = {{6,4}}
+		},
+		throw = {
+			frames = {{7,4},{8,4},{9,4},{9,4},{9,4},{9,4}},
+			speed = 0.1
+		},
+		legpain1 = {
+			frames = {{2,5}}
+		},
+		legpain2 = {
+			frames = {{3,5}}
+		},
+		hurt = {
+			frames = {{4,4}}
+		},
+		hurt2 = {
+			frames = {{1,5}}
+		},
+		stun = {
+            frames = {{0,5}}
+        },
+		dead = {
+			frames = {{5,4}}
 		},
 		
 		climb_1 = {
@@ -21,29 +65,29 @@ return {
 		},
 		
 		hideright = {
-			frames = {{2,4}}
+			frames = {{8,0}}
 		},
 		hideleft = {
-			frames = {{4,4}}
-		},
-		hideup = {
-			frames = {{6,4}}
+			frames = {{8,1}}
 		},
 		hidedown = {
-			frames = {{8,4}}
+			frames = {{8,2}}
 		},
 		hidedownhand = {
-			frames = {{9,4}}
+			frames = {{9,2}}
+		},
+		hideup = {
+			frames = {{8,3}}
 		},
 		
 		peekright = {
-			frames = {{3,4}}
+			frames = {{9,0}}
 		},
 		peekleft = {
-			frames = {{5,4}}
+			frames = {{9,1}}
 		},
 		peekup = {
-			frames = {{7,4}}
+			frames = {{9,3}}
 		},
 	
 		idleright = {

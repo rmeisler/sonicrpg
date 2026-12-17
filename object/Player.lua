@@ -250,7 +250,7 @@ function Player:updateKeyHint()
 				end
 			end
 			-- FIXME: Maybe make directional hide hint work better
-			--self:showKeyHint(false, nil, "press"..dir)
+			self:showKeyHint(false, nil, "press"..dir)
 		elseif closestKeyHint.isInteractable then
 			self:showKeyHint(true, closestKeyHint.specialHintPlayer)
 		end
@@ -955,6 +955,8 @@ function Player:basicUpdate(dt)
 				self:isFacing("right") and
 			    not (love.keyboard.isDown("up") or love.keyboard.isDown("down"))
 			then
+				self.origX = self.x
+				self.origY = self.y
 				self.y = spot.y + spot.sprite.h*2 - self.sprite.h + 1
 				--self.sprite.sortOrderY = spot.y + spot.sprite.h*2 + 1
 				self.state = Player.STATE_HIDERIGHT
@@ -975,17 +977,30 @@ function Player:basicUpdate(dt)
 						},
 						Serial {
 							Ease(self.scene.camPos, "x", 0, 5, "inout"),
-							Do(function()
-								self.cinematic = false
-								if not next(self.investigators) then
-									self.state = Player.STATE_IDLERIGHT
-									--self.sprite.sortOrderY = nil
-								end
-							end),
-							Wait(1),
-							Do(function()
-								self.hidingDirection = nil
-							end)
+							While(
+								function()
+									return love.keyboard.isDown("right")
+								end,
+								Repeat(Action()),
+								Serial {
+									Do(function()
+										self.cinematic = false
+										self.dropShadowOverrideY = nil
+										self.x = self.origX
+										self.y = self.origY
+										--self.scene.camPos.x = 0
+										--self.scene.camPos.y = 0
+										if not next(self.investigators) then
+											self.state = Player.STATE_IDLERIGHT
+										end
+									end),
+									Wait(1),
+									Do(function()
+										-- Hold hiding direction power for a little
+										self.hidingDirection = nil
+									end)
+								}
+							)
 						}
 					)
 				)
@@ -1024,6 +1039,8 @@ function Player:basicUpdate(dt)
 				self:isFacing("left") and
 				not (love.keyboard.isDown("up") or love.keyboard.isDown("down"))
 			then
+				self.origX = self.x
+				self.origY = self.y
 				self.y = spot.y + spot.sprite.h*2 - self.sprite.h + 1
 				--self.sprite.sortOrderY = spot.y + spot.sprite.h*2 + 1
 				self.state = Player.STATE_HIDELEFT
@@ -1044,17 +1061,30 @@ function Player:basicUpdate(dt)
 						},
 						Serial {
 							Ease(self.scene.camPos, "x", 0, 5, "inout"),
-							Do(function()
-								self.cinematic = false
-								if not next(self.investigators) then
-									self.state = Player.STATE_IDLELEFT
-									--self.sprite.sortOrderY = nil
-								end
-							end),
-							Wait(1),
-							Do(function()
-								self.hidingDirection = nil
-							end)
+							While(
+								function()
+									return love.keyboard.isDown("left")
+								end,
+								Repeat(Action()),
+								Serial {
+									Do(function()
+										self.cinematic = false
+										self.dropShadowOverrideY = nil
+										self.x = self.origX
+										self.y = self.origY
+										--self.scene.camPos.x = 0
+										--self.scene.camPos.y = 0
+										if not next(self.investigators) then
+											self.state = Player.STATE_IDLELEFT
+										end
+									end),
+									Wait(1),
+									Do(function()
+										-- Hold hiding direction power for a little
+										self.hidingDirection = nil
+									end)
+								}
+							)
 						}
 					)
 				)
@@ -1079,11 +1109,14 @@ function Player:basicUpdate(dt)
 			local _, spot = next(self.inHidingSpot)
 			if not isSwatbot and
 			   spot and
+			   self:spacialRelation(hotspots, spot) == "above" and
 			   not spot.noHideDown and
 			   self:isFacing("down") and
 			   not (love.keyboard.isDown("left") or love.keyboard.isDown("right"))
 			then
 				self.state = Player.STATE_HIDEDOWN
+				self.origX = self.x
+				self.origY = self.y
 				self.x = spot.x + self.scene:getTileWidth() + (spot.object.properties.hideOffset or 0) - 7
 				self.y = spot.y + spot.sprite.h*2 - self.height - spot.object.height + 16
 				self.cinematic = true
@@ -1110,20 +1143,31 @@ function Player:basicUpdate(dt)
 									Ease(self, "x", self.x, 5, "inout"),
 									Ease(self.scene.camPos, "y", 0, 5, "inout")
 								},
-								Do(function()
-									self.cinematic = false
-									self.y = self.y - 20
-									self.dropShadowOverrideY = nil
-									if not next(self.investigators) then
-										self.state = Player.STATE_IDLEUP
-									end
-								end)
-							},
-							Wait(1),
-							Do(function()
-								-- Hold hiding direction power for a little
-								self.hidingDirection = nil
-							end)
+								While(
+									function()
+										return love.keyboard.isDown("down")
+									end,
+									Repeat(Action()),
+									Serial {
+										Do(function()
+											self.cinematic = false
+											self.dropShadowOverrideY = nil
+											self.x = self.origX
+											self.y = self.origY
+											--self.scene.camPos.x = 0
+											--self.scene.camPos.y = 0
+											if not next(self.investigators) then
+												self.state = Player.STATE_IDLEDOWN
+											end
+										end),
+										Wait(1),
+										Do(function()
+											-- Hold hiding direction power for a little
+											self.hidingDirection = nil
+										end)
+									}
+								)
+							}
 						}
 					)
 				)
@@ -1152,6 +1196,8 @@ function Player:basicUpdate(dt)
 				not (love.keyboard.isDown("left") or love.keyboard.isDown("right"))
 			then
 				self.state = Player.STATE_HIDEUP
+				self.origX = self.x
+				self.origY = self.y
 				self.x = spot.x + self.scene:getTileWidth() + (spot.object.properties.hideOffset or 0) - 7
 				self.cinematic = true
 				self.hidingDirection = "up"
@@ -1171,18 +1217,30 @@ function Player:basicUpdate(dt)
 						},
 						Serial {
 							Ease(self.scene.camPos, "y", 0, 5, "inout"),
-							Do(function()
-								self.cinematic = false
-								self.dropShadowOverrideY = nil
-								if not next(self.investigators) then
-									self.state = Player.STATE_IDLEUP
-								end
-							end),
-							Wait(1),
-							Do(function()
-								-- Hold hiding direction power for a little
-								self.hidingDirection = nil
-							end)
+							While(
+								function()
+									return love.keyboard.isDown("up")
+								end,
+								Repeat(Action()),
+								Serial {
+									Do(function()
+										self.cinematic = false
+										self.dropShadowOverrideY = nil
+										self.x = self.origX
+										self.y = self.origY
+										--self.scene.camPos.x = 0
+										--self.scene.camPos.y = 0
+										if not next(self.investigators) then
+											self.state = Player.STATE_IDLEUP
+										end
+									end),
+									Wait(1),
+									Do(function()
+										-- Hold hiding direction power for a little
+										self.hidingDirection = nil
+									end)
+								}
+							)
 						}
 					)
 				)
@@ -1383,17 +1441,22 @@ function Player:spacialRelation(hotspots, obj)
 	local leftdiff = math.abs(obj.x - hotspots.right_top.x)
 	local rightdiff = math.abs(hotspots.left_top.x - (obj.x + obj.sprite.w*2))
 	local belowdiff = math.abs((obj.y + obj.sprite.h*2) - hotspots.left_top.y)
-	local abovediff = math.abs(hotspots.right_bot.y - obj.y)
+	local abovediff = math.abs(hotspots.right_bot.y - obj.y - obj.sprite.h)
 	
-	local result = math.min(leftdiff, rightdiff, belowdiff, abovediff)
-	if result == leftdiff then
-		return "left"
-	elseif result == rightdiff then
-		return "right"
-	elseif result == belowdiff then
-		return "below"
-	elseif result == abovediff then
-		return "above"
+	if hotspots.right_top.x > (obj.x + obj.sprite.w/2) and hotspots.left_top.x < (obj.x + obj.sprite.w) then
+		local result = math.min(belowdiff, abovediff)
+		if result == belowdiff then
+			return "below"
+		elseif result == abovediff then
+			return "above"
+		end
+	else
+		local result = math.min(leftdiff, rightdiff)
+		if result == leftdiff then
+			return "left"
+		elseif result == rightdiff then
+			return "right"
+		end
 	end
 end
 

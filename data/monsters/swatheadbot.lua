@@ -59,7 +59,7 @@ return {
 		self.sprite.sortOrderY = self.sprite.transform.y + self.sprite.h
 		self.sprite.color = {170,170,170,255}
 		self.scene.bgImgColor = {170,170,170,255}
-		self.scene.partyByName.sally.sprite.color = {170,170,170,255}
+		self.scene.partyByName[GameState.leader].sprite.color = {170,170,170,255}
 		self.throwXForm = Transform(50, -20)
 	end,
 	

@@ -37,6 +37,10 @@ function LaserTrap:construct(scene, layer, object)
 end
 
 function LaserTrap:postInit()
+	if self.spawnPointLeft then
+		return
+	end
+
 	self.spawnPointLeft = self.scene.objectLookup[self.object.properties.spawnPointLeft]
 	self.spawnPointRight = self.scene.objectLookup[self.object.properties.spawnPointRight]
 	self.spawnPointLeft.parentTrap = self
@@ -210,6 +214,10 @@ function LaserTrap:deactivate()
 end
 
 function LaserTrap:disappearLasers()
+	if not self.laser1 or not self.laser2 then
+		self:postInit()
+	end
+
     if self.alwaysOn then
 		if self.vertical then
 			self.laser1.sprite.transform.sx = 0

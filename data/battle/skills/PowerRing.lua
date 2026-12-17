@@ -3,7 +3,7 @@ local TargetType = require "util/TargetType"
 return {
 	name = "Power Ring",
 	target = TargetType.AllOpponents,
-	unusable = function(target)
+	unusable = function(target, self)
 		return target.side == TargetType.Party or target.boss or target.bossPart
 	end,
 	cost = 0,

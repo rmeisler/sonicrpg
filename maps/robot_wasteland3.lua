@@ -8,7 +8,7 @@ return {
   height = 90,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 274,
+  nextobjectid = 275,
   properties = {
     ["battlebg"] = "../art/backgrounds/robotwastelandbg.png",
     ["bgm"] = "../audio/music/battle.ogg",
@@ -1941,6 +1941,24 @@ return {
             ["ignoreMapCollision"] = false,
             ["ignorePlayer"] = false,
             ["noInvestigate"] = false
+          }
+        },
+        {
+          id = 274,
+          name = "IntroEvent",
+          type = "TouchTrigger",
+          shape = "rectangle",
+          x = 576,
+          y = 2144,
+          width = 352,
+          height = 32,
+          rotation = 0,
+          gid = 1714,
+          visible = true,
+          properties = {
+            ["activationFlag"] = "ep6_coconuts_drop_key",
+            ["atMostOnce"] = true,
+            ["script"] = "local BlockPlayer = require \"actions/BlockPlayer\"\nlocal Ease = require \"actions/Ease\"\nlocal Wait = require \"actions/Wait\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Animate = require \"actions/Animate\"\nlocal Do = require \"actions/Do\"\nlocal Parallel = require \"actions/Parallel\"\n\nreturn function(self)\n    return BlockPlayer {\n        Ease(self.scene.camPos, \"y\", -200, 0.5, \"linear\"),\n        Wait(1),\n        Animate(self.scene.objectLookup.Coconuts.sprite, \"crouch\"),\n        Do(function() self.scene.objectLookup.Inspect6.hidden = false end),\n        Parallel {\n            Ease(self.scene.objectLookup.Coconuts, \"x\", function() return self.scene.objectLookup.Coconuts.x + 400 end, 2)\n            Ease(self.scene.objectLookup.Coconuts, \"y\", function() return self.scene.objectLookup.Coconuts.y - 150 end, 5)\n        }\n    }\nend"
           }
         }
       }

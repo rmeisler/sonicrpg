@@ -49,7 +49,7 @@ return {
 	
 	onInit = function(self)
 		self.scene.bgImgColor = {170,170,170,255}
-		self.scene.partyByName.sally.sprite.color = {170,170,170,255}
+		self.scene.partyByName[GameState.leader].sprite.color = {170,170,170,255}
 	end,
 
 	behavior = function (self, target)
@@ -173,20 +173,12 @@ return {
 			)
 		end
 		
-		return Serial {
-			telegraphAction,
-			leap(),
-			Animate(self.sprite, prefix.."pose"),
-			Parallel {
-				Serial {
-					PlayAudio("sfx", "swing", 1.0, true),
-					Wait(0.2),
-					Animate(self.sprite, prefix.."tail"),
-					Animate(self.sprite, "pose")
-				},
-				
-				sallyCounter and sallyCounterAction or
-				PressX(
+		local dodgeAction = Action()
+		if target.state ~= BattleActor.STATE_IMMOBILIZED  then
+			if sallyCounter then
+				dodgeAction = sallyCounterAction
+			elseif target.id ~= "sonic_handicapped" then
+				dodgeAction = PressX(
 					self,
 					target,
 					Serial {
@@ -220,6 +212,66 @@ return {
 						target:takeDamage(stats, true, self.electricTail and BattleActor.shockKnockback or nil)
 					}
 				)
+			else
+				dodgeAction = PressX(
+					self,
+					target,
+					Serial {
+						PlayAudio("sfx", "pressx", 1.0, true),
+						Parallel {
+							Serial {
+								Animate(target.sprite, "leap_dodge"),
+								Ease(target.sprite.transform, "y", target.sprite.transform.y - target.sprite.h*2, 8, "linear"),
+								Ease(target.sprite.transform, "y", target.sprite.transform.y, 6, "quad"),
+								PlayAudio("sfx", "bang", 1, true),
+								Animate(target.sprite, "legpain1"),
+								Wait(1),
+								Animate(target.sprite, "legpain2"),
+								Wait(1),
+								Do(function()
+									target.state = BattleActor.STATE_IMMOBILIZED
+									target.turnsImmobilized = 2
+								end)
+							},
+							BouncyText(
+								Transform(
+									target.sprite.transform.x + 10 + (target.textOffset.x),
+									target.sprite.transform.y + (target.textOffset.y)),
+								{255,255,255,255},
+								FontCache.ConsolasLarge,
+								"miss",
+								6,
+								false,
+								true -- outline
+							),
+						}
+					},
+					Serial {
+						soundAction,
+						target:takeDamage(stats, true, self.electricTail and BattleActor.shockKnockback or nil)
+					}
+				)
+			end
+		else
+			dodgeAction = Serial {
+				Wait(0.3),
+				soundAction,
+				target:takeDamage(stats, true, self.electricTail and BattleActor.shockKnockback or nil)
+			}
+		end
+		
+		return Serial {
+			telegraphAction,
+			leap(),
+			Animate(self.sprite, prefix.."pose"),
+			Parallel {
+				Serial {
+					PlayAudio("sfx", "swing", 1.0, true),
+					Wait(0.2),
+					Animate(self.sprite, prefix.."tail"),
+					Animate(self.sprite, "pose")
+				},
+				dodgeAction
 			},
 			leapBack(),
 			Animate(self.sprite, "idle"),

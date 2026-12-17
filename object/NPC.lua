@@ -579,12 +579,7 @@ function NPC:update(dt)
 	
 	if self.onUpdate then
 		self.onUpdate(self, dt)
-	end
-	
-	if self.hidingSpot then
-		self.scene.player.inHidingSpot[tostring(self)] = nil
-		self.scene.player.keyhints[tostring(self)] = self
-	end
+	end	
 	
 	if 	self.disappearOn and
 		self.scene.objectLookup[self.disappearOn] and
@@ -636,6 +631,10 @@ function NPC:update(dt)
 		self.scene.player.keyhints[tostring(self)] = nil
 		self.scene.player.hidekeyhints[tostring(self)] = nil
 		self.scene.player.touching[tostring(self)] = nil
+
+		if self.hidingSpot then
+			self.scene.player.inHidingSpot[tostring(self)] = nil
+		end
 	end
 end
 
@@ -652,6 +651,11 @@ function NPC:isTouchingPlayer()
 		
 		-- Loosely touching
 		if math.abs(x - coord[1]) + math.abs(y - coord[2]) <= NPC.COLLISION_FUZZ then
+			-- Loose check for hiding
+			if self.hidingSpot then
+				self.scene.player.inHidingSpot[tostring(self)] = self
+			end
+		
 			-- More specific check
 			local cx, cy = self.scene:collisionCoordToWorldCoord(coord[1], coord[2])
 			if self.scene.player:isTouching(cx, cy, self.object.width, self.object.height) then
@@ -711,11 +715,7 @@ function NPC:onCollision(prevState)
 	
 	if self.whileColliding then
 		self.whileColliding(self, self.scene.player, prevState)
-	end
-	
-	if self.hidingSpot then
-		self.scene.player.inHidingSpot[tostring(self)] = self
-	end
+	end	
 end
 
 function NPC:keytriggered(key, uni)

@@ -74,7 +74,7 @@ return {
 	
 	onInit = function(self)
 		self.scene.bgImgColor = {170,170,170,255}
-		self.scene.partyByName.sally.sprite.color = {170,170,170,255}
+		self.scene.partyByName[GameState.leader].sprite.color = {170,170,170,255}
 		self.sprite.color = {170,170,170,255}
 
 		self.growth = 0

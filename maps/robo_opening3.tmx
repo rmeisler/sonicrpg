@@ -819,42 +819,42 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="86" name="Pillar1" type="BasicNPC" gid="1922" x="2240" y="5312" width="64" height="32">
+  <object id="86" name="Pillar1" type="BasicNPC" gid="1922" x="2240" y="5312" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/pillar.png"/>
    </properties>
   </object>
-  <object id="88" name="Pillar2" type="BasicNPC" gid="1922" x="1856" y="5312" width="64" height="32">
+  <object id="88" name="Pillar2" type="BasicNPC" gid="1922" x="1856" y="5312" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/pillar.png"/>
    </properties>
   </object>
-  <object id="89" name="Pillar3" type="BasicNPC" gid="1922" x="1472" y="5312" width="64" height="32">
+  <object id="89" name="Pillar3" type="BasicNPC" gid="1922" x="1472" y="5312" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/pillar.png"/>
    </properties>
   </object>
-  <object id="91" name="Pillar6" type="BasicNPC" gid="1922" x="2080" y="5600" width="64" height="32">
+  <object id="91" name="Pillar6" type="BasicNPC" gid="1922" x="2080" y="5600" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/pillar.png"/>
    </properties>
   </object>
-  <object id="92" name="Pillar5" type="BasicNPC" gid="1922" x="1696" y="5600" width="64" height="32">
+  <object id="92" name="Pillar5" type="BasicNPC" gid="1922" x="1696" y="5600" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/pillar.png"/>
    </properties>
   </object>
-  <object id="93" name="Pillar4" type="BasicNPC" gid="1922" x="1312" y="5600" width="64" height="32">
+  <object id="93" name="Pillar4" type="BasicNPC" gid="1922" x="1312" y="5600" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
@@ -946,7 +946,7 @@
     <property name="ghost" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="161" name="Heap" type="BasicNPC" gid="1922" x="448" y="4576" width="128" height="32">
+  <object id="161" name="Heap" type="BasicNPC" gid="1922" x="448" y="4576" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -954,7 +954,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="163" name="Pillar7" type="BasicNPC" gid="1922" x="576" y="4352" width="64" height="32">
+  <object id="163" name="Pillar7" type="BasicNPC" gid="1922" x="576" y="4352" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hidingspot" type="bool" value="true"/>
@@ -994,7 +994,7 @@
   <object id="188" name="HidingSpot25" type="HidingSpot" gid="2332" x="320" y="1824" width="64" height="416"/>
   <object id="189" name="HidingSpot25" type="HidingSpot" gid="2332" x="2016" y="2880" width="96" height="864"/>
   <object id="191" name="HidingSpot25" type="HidingSpot" gid="2332" x="2688" y="1568" width="224" height="1088"/>
-  <object id="199" name="CHeap1" type="BasicNPC" gid="1922" x="576" y="1760" width="128" height="32">
+  <object id="199" name="CHeap1" type="BasicNPC" gid="1922" x="576" y="1760" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -1002,7 +1002,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="200" name="CHeap4" type="BasicNPC" gid="1922" x="1280" y="1504" width="128" height="32">
+  <object id="200" name="CHeap4" type="BasicNPC" gid="1922" x="1280" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -1010,7 +1010,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="201" name="CHeap2" type="BasicNPC" gid="1922" x="896" y="1504" width="128" height="32">
+  <object id="201" name="CHeap2" type="BasicNPC" gid="1922" x="896" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -1089,7 +1089,7 @@
     <property name="sprite" type="file" value="../art/sprites/cambot.png"/>
    </properties>
   </object>
-  <object id="227" name="CHeap5" type="BasicNPC" gid="1922" x="1792" y="1504" width="128" height="32">
+  <object id="227" name="CHeap5" type="BasicNPC" gid="1922" x="1792" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -1158,7 +1158,7 @@
     <property name="ghost" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="241" name="CHeap6" type="BasicNPC" gid="1922" x="1920" y="1504" width="128" height="32">
+  <object id="241" name="CHeap6" type="BasicNPC" gid="1922" x="1920" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="64"/>
@@ -1166,7 +1166,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="242" name="CHeap7" type="BasicNPC" gid="1922" x="2048" y="1504" width="128" height="32">
+  <object id="242" name="CHeap7" type="BasicNPC" gid="1922" x="2048" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="96"/>
@@ -1174,7 +1174,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="243" name="CHeap3" type="BasicNPC" gid="1922" x="1024" y="1504" width="128" height="32">
+  <object id="243" name="CHeap3" type="BasicNPC" gid="1922" x="1024" y="1504" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="96"/>
@@ -1253,7 +1253,7 @@
     <property name="ghost" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="255" name="SW3Heap1" type="BasicNPC" gid="1922" x="608" y="5632" width="128" height="32">
+  <object id="255" name="SW3Heap1" type="BasicNPC" gid="1922" x="608" y="5632" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="96"/>
@@ -1261,7 +1261,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="256" name="SW3Heap3" type="BasicNPC" gid="1922" x="352" y="5632" width="128" height="32">
+  <object id="256" name="SW3Heap3" type="BasicNPC" gid="1922" x="352" y="5632" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="26"/>
@@ -1269,7 +1269,7 @@
     <property name="sprite" type="file" value="../art/sprites/heap.png"/>
    </properties>
   </object>
-  <object id="259" name="SW3Heap2" type="BasicNPC" gid="1922" x="480" y="5632" width="128" height="32">
+  <object id="259" name="SW3Heap2" type="BasicNPC" gid="1922" x="480" y="5632" width="128" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="hideOffset" type="int" value="64"/>

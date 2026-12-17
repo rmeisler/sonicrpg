@@ -6,13 +6,47 @@ local Animate = require "actions/Animate"
 local PlayAudio = require "actions/PlayAudio"
 local WaitForFrame = require "actions/WaitForFrame"
 local Do = require "actions/Do"
+local MessageBox = require "actions/MessageBox"
 local Action = require "actions/Action"
 
 local PressX = require "data/battle/actions/PressX"
 local OnHitEvent = require "data/battle/actions/OnHitEvent"
 
+local BattleActor = require "object/BattleActor"
 local SpriteNode = require "object/SpriteNode"
 local Transform = require "util/Transform"
+
+local Disabled = function(self, target)
+	return Serial {
+		-- Bounce off target
+		Parallel {
+			Ease(self.sprite.transform, "y", target.sprite.transform.y - self.sprite.h*2.5 + 32, 4, "linear"),
+			Ease(self.sprite.transform, "x", target.sprite.transform.x + self.sprite.w*2, 4, "linear"),
+		},
+		Do(function()
+			self.sprite.sortOrderY = self.sprite.transform.y + self.sprite.h
+		end),
+		Parallel {
+			Ease(self.sprite.transform, "y", target.sprite.transform.y + target.sprite.h - self.sprite.h, 4, "linear"),
+			Ease(self.sprite.transform, "x", target.sprite.transform.x + self.sprite.w*3, 4, "linear")
+		},
+		
+		PlayAudio("sfx", "bang", 1, true),
+		Animate(self.sprite, "legpain1"),
+		Wait(1),
+		Animate(self.sprite, "legpain2"),
+		Wait(1),
+		Do(function()
+			self.state = BattleActor.STATE_IMMOBILIZED
+			self.turnsImmobilized = 2
+		end),
+		MessageBox {message=self.name.." is immobilized!", rect=MessageBox.HEADLINER_RECT, closeAction=Wait(1)},
+		Parallel {
+			Ease(self.sprite.transform, "x", self.sprite.transform.x, 3),
+			Ease(self.sprite.transform, "y", self.sprite.transform.y, 3)
+		}
+	}
+end
 
 local LeapBackward = function(self, target)
 	return Serial {
@@ -93,7 +127,7 @@ return function(self, target)
 			OnHitEvent(
 				self,
 				target,
-				LeapBackward(self, target)
+				self.id == "sonic_handicapped" and Disabled(self, target) or LeapBackward(self, target)
 			)
 		}
 	}

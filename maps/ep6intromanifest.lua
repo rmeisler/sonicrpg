@@ -30,6 +30,10 @@ return {
 	},
 	{
 		type = "image",
+		file = "art/sprites/sonic_handicapped.png"
+	},
+	{
+		type = "image",
 		file = "art/sprites/b.png"
 	},
 	{

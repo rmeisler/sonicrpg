@@ -171,14 +171,15 @@ function TitleSplashScene:onExit(args)
 end
 
 function TitleSplashScene:newGame()
-	-- TODO fix me
+	--[[ TODO fix me
 	GameState:addToParty("sally", 10, true)
-	--GameState:addToParty("b", 10, true)
+	GameState:addToParty("b", 10, true)
 	GameState:addToParty("sonic", 10, true)
 	
 	GameState:removeFromParty("sonic", true)
 	
-	GameState.leader = "sally"
+	GameState.leader = "sally"]]
+	GameState:addToParty("sonic_handicapped", 10, true)
 
 	self.exiting = true
 	self.sceneMgr:switchScene {class = "Region", manifest = "maps/ep6intromanifest.lua"}

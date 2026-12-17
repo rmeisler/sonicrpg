@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="48" height="90" tilewidth="32" tileheight="32" infinite="0" nextobjectid="274">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="48" height="90" tilewidth="32" tileheight="32" infinite="0" nextobjectid="275">
  <properties>
   <property name="battlebg" type="file" value="../art/backgrounds/robotwastelandbg.png"/>
   <property name="bgm" type="file" value="../audio/music/battle.ogg"/>
@@ -1455,6 +1455,34 @@ end</property>
     <property name="ignoreMapCollision" type="bool" value="false"/>
     <property name="ignorePlayer" type="bool" value="false"/>
     <property name="noInvestigate" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="274" name="IntroEvent" type="TouchTrigger" gid="1714" x="576" y="2144" width="352" height="32">
+   <properties>
+    <property name="activationFlag" value="ep6_coconuts_drop_key"/>
+    <property name="atMostOnce" type="bool" value="true"/>
+    <property name="script">local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Wait = require &quot;actions/Wait&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Do = require &quot;actions/Do&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+
+return function(self)
+    return BlockPlayer {
+        Ease(self.scene.camPos, &quot;y&quot;, -200, 0.5, &quot;linear&quot;),
+        Wait(1),
+        Animate(self.scene.objectLookup.Coconuts.sprite, &quot;crouch&quot;),
+        Do(function() self.scene.objectLookup.Inspect6.hidden = false end),
+        Parallel {
+            Ease(self.scene.objectLookup.Coconuts, &quot;x&quot;, function() return self.scene.objectLookup.Coconuts.x + 400 end, 2)
+            Ease(self.scene.objectLookup.Coconuts, &quot;y&quot;, function() return self.scene.objectLookup.Coconuts.y - 150 end, 5)
+        }
+    }
+end</property>
    </properties>
   </object>
  </objectgroup>

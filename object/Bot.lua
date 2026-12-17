@@ -39,6 +39,7 @@ function Bot:construct(scene, layer, object)
 	self.alignment = NPC.ALIGN_BOTLEFT
 	self.ignorePlayer = object.properties.ignorePlayer
 	self.noInvestigate = object.properties.noInvestigate
+	self.investigateTimeout = object.properties.investigateTimeout or 5
 	self.noMusic = object.properties.noMusic
 	self.visibleDist = object.properties.visibleDistance
 	self.audibleDist = object.properties.audibleDistance
@@ -437,15 +438,27 @@ function Bot:update(dt)
 					self:addSceneHandler("update", Bot.investigateUpdate)
 					self.behavior = Bot.BEHAVIOR_INVESTIGATING
 					self.scene.player.investigators[tostring(self.name)] = self
-					
+
 					self.investigateProxy.x = self.scene.player.x
 					self.investigateProxy.y = self.scene.player.y + self.scene.player.sprite.h
+
+					if self.x > self.scene.player.x then
+						self.investigateProxy.x = self.investigateProxy.x + (self.x - self.scene.player.x)*0.5
+					else
+						self.investigateProxy.x = self.investigateProxy.x - (self.x - self.scene.player.x)*0.5
+					end
+					
+					if self.y > self.scene.player.y then
+						self.investigateProxy.y = self.investigateProxy.y - (self.y - self.scene.player.y)*0.3
+					else
+						self.investigateProxy.y = self.investigateProxy.y + (self.y - self.scene.player.y)*0.3
+					end
 				end),
 				self:follow(
 					self.investigateProxy,
 					"lightwalk",
 					self.investigatespeed,
-					5,
+					self.investigateTimeout,
 					false,
 					function()
 						local dx = (self.investigateProxy.x - (self.x + self.sprite.w))

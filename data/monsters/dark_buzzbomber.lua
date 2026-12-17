@@ -58,7 +58,7 @@ return {
 	onInit = function(self)
 		self.scene.bgImgColor = {170,170,170,255}
 		self.sprite.color = {170,170,170,255}
-		self.scene.partyByName.sally.sprite.color = {170,170,170,255}
+		self.scene.partyByName[GameState.leader].sprite.color = {170,170,170,255}
 
 		-- Be in the air plz
 		self.sprite.transform.y = self.sprite.transform.y - 100
@@ -134,7 +134,7 @@ return {
 	behavior = function (self, target)
 		local action = math.random() < 0.7 and "dive_bomb" or "tail_laser"
 		local dodgeAction = Action()
-		if (action == "dive_bomb" or target.id == "sonic") and not target.laserShield and not target.defenseEvent then
+		if (action == "dive_bomb" or target.id == "sonic") and not target.laserShield and not target.defenseEvent and not target.id ~= "sonic_handicapped" then
 			dodgeAction = PressX(
 				self,
 				target,

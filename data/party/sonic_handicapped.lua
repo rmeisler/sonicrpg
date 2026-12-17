@@ -14,7 +14,7 @@ return {
 		maxhp   = 450,
 		maxsp   = 0,
 		attack  = 8,
-		defense = 7,
+		defense = -100,
 		speed   = 10,
 		focus   = 5,
 		luck    = 4,
@@ -25,7 +25,7 @@ return {
 		maxhp   = 10000,
 		maxsp   = 0,
 		attack  = 80,
-		defense = 70,
+		defense = -100,
 		speed   = 100,
 		focus   = 80,
 		luck    = 40,
@@ -54,12 +54,14 @@ return {
 		[1] = {
 			messages = {},
 			skills = {
+				require "data/battle/skills/Talk",
 				require "data/battle/skills/Spindash",
 			}
 		},
 		[2] = {
 			messages = {"Sonic learned \"Roundabout\"!"},
 			skills = {
+				require "data/battle/skills/Talk",
 				require "data/battle/skills/Spindash",
 				require "data/battle/skills/Roundabout",
 			}
@@ -67,6 +69,7 @@ return {
 		[4] = {
 			messages = {"Sonic learned \"Tease\"!"},
 			skills = {
+				require "data/battle/skills/Talk",
 				require "data/battle/skills/Spindash",
 				require "data/battle/skills/Roundabout",
 				require "data/battle/skills/Tease"
@@ -75,6 +78,7 @@ return {
 		[6] = {
 			messages = {"Sonic learned \"Slam\"!"},
 			skills = {
+				require "data/battle/skills/Talk",
 				require "data/battle/skills/Spindash",
 				require "data/battle/skills/Roundabout",
 				require "data/battle/skills/Tease",
@@ -84,6 +88,7 @@ return {
 		[8] = {
 			messages = {"Sonic learned \"Pummel\"!"},
 			skills = {
+				require "data/battle/skills/Talk",
 				require "data/battle/skills/Spindash",
 				require "data/battle/skills/Roundabout",
 				require "data/battle/skills/Tease",

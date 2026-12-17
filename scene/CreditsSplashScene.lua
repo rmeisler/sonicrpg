@@ -143,6 +143,8 @@ AmeixaRoxa
 Deebs
 Racoon Ninja
 Tonberry2k
+Mister Ton
+Izzi
 Joseph Tek Fox
 Silverbolt
 Joey "The Plokman" Tripp Nimmo
