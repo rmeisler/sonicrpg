@@ -76,7 +76,7 @@ return {
 					Animate(target.sprite, "worried1"),
 					Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 					Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-					Wait(2),
+					Wait(3.5),
 					Animate(target.sprite, "idle")
 				}
 			}
@@ -91,6 +91,7 @@ return {
 		self.scene.partyByName[GameState.leader].stats.damage = 0
 		self.turn = 0
 		self.phase = "standard"
+		self.dodgedDash = 0
 	end,
 
 	behavior = function (self, target)
@@ -102,8 +103,8 @@ return {
 				Animate(target.sprite, "worried1"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-				Wait(2),
-				MessageBox{message="Sonic: Come on hedgehog, you're just gettin' scared over nothin'!"},
+				Wait(3),
+				MessageBox{message="Sonic: Come on hedgehog{p60}, you're just gettin' scared over nothin'!"},
 				Animate(target.sprite, "worried2"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
@@ -121,7 +122,7 @@ return {
 						Animate(target.sprite, "worried1"),
 						Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 						Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-						Wait(2),
+						Wait(3.5),
 						Animate(target.sprite, "idle")
 					}
 				}
@@ -169,108 +170,135 @@ return {
 						Wait(0.5),
 						Ease(self.sprite.transform, "x", function() return self.sprite.transform.x + 700 end, 6)
 					},
-					PressX(
-						self,
-						target,
-						Serial {
-							Do(function()
-								target.dodged = true
-							end),
-							PlayAudio("sfx", "pressx", 1.0, true),
-							Parallel {
-								Serial {
-									Animate(target.sprite, "leap_dodge"),
-									Ease(target.sprite.transform, "y", target.sprite.transform.y - target.sprite.h*2, 6, "linear"),
-									Wait(0.1),
-									Ease(target.sprite.transform, "y", target.sprite.transform.y, 6, "quad"),
-									Animate(target.sprite, "crouch"),
-									Wait(0.1),
-									Animate(target.sprite, "victory"),
-									Wait(0.6),
-									Animate(target.sprite, "idle"),
-									Do(function()
-										self.sprite.transform.x = -100
-									end),
-									PlayAudio("sfx", "cheetarun", 1, true),
-									Ease(self.sprite.transform, "x", cheetahOrigX, 8),
-									Do(function() self.sprite:setAnimation("idle") end)
+					Serial {
+						Wait(0.2),
+						PressX(
+							self,
+							target,
+							Serial {
+								PlayAudio("sfx", "pressx", 1.0, true),
+								Parallel {
+									Serial {
+										Animate(target.sprite, "leap_dodge"),
+										Ease(target.sprite.transform, "y", target.sprite.transform.y - target.sprite.h*2, 6, "linear"),
+										Wait(0.1),
+										Ease(target.sprite.transform, "y", target.sprite.transform.y, 6, "quad"),
+										Animate(target.sprite, "crouch"),
+										Wait(0.1),
+										Animate(target.sprite, "victory"),
+										Wait(0.6),
+										IfElse(
+											function() return self.dodgedDash == 2 end,
+											Animate(target.sprite, "laugh"),
+											Animate(target.sprite, "idle")
+										),
+										Do(function()
+											self.sprite.transform.x = -100
+										end),
+										PlayAudio("sfx", "cheetarun", 1, true),
+										Ease(self.sprite.transform, "x", cheetahOrigX, 8),
+										Do(function()
+											self.sprite:setAnimation("idle")
+											self.dodgedDash = self.dodgedDash + 1
+										end)
+									},
+									IfElse(
+										function() return self.dodgedDash == 2 end,
+										Serial {
+											AudioFade("music", 1, 0, 1),
+											PlayAudio("music", "sonictheme3", 1, true),
+											MessageBox{message="Sonic: Ha ha ha! {p80}What's wrong, twinkle toes? {p60}Lil' too fast for ya?"},
+											Wait(1),
+											Do(function() self.sprite:setGlow({255,255,0,255},2) end),
+											PlayAudio("sfx", "usering", 1.0, true),
+											Parallel {
+												Ease(self.sprite, "glowSize", 6, 2),
+												Ease(self.sprite.color, 1, 500, 2),
+												Ease(self.sprite.color, 2, 500, 2),
+											},
+											MessageBox {
+												message="Cheetah is emitting a mysterious light...",
+												rect=MessageBox.HEADLINER_RECT,
+												closeAction=Wait(2)
+											},
+											Parallel {
+												Ease(self.sprite.glowColor, 4, 0, 5, "quad"),
+												Ease(self.sprite, "glowSize", 2, 5, "quad"),
+												Ease(self.sprite.color, 1, 255, 5, "quad"),
+												Ease(self.sprite.color, 2, 255, 5, "quad")
+											},
+											Do(function() self.sprite:removeGlow() end),
+											Animate(target.sprite, "crouch"),
+											
+											-- Triple hit from multiple directions
+										},
+										Action()
+									),
+									BouncyText(
+										Transform(
+											target.sprite.transform.x + 10 + (target.textOffset.x),
+											target.sprite.transform.y + (target.textOffset.y)),
+										{255,255,255,255},
+										FontCache.ConsolasLarge,
+										"miss",
+										6,
+										false,
+										true -- outline
+									)
+								}
+							},
+							Serial {
+								-- Knock Sonic into the air and fall to the ground dead (1 hp)
+								PlayAudio("sfx", "smack2", 1, true),
+								Do(function()
+									target.sprite:pushOverride("idle", "dead")
+									target.sprite:pushOverride("hurt", "hurt2")
+								end),
+								Parallel {
+									Serial {
+										Ease(sonicXForm, "y", function() return sonicXForm.y - 150 end, 5),
+										Wait(0.2),
+										Ease(sonicXForm, "y", function() return sonicXForm.y + 150 end, 5),
+										PlayAudio("sfx", "bang", 1, true),
+										Animate(target.sprite, "dead"),
+										Ease(sonicXForm, "y", function() return sonicXForm.y - 2 end, 8),
+										Ease(sonicXForm, "y", function() return sonicXForm.y + 2 end, 8)
+									},
+									target:takeDamage(
+										self.stats,
+										false,
+										BattleActor.noKnockback
+									)
 								},
-								BouncyText(
-									Transform(
-										target.sprite.transform.x + 10 + (target.textOffset.x),
-										target.sprite.transform.y + (target.textOffset.y)),
-									{255,255,255,255},
-									FontCache.ConsolasLarge,
-									"miss",
-									6,
-									false,
-									true -- outline
+
+								Do(function()
+									self.sprite.transform.x = -100
+								end),
+								PlayAudio("sfx", "cheetarun", 1, true),
+								Ease(self.sprite.transform, "x", cheetahOrigX, 8),
+								Do(function() self.sprite:setAnimation("idle") end),
+								IfElse(
+									function() return target.hp > 0 end,
+									Serial {
+										Wait(1),
+										Animate(target.sprite, "legpain1"),
+										Wait(1),
+										Animate(target.sprite, "legpain2"),
+										Wait(2),
+										Animate(target.sprite, "stun"),
+										Ease(sonicXForm, "x", sonicXForm.x, 1),
+										Do(function()
+											target.sprite:popOverride("idle")
+											target.sprite:popOverride("hurt")
+											target.sprite:setAnimation("idle")
+										end)
+									},
+									Action()
 								)
 							}
-						},
-						Serial {
-							-- Knock Sonic into the air and fall to the ground dead (1 hp)
-							PlayAudio("sfx", "smack2", 1, true),
-							Do(function()
-								self.scene.partyByName[GameState.leader].sprite:pushOverride("idle", "dead")
-								self.scene.partyByName[GameState.leader].sprite:pushOverride("hurt", "hurt2")
-							end),
-							Parallel {
-								Serial {
-									Ease(sonicXForm, "y", function() return sonicXForm.y - 150 end, 5),
-									Wait(0.2),
-									Ease(sonicXForm, "y", function() return sonicXForm.y + 150 end, 5),
-									PlayAudio("sfx", "bang", 1, true),
-									Animate(self.scene.partyByName[GameState.leader].sprite, "dead"),
-									Ease(sonicXForm, "y", function() return sonicXForm.y - 2 end, 8),
-									Ease(sonicXForm, "y", function() return sonicXForm.y + 2 end, 8)
-								},
-								self.scene.partyByName[GameState.leader]:takeDamage(
-									self.stats,
-									false,
-									BattleActor.noKnockback
-								)
-							},
-
-							Do(function()
-								self.sprite.transform.x = -100
-							end),
-							PlayAudio("sfx", "cheetarun", 1, true),
-							Ease(self.sprite.transform, "x", cheetahOrigX, 8),
-							Do(function() self.sprite:setAnimation("idle") end),
-							Wait(1),
-							Animate(self.scene.partyByName[GameState.leader].sprite, "stun"),
-							Ease(sonicXForm, "x", sonicXForm.x, 1),
-							Do(function()
-								self.scene.partyByName[GameState.leader].sprite:popOverride("idle")
-								self.scene.partyByName[GameState.leader].sprite:popOverride("hurt")
-							end),
-						}
-					)
+						)
+					}
 				}
-			}
-		elseif self.phase == "glowing" then
-			self.turn = self.turn + 1
-			return Serial {
-				Do(function() self.sprite:setGlow({255,255,0,255},2) end),
-				PlayAudio("sfx", "usering", 1.0, true),
-				Parallel {
-					Ease(self.sprite, "glowSize", 6, 2),
-					Ease(self.sprite.color, 1, 500, 2),
-					Ease(self.sprite.color, 2, 500, 2),
-				},
-				MessageBox {
-					message="Cheetah is emitting a mysterious light...",
-					rect=MessageBox.HEADLINER_RECT,
-					closeAction=Wait(2)
-				},
-				Parallel {
-					Ease(self.sprite.glowColor, 4, 0, 5, "quad"),
-					Ease(self.sprite, "glowSize", 2, 5, "quad"),
-					Ease(self.sprite.color, 1, 170, 5, "quad"),
-					Ease(self.sprite.color, 2, 170, 5, "quad")
-				},
-				Do(function() self.sprite:removeGlow() end)
 			}
 		end
 	end

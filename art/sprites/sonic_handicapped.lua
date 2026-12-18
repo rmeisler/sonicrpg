@@ -40,6 +40,9 @@ return {
 		worried2 = {
 			frames = {{8,5}}
 		},
+		laugh = {
+			frames = {{9,5}}
+		},
 		legpain1 = {
 			frames = {{2,5}}
 		},
