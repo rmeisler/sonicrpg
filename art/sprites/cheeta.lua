@@ -31,6 +31,12 @@ return {
 		kickedleft = {
 			frames = {{3,3}}
 		},
+		stepright = {
+			frames = {{3,5}}
+		},
+		stepleft = {
+			frames = {{3,4}}
+		},
 		idleright = {
             frames = {{0,2},{0,3},{0,4},{0,5},{0,4},{0,3}},
 			speed = 0.4
@@ -51,7 +57,7 @@ return {
 			frames = {{1,4}},
 		},
 		jitterleft = {
-			frames = {{1,4},{3,2},{1,4},{3,2},{1,4},{3,2},{1,4}},
+			frames = {{3,4},{3,2},{3,4},{3,2},{3,4},{3,2},{3,4}},
 			speed = 0.1
 		},
 		runright = {

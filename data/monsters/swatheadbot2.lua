@@ -102,14 +102,19 @@ return {
 		end
 	
 		if self.turnCount == nil then
-			self.turnCount = 1
-			return Serial {
-				PlayAudio("sfx", "alert", 1, true),
-				Telegraph(self, "Alert", {255,255,255,50}),
-				Do(function()
-					self.scene:addMonster("busted_juggerbot2")
-				end)
-			}
+			if target.id == "sonic_handicapped" then
+				self.turnCount = 0
+				return Action()
+			else
+				self.turnCount = 1
+				return Serial {
+					PlayAudio("sfx", "alert", 1, true),
+					Telegraph(self, "Alert", {255,255,255,50}),
+					Do(function()
+						self.scene:addMonster("busted_juggerbot2")
+					end)
+				}
+			end
 		elseif self.turnCount % 2 == 0 then
 			self.turnCount = self.turnCount + 1
 

@@ -1020,8 +1020,8 @@ return {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 5966, 5966, 5915, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 5966, 5966, 5966, 5966, 5966, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 5966, 5966, 5967, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6017, 6018, 5966, 5966, 5966, 6018, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 5966, 5966, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5965, 5966, 5967, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 5966, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6017, 6018, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14524, 14525, 14456, 14456, 14525, 14526, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 5966, 6018, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6017, 6018, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5966, 6019, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14524, 14525, 14456, 14456, 14525, 14526, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14524, 14526, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -3351,7 +3351,7 @@ return {
           properties = {
             ["disappearOnFlag"] = true,
             ["ghost"] = true,
-            ["onInteract"] = "local BlockPlayer = require \"actions/BlockPlayer\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal Move= require \"actions/Move\"\nlocal Wait = require \"actions/Wait\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Spawn = require \"actions/Spawn\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\nlocal Do = require \"actions/Do\"\n\nreturn function(self)\n    return BlockPlayer {\n        Do(function() self.scene.player.state = \"idleup\" end),\n        MessageBox{message=\"Sonic: I thought I saw something...\"},\n        DialogueChoice(\n            \"Investigate?\",\n            {\n                {\"Yes\",\n                    function(menu)\n                        menu:close()\n                        self.scene.noBattleMusic = false\n                        self.scene:run(Spawn(BlockPlayer{\n                            AudioFade(\"music\", 1, 0, 0.5),\n                            MessageBox{message=\"Found a {h Bidirectional Signal Amplifier}!\", sfx=\"levelup\"},\n                            Do(function() self.scene.player.state = \"pose\" end),\n                            MessageBox{message=\"Sonic: Time to bring this back to Sal!\"},\n                            Do(function()\n                                self.scene.objectLookup.Cheetah.hidden = false\n                                self.scene.objectLookup.Cheetah.movespeed = 30\n                            end),\n                            PlayAudio(\"sfx\", \"cheetarun\", 1, true),\n                            Move(self.scene.objectLookup.Cheetah, self.scene.objectLookup.CheetahWaypoint, \"run\"),\n                            Do(function()\n                                self.scene.objectLookup.Cheetah.sprite:setAnimation(\"idleup\")\n                                self.scene.player.state = \"shock\"\n                            end),\n                            self.scene.player:hop(),\n                            self.scene:enterBattle {\n                                opponents = {\"cheetah2\"},\n                                initiative = \"cinematic\",\n                                music = \"ep6trapped\"\n                            },\n                            Do(function() self:permanentRemove() end)\n                        }))\n                    end},\n                {\"No\",\n                    function(menu)\n                        menu:close()\n                    end}\n            }\n        )\n    }\nend",
+            ["onInteract"] = "local BlockPlayer = require \"actions/BlockPlayer\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal Move= require \"actions/Move\"\nlocal Wait = require \"actions/Wait\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Spawn = require \"actions/Spawn\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\nlocal Do = require \"actions/Do\"\n\nreturn function(self)\n    return BlockPlayer {\n        Do(function() self.scene.player.state = \"idleup\" end),\n        MessageBox{message=\"Sonic: I thought I saw something...\"},\n        DialogueChoice(\n            \"Investigate?\",\n            {\n                {\"Yes\",\n                    function(menu)\n                        menu:close()\n                        self.scene.noBattleMusic = false\n                        self.scene:run(Spawn(BlockPlayer{\n                            AudioFade(\"music\", 1, 0, 0.5),\n                            MessageBox{message=\"Found a {h Bidirectional Signal Amplifier}!\", sfx=\"levelup\"},\n                            Do(function()\n                                self.scene.player.state = \"pose\"\n                                self.scene.audio:stopMusic()\n                            end),\n                            MessageBox{message=\"Sonic: Time to bring this back to Sal!\"},\n                            Do(function()\n                                self.scene.objectLookup.Cheetah.hidden = false\n                                self.scene.objectLookup.Cheetah.movespeed = 30\n                            end),\n                            PlayAudio(\"sfx\", \"cheetarun\", 1, true),\n                            Move(self.scene.objectLookup.Cheetah, self.scene.objectLookup.CheetahWaypoint, \"run\"),\n                            Do(function()\n                                self.scene.objectLookup.Cheetah.sprite:setAnimation(\"idleup\")\n                                self.scene.player.state = \"shock\"\n                            end),\n                            self.scene.player:hop(),\n                            self.scene:enterBattle {\n                                opponents = {\"cheetah2\"},\n                                initiative = \"cinematic\",\n                                music = \"ep6trapped\"\n                            },\n                            Do(function() self:permanentRemove() end)\n                        }))\n                    end},\n                {\"No\",\n                    function(menu)\n                        menu:close()\n                    end}\n            }\n        )\n    }\nend",
             ["sprite"] = "../art/sprites/sparkle.png"
           }
         },
@@ -3368,9 +3368,9 @@ return {
           gid = 2374,
           visible = true,
           properties = {
-            ["alwaysOn"] = true,
+            ["alwaysOn"] = false,
             ["bounceX"] = -1,
-            ["deactivated"] = false,
+            ["deactivated"] = true,
             ["spawnPointLeft"] = "LaserTrapShooter1",
             ["spawnPointRight"] = "LaserTrapShooter2",
             ["vertical"] = true
@@ -3627,133 +3627,6 @@ return {
           properties = {
             ["ghost"] = true
           }
-        },
-        {
-          id = 319,
-          name = "CHeap0_2",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 1216,
-          y = 2496,
-          width = 128,
-          height = 64,
-          rotation = 0,
-          gid = 1922,
-          visible = true,
-          properties = {
-            ["align"] = "bottom_left",
-            ["hideOffset"] = 26,
-            ["hidingspot"] = true,
-            ["sprite"] = "../art/sprites/heap.png"
-          }
-        },
-        {
-          id = 320,
-          name = "CHeap0_1",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 704,
-          y = 2496,
-          width = 128,
-          height = 64,
-          rotation = 0,
-          gid = 1922,
-          visible = true,
-          properties = {
-            ["align"] = "bottom_left",
-            ["hideOffset"] = 26,
-            ["hidingspot"] = true,
-            ["sprite"] = "../art/sprites/heap.png"
-          }
-        },
-        {
-          id = 321,
-          name = "Swatbot3",
-          type = "Swatbot",
-          shape = "rectangle",
-          x = 992,
-          y = 2144,
-          width = 32,
-          height = 32,
-          rotation = 0,
-          gid = 37,
-          visible = true,
-          properties = {
-            ["battle"] = "../data/monsters/darklegacyswatbot.lua",
-            ["battleOnCollide"] = true,
-            ["disappearAfterBattle"] = true,
-            ["follow"] = "SB3Waypoint1,SB3Waypoint2,SB3Waypoint3,SB3Waypoint4",
-            ["followRepeat"] = true,
-            ["ghost"] = true,
-            ["ignoreCollision"] = "CHeap0_1,CHeap0_2",
-            ["investigateTimeout"] = 2.5,
-            ["noMusic"] = true,
-            ["sprite"] = "../art/sprites/swatbotwhite.png"
-          }
-        },
-        {
-          id = 322,
-          name = "SB3Waypoint1",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 928,
-          y = 2144,
-          width = 32,
-          height = 32,
-          rotation = 0,
-          gid = 1714,
-          visible = true,
-          properties = {
-            ["ghost"] = true
-          }
-        },
-        {
-          id = 323,
-          name = "SB3Waypoint2",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 1088,
-          y = 2144,
-          width = 32,
-          height = 32,
-          rotation = 0,
-          gid = 1714,
-          visible = true,
-          properties = {
-            ["ghost"] = true
-          }
-        },
-        {
-          id = 324,
-          name = "SB3Waypoint3",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 1216,
-          y = 2368,
-          width = 32,
-          height = 32,
-          rotation = 0,
-          gid = 1714,
-          visible = true,
-          properties = {
-            ["ghost"] = true
-          }
-        },
-        {
-          id = 325,
-          name = "SB3Waypoint4",
-          type = "BasicNPC",
-          shape = "rectangle",
-          x = 768,
-          y = 2368,
-          width = 32,
-          height = 32,
-          rotation = 0,
-          gid = 1714,
-          visible = true,
-          properties = {
-            ["ghost"] = true
-          }
         }
       }
     },
@@ -3799,8 +3672,8 @@ return {
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
-        2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 6018, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
-        2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 5966, 6019, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
+        2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
+        2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,
         2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 2461, 2462, 2462, 2461, 2462, 2461, 2462, 2461, 2462, 2461, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662, 2662,

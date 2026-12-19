@@ -92,6 +92,120 @@ return {
 		self.turn = 0
 		self.phase = "standard"
 		self.dodgedDash = 0
+		
+		self.muttski = SpriteNode(
+			self.scene,
+			Transform(900, self.sprite.transform.y),
+			nil,
+			"muttski",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.muttski.color[1] = 170
+		self.muttski.color[2] = 170
+		self.muttski.color[3] = 170
+		self.muttski.color[4] = 255
+		self.muttski.sortOrderY = 9999
+
+		self.muttski.transform.sx = 2
+		self.muttski.transform.sy = 2
+		self.muttski:setAnimation("growl")
+		
+		self.scratch = SpriteNode(
+			self.scene,
+			Transform(-100, self.sprite.transform.y),
+			nil,
+			"scratch",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.scratch.color[1] = 170
+		self.scratch.color[2] = 170
+		self.scratch.color[3] = 170
+		self.scratch.color[4] = 255
+		self.scratch.sortOrderY = 9999
+
+		self.scratch.transform.sx = 2
+		self.scratch.transform.sy = 2
+		self.scratch:setAnimation("idle")
+
+		self.grounder = SpriteNode(
+			self.scene,
+			Transform(-100, self.sprite.transform.y),
+			nil,
+			"grounder",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.grounder.color[1] = 170
+		self.grounder.color[2] = 170
+		self.grounder.color[3] = 170
+		self.grounder.color[4] = 255
+		self.grounder.sortOrderY = 9999
+
+		self.grounder.transform.sx = 2
+		self.grounder.transform.sy = 2
+		self.grounder:setAnimation("idle")
+
+		self.coconuts = SpriteNode(
+			self.scene,
+			Transform(-100, self.sprite.transform.y),
+			nil,
+			"coconuts",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.coconuts.color[1] = 170
+		self.coconuts.color[2] = 170
+		self.coconuts.color[3] = 170
+		self.coconuts.color[4] = 255
+		self.coconuts.sortOrderY = 9999
+
+		self.coconuts.transform.sx = 2
+		self.coconuts.transform.sy = 2
+		self.coconuts:setAnimation("idle")
+		
+		self.cageFront = SpriteNode(
+			self.scene,
+			Transform(self.sprite.transform.x - 90, -300),
+			nil,
+			"cage",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.cageFront.color[1] = 170
+		self.cageFront.color[2] = 170
+		self.cageFront.color[3] = 170
+		self.cageFront.color[4] = 255
+		self.cageFront.sortOrderY = 9999
+
+		self.cageFront.transform.sx = 2
+		self.cageFront.transform.sy = 2
+		self.cageFront:setAnimation("front")
+		
+		self.cageBack = SpriteNode(
+			self.scene,
+			Transform(self.sprite.transform.x - 90, -300),
+			nil,
+			"cage",
+			nil,
+			nil,
+			"sprites"
+		)
+		self.cageBack.color[1] = 170
+		self.cageBack.color[2] = 170
+		self.cageBack.color[3] = 170
+		self.cageBack.color[4] = 255
+		self.cageBack.sortOrderY = 0
+
+		self.cageBack.transform.sx = 2
+		self.cageBack.transform.sy = 2
+		self.cageBack:setAnimation("back")
 	end,
 
 	behavior = function (self, target)
@@ -103,13 +217,14 @@ return {
 				Animate(target.sprite, "worried1"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-				Wait(3),
+				Wait(1),
 				MessageBox{message="Sonic: Come on hedgehog{p60}, you're just gettin' scared over nothin'!"},
 				Animate(target.sprite, "worried2"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
 				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
 				MessageBox{message="Sonic: Look at it. {p80}Nothing special about it..."},
-				MessageBox{message="Sonic: It's just another bot... {p80}*deep breath* {p100}just another bot..."},
+				Animate(target.sprite, "smileleft"),
+				MessageBox{message="Sonic: It's just another bot... {p60}*deep breath* {p80}just another bot..."},
 				Animate(target.sprite, "idle"),
 			}
 		elseif self.turn == 1 then
@@ -136,42 +251,42 @@ return {
 				PlayAudio("sfx", "cheetarun", 1, true),
 				Do(function() self.sprite:setAnimation("runright") end),
 				Wait(1),
-				Do(function()
-					local dust = SpriteNode(
-						self.scene,
-						Transform(self.sprite.transform.x, self.sprite.transform.y),
-						nil,
-						"dust",
-						nil,
-						nil,
-						"sprites"
-					)
-					dust.color[1] = 130
-					dust.color[2] = 130
-					dust.color[3] = 200
-					dust.color[4] = 255
-					dust.sortOrderY = 9999
-
-					dust.transform.x = dust.transform.x - self.sprite.w*2
-					dust.transform.y = dust.transform.y - dust.h*4
-					dust.transform.sx = 6
-					dust.transform.sy = 6
-					dust:setAnimation("right")
-
-					dust.transform.y = dust.transform.y - 10
-
-					dust.animations[dust.selected].callback = function()
-						local ref = dust
-						ref:remove()
-					end
-				end),
 				Parallel {
 					Serial {
 						Wait(0.5),
+						Do(function()
+							local dust = SpriteNode(
+								self.scene,
+								Transform(self.sprite.transform.x, self.sprite.transform.y),
+								nil,
+								"dust",
+								nil,
+								nil,
+								"sprites"
+							)
+							dust.color[1] = 130
+							dust.color[2] = 130
+							dust.color[3] = 200
+							dust.color[4] = 255
+							dust.sortOrderY = 9999
+
+							dust.transform.x = dust.transform.x - self.sprite.w*2
+							dust.transform.y = dust.transform.y - dust.h*4
+							dust.transform.sx = 6
+							dust.transform.sy = 6
+							dust:setAnimation("right")
+
+							dust.transform.y = dust.transform.y - 10
+
+							dust.animations[dust.selected].callback = function()
+								local ref = dust
+								ref:remove()
+							end
+						end),
 						Ease(self.sprite.transform, "x", function() return self.sprite.transform.x + 700 end, 6)
 					},
 					Serial {
-						Wait(0.2),
+						Wait(0.1),
 						PressX(
 							self,
 							target,
@@ -190,24 +305,39 @@ return {
 										IfElse(
 											function() return self.dodgedDash == 2 end,
 											Animate(target.sprite, "laugh"),
-											Animate(target.sprite, "idle")
-										),
-										Do(function()
-											self.sprite.transform.x = -100
-										end),
-										PlayAudio("sfx", "cheetarun", 1, true),
-										Ease(self.sprite.transform, "x", cheetahOrigX, 8),
-										Do(function()
-											self.sprite:setAnimation("idle")
-											self.dodgedDash = self.dodgedDash + 1
-										end)
+											Serial {
+												Animate(target.sprite, "idle"),
+												Do(function()
+													self.sprite.transform.x = -100
+												end),
+												PlayAudio("sfx", "cheetarun", 1, true),
+												Ease(self.sprite.transform, "x", cheetahOrigX, 8),
+												Do(function()
+													self.sprite:setAnimation("idle")
+													self.dodgedDash = self.dodgedDash + 1
+												end)
+											}
+										)
 									},
 									IfElse(
 										function() return self.dodgedDash == 2 end,
 										Serial {
 											AudioFade("music", 1, 0, 1),
+											Do(function()
+												self.sprite.transform.x = -100
+											end),
+											PlayAudio("sfx", "cheetarun", 1, true),
+											Ease(self.sprite.transform, "x", cheetahOrigX, 8),
+											Do(function()
+												self.sprite:setAnimation("idle")
+												--self.dodgedDash = self.dodgedDash + 1
+											end),
+											Wait(0.5),
 											PlayAudio("music", "sonictheme3", 1, true),
-											MessageBox{message="Sonic: Ha ha ha! {p80}What's wrong, twinkle toes? {p60}Lil' too fast for ya?"},
+											Animate(target.sprite, "laugh"),
+											Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
+											Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
+											MessageBox{message="Sonic: Ha ha ha! {p80}What's wrong, twinkle toes? {p80}Lil' too fast for ya?"},
 											Wait(1),
 											Do(function() self.sprite:setGlow({255,255,0,255},2) end),
 											PlayAudio("sfx", "usering", 1.0, true),
@@ -224,13 +354,186 @@ return {
 											Parallel {
 												Ease(self.sprite.glowColor, 4, 0, 5, "quad"),
 												Ease(self.sprite, "glowSize", 2, 5, "quad"),
-												Ease(self.sprite.color, 1, 255, 5, "quad"),
-												Ease(self.sprite.color, 2, 255, 5, "quad")
+												Ease(self.sprite.color, 1, 170, 5, "quad"),
+												Ease(self.sprite.color, 2, 170, 5, "quad")
 											},
 											Do(function() self.sprite:removeGlow() end),
-											Animate(target.sprite, "crouch"),
+											Telegraph(self, "Yellow Streak", {500,500,500,50}, 2),
 											
 											-- Triple hit from multiple directions
+											Animate(self.sprite, "stepright"),
+											PlayAudio("sfx", "slice", 1, true),
+											Repeat(Serial {
+												Wait(0.01),
+												Do(function()
+													local cheetahEcho = SpriteNode(
+														self.scene,
+														Transform(self.sprite.transform.x, self.sprite.transform.y),
+														nil,
+														"cheeta",
+														nil,
+														nil,
+														"sprites"
+													)
+													cheetahEcho.color[1] = self.sprite.color[1]
+													cheetahEcho.color[2] = self.sprite.color[2]
+													cheetahEcho.color[3] = self.sprite.color[3]
+													cheetahEcho.color[4] = 50
+													cheetahEcho.transform.ox = cheetahEcho.w/2
+													cheetahEcho.transform.oy = cheetahEcho.h/2
+													cheetahEcho.sortOrderY = 9999
+													cheetahEcho.transform.sx = 2
+													cheetahEcho.transform.sy = 2
+													cheetahEcho:setAnimation("stepright")
+
+													Executor(self.scene):act(Serial {
+														Ease(cheetahEcho.color, 4, 0, 0.5),
+														Do(function() cheetahEcho:remove() end)
+													})
+													
+													self.sprite.transform.x = self.sprite.transform.x + 200
+												end)
+											}, 10),
+											PlayAudio("sfx", "smack2", 1, true, false, true),
+											Animate(target.sprite, "hurt"),
+											Do(function()
+												target.sprite.transform.x = target.sprite.transform.x + 20
+											end),
+											
+											Wait(0.4),
+											
+											Animate(self.sprite, "stepleft"),
+											Repeat(Serial {
+												Wait(0.01),
+												Do(function()
+													local cheetahEcho = SpriteNode(
+														self.scene,
+														Transform(self.sprite.transform.x, self.sprite.transform.y),
+														nil,
+														"cheeta",
+														nil,
+														nil,
+														"sprites"
+													)
+													cheetahEcho.color[1] = self.sprite.color[1]
+													cheetahEcho.color[2] = self.sprite.color[2]
+													cheetahEcho.color[3] = self.sprite.color[3]
+													cheetahEcho.color[4] = 50
+													cheetahEcho.transform.ox = cheetahEcho.w/2
+													cheetahEcho.transform.oy = cheetahEcho.h/2
+													cheetahEcho.sortOrderY = 9999
+													cheetahEcho.transform.sx = 2
+													cheetahEcho.transform.sy = 2
+													cheetahEcho:setAnimation("stepleft")
+
+													Executor(self.scene):act(Serial {
+														Ease(cheetahEcho.color, 4, 0, 0.5),
+														Do(function() cheetahEcho:remove() end)
+													})
+													
+													self.sprite.transform.x = self.sprite.transform.x - 200
+												end)
+											}, 15),
+											PlayAudio("sfx", "smack2", 1, true, false, true),
+											Do(function()
+												target.sprite.transform.x = target.sprite.transform.x - 20
+											end),
+											
+											Wait(0.4),
+											
+											Animate(self.sprite, "stepright"),
+											Repeat(Serial {
+												Wait(0.01),
+												Do(function()
+													local cheetahEcho = SpriteNode(
+														self.scene,
+														Transform(self.sprite.transform.x, self.sprite.transform.y),
+														nil,
+														"cheeta",
+														nil,
+														nil,
+														"sprites"
+													)
+													cheetahEcho.color[1] = self.sprite.color[1]
+													cheetahEcho.color[2] = self.sprite.color[2]
+													cheetahEcho.color[3] = self.sprite.color[3]
+													cheetahEcho.color[4] = 50
+													cheetahEcho.sortOrderY = 9999
+													cheetahEcho.transform.ox = cheetahEcho.w/2
+													cheetahEcho.transform.oy = cheetahEcho.h/2
+													cheetahEcho.transform.sx = 2
+													cheetahEcho.transform.sy = 2
+													cheetahEcho:setAnimation("stepright")
+
+													Executor(self.scene):act(Serial {
+														Ease(cheetahEcho.color, 4, 0, 0.5),
+														Do(function() cheetahEcho:remove() end)
+													})
+													
+													self.sprite.transform.x = self.sprite.transform.x + 200
+												end)
+											}, 15),
+											PlayAudio("sfx", "smack2", 1, true, false, true),
+											Do(function()
+												target.sprite.transform.x = target.sprite.transform.x + 20
+											end),
+											
+											Wait(0.4),
+											
+											Animate(self.sprite, "stepleft"),
+											Ease(self.sprite.transform, "x", cheetahOrigX, 8),
+											PlayAudio("sfx", "smack2", 1, true, false, true),
+											Do(function()
+												self.sprite:setAnimation("idle")
+												self.scene.audio:stopMusic()
+											end),
+
+											Ease(target.sprite.transform, "x", target.sprite.transform.x, 1),
+											target:takeDamage({attack=self.stats.attack*3, luck=100, speed=100, nomiss=true}, false, BattleActor.noKnockback),
+											PlayAudio("sfx", "bang", 1, true),
+											Wait(2),
+											PlayAudio("sfx", "cheetabreathe", 1, true),
+											Wait(2),
+											IfElse(
+												function() return GameState:isFlagSet("ep6_muttski1") end,
+												-- If Muttski flag, he shows up to defend Sonic. Cheetah looks confused, decides to disengage. Muttski leaves
+												--     Trio shows up, first Scratch, then Grounder, then Coconuts on opponent side. Coconuts picks up Sonic and jumps away
+												Serial {
+													Ease(self.muttski.transform, "x", function() return target.sprite.transform.x - 60 end, 3),
+													Wait(1),
+													PlayAudio("sfx", "cheetabreathe", 1, true),
+													Wait(1),
+													Ease(self.sprite.transform, "x", -100, 1),
+													Telegraph(target, target.name.." disengaged.", {255,255,255,50}, 1),
+													Wait(1),
+													PlayAudio("music", "dumbbots", 1, true, true),
+													Wait(1),
+													MessageBox{message="Rats!{p80} I missed da part where 'e got whacked around!"},
+													MessageBox{message="BaHaa HaHaaa!{p80} Looks like the hedgehog bit off more than he could chew!"},
+													MessageBox{message="Duh{p80}, he musta been cruisin' for a bruisin'!"},
+													MessageBox{message="Coconuts: Well... {p80}best be gettin' 'em home!"}
+												},
+												-- If no flag, suddenly a cage falls over Cheetah. Cheetah looks confused. Grounder shows up, then Scratch, then Coconuts
+												--     Coconuts picks up Sonic and jumps away
+												Serial {
+													Parallel {
+														Ease(self.cageFront.transform, "y", function() return self.sprite.transform.y - 150 end, 8),
+														Ease(self.cageBack.transform, "y", function() return self.sprite.transform.y - 150 end, 8)
+													},
+													PlayAudio("sfx", "bang", 1, true),
+													Wait(1),
+													PlayAudio("sfx", "cheetabreathe", 1, true),
+													Wait(1),
+													PlayAudio("music", "dumbbots", 1, true, true),
+													Wait(1),
+													MessageBox{message="Rats!{p80} I missed da part where 'e got whacked around!"},
+													MessageBox{message="BaHaa HaHaaa!{p80} Looks like the hedgehog bit off more than he could chew!"},
+													MessageBox{message="Duh{p80}, he musta been cruisin' for a bruisin'!"},
+													MessageBox{message="Coconuts: Well... {p80}best be gettin' 'em home!"}
+												}
+											),
+
+											-- Fade to Sonic hut scene
 										},
 										Action()
 									),
@@ -295,7 +598,8 @@ return {
 									},
 									Action()
 								)
-							}
+							},
+							0.4
 						)
 					}
 				}
