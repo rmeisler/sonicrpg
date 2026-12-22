@@ -8,7 +8,7 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 30,
+  nextobjectid = 32,
   properties = {
     ["battlebg"] = "../art/backgrounds/robotropolis1.png",
     ["ignorenight"] = true,
@@ -242,6 +242,8 @@ return {
           properties = {
             ["defaultAnim"] = "veryyoungsad",
             ["ghost"] = true,
+            ["ignoreMapCollision"] = true,
+            ["movespeed"] = 0.5,
             ["sprite"] = "../art/sprites/sonic.png"
           }
         },
@@ -401,6 +403,43 @@ return {
             ["ghost"] = true,
             ["hidden"] = true,
             ["sprite"] = "../art/sprites/sonic.png"
+          }
+        },
+        {
+          id = 30,
+          name = "Sally",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = 160,
+          width = 64,
+          height = 64,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["defaultAnim"] = "idleup",
+            ["ghost"] = true,
+            ["hidden"] = true,
+            ["ignoreMapCollision"] = true,
+            ["movespeed"] = 1,
+            ["sprite"] = "../art/sprites/sally.png"
+          }
+        },
+        {
+          id = 31,
+          name = "SallyWP1",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = -128,
+          width = 64,
+          height = 64,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["ghost"] = true
           }
         }
       }

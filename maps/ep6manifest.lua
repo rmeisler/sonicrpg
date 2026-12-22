@@ -862,7 +862,8 @@ return {
 	{
 		type = "sound",
 		file = "audio/music/sonicdream.ogg",
-		category = "music"
+		category = "music",
+		looping=true
 	},
 	{
 		type = "sound",

@@ -500,13 +500,16 @@ function BasicScene:onExit(args)
 
 	local fadeMusicOrNoop = Action()
 	if args.fadeOutMusic then
-		fadeMusicOrNoop = AudioFade(
-			"music",
-			self.audio:getMusicVolume(),
-			0,
-			2 * fadeOutSpeed,
-			"linear"
-		)
+		fadeMusicOrNoop = Serial {
+			AudioFade(
+				"music",
+				self.audio:getMusicVolume(),
+				0,
+				2 * fadeOutSpeed,
+				"linear"
+			),
+			Do(function() self.audio:stopMusic() end)
+		}
 	end
 	
 	local fadeAction = Action()

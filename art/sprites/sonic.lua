@@ -441,6 +441,24 @@ return {
 		wake_laugh = {
 			frames = {{2,14}}
 		},
+		wake_contemplative = {
+			frames = {{9,14}}
+		},
+		wake_contemplative_left = {
+			frames = {{11,14}}
+		},
+		wake_sad = {
+			frames = {{10,14}}
+		},
+		wake_sad_left = {
+			frames = {{12,14}}
+		},
+		wake_smile2 = {
+			frames = {{13,14}}
+		},
+		wake_smile3 = {
+			frames = {{14,14}}
+		},
 		sit_concerned = {
 			frames = {{4,14}}
 		},

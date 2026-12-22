@@ -108,13 +108,15 @@ return {
 		self.muttski.color[4] = 255
 		self.muttski.sortOrderY = 9999
 
+		self.muttski.transform.ox = self.muttski.w/2
+		self.muttski.transform.oy = self.muttski.h/2
 		self.muttski.transform.sx = 2
 		self.muttski.transform.sy = 2
 		self.muttski:setAnimation("growl")
 		
 		self.scratch = SpriteNode(
 			self.scene,
-			Transform(-100, self.sprite.transform.y),
+			Transform(-150, self.sprite.transform.y + 100),
 			nil,
 			"scratch",
 			nil,
@@ -125,15 +127,17 @@ return {
 		self.scratch.color[2] = 170
 		self.scratch.color[3] = 170
 		self.scratch.color[4] = 255
-		self.scratch.sortOrderY = 9999
+		self.scratch.sortOrderY = 9999+1
 
+		self.scratch.transform.ox = self.scratch.w/2
+		self.scratch.transform.oy = self.scratch.h/2
 		self.scratch.transform.sx = 2
 		self.scratch.transform.sy = 2
-		self.scratch:setAnimation("idle")
+		self.scratch:setAnimation("idleright")
 
 		self.grounder = SpriteNode(
 			self.scene,
-			Transform(-100, self.sprite.transform.y),
+			Transform(-150, self.sprite.transform.y + 140),
 			nil,
 			"grounder",
 			nil,
@@ -146,13 +150,15 @@ return {
 		self.grounder.color[4] = 255
 		self.grounder.sortOrderY = 9999
 
+		self.grounder.transform.ox = self.grounder.w/2
+		self.grounder.transform.oy = self.grounder.h/2
 		self.grounder.transform.sx = 2
 		self.grounder.transform.sy = 2
-		self.grounder:setAnimation("idle")
+		self.grounder:setAnimation("idleright")
 
 		self.coconuts = SpriteNode(
 			self.scene,
-			Transform(-100, self.sprite.transform.y),
+			Transform(-150, self.sprite.transform.y + 100),
 			nil,
 			"coconuts",
 			nil,
@@ -165,13 +171,15 @@ return {
 		self.coconuts.color[4] = 255
 		self.coconuts.sortOrderY = 9999
 
+		self.coconuts.transform.ox = self.coconuts.w/2
+		self.coconuts.transform.oy = self.coconuts.h/2
 		self.coconuts.transform.sx = 2
 		self.coconuts.transform.sy = 2
-		self.coconuts:setAnimation("idle")
+		self.coconuts:setAnimation("idleright")
 		
 		self.cageFront = SpriteNode(
 			self.scene,
-			Transform(self.sprite.transform.x - 90, -300),
+			Transform(self.sprite.transform.x - 98, -300),
 			nil,
 			"cage",
 			nil,
@@ -190,7 +198,7 @@ return {
 		
 		self.cageBack = SpriteNode(
 			self.scene,
-			Transform(self.sprite.transform.x - 90, -300),
+			Transform(self.sprite.transform.x - 98, -300),
 			nil,
 			"cage",
 			nil,
@@ -250,10 +258,10 @@ return {
 				Telegraph(self, "Dash Attack", {500,500,500,50}, 2),
 				PlayAudio("sfx", "cheetarun", 1, true),
 				Do(function() self.sprite:setAnimation("runright") end),
-				Wait(1),
+				Wait(0.4),
 				Parallel {
 					Serial {
-						Wait(0.5),
+						Wait(0.6),
 						Do(function()
 							local dust = SpriteNode(
 								self.scene,
@@ -286,7 +294,6 @@ return {
 						Ease(self.sprite.transform, "x", function() return self.sprite.transform.x + 700 end, 6)
 					},
 					Serial {
-						Wait(0.1),
 						PressX(
 							self,
 							target,
@@ -488,7 +495,6 @@ return {
 												self.scene.audio:stopMusic()
 											end),
 
-											Ease(target.sprite.transform, "x", target.sprite.transform.x, 1),
 											target:takeDamage({attack=self.stats.attack*3, luck=100, speed=100, nomiss=true}, false, BattleActor.noKnockback),
 											PlayAudio("sfx", "bang", 1, true),
 											Wait(2),
@@ -506,34 +512,90 @@ return {
 													Ease(self.sprite.transform, "x", -100, 1),
 													Telegraph(target, target.name.." disengaged.", {255,255,255,50}, 1),
 													Wait(1),
-													PlayAudio("music", "dumbbots", 1, true, true),
-													Wait(1),
-													MessageBox{message="Rats!{p80} I missed da part where 'e got whacked around!"},
-													MessageBox{message="BaHaa HaHaaa!{p80} Looks like the hedgehog bit off more than he could chew!"},
-													MessageBox{message="Duh{p80}, he musta been cruisin' for a bruisin'!"},
-													MessageBox{message="Coconuts: Well... {p80}best be gettin' 'em home!"}
 												},
 												-- If no flag, suddenly a cage falls over Cheetah. Cheetah looks confused. Grounder shows up, then Scratch, then Coconuts
 												--     Coconuts picks up Sonic and jumps away
 												Serial {
 													Parallel {
-														Ease(self.cageFront.transform, "y", function() return self.sprite.transform.y - 150 end, 8),
-														Ease(self.cageBack.transform, "y", function() return self.sprite.transform.y - 150 end, 8)
+														Ease(self.cageFront.transform, "y", function() return self.sprite.transform.y - 175 end, 8),
+														Ease(self.cageBack.transform, "y", function() return self.sprite.transform.y - 175 end, 8)
 													},
-													PlayAudio("sfx", "bang", 1, true),
+													PlayAudio("sfx", "explosion", 1, true),
+													self.scene:screenShake(20, 40),
 													Wait(1),
 													PlayAudio("sfx", "cheetabreathe", 1, true),
-													Wait(1),
-													PlayAudio("music", "dumbbots", 1, true, true),
-													Wait(1),
-													MessageBox{message="Rats!{p80} I missed da part where 'e got whacked around!"},
-													MessageBox{message="BaHaa HaHaaa!{p80} Looks like the hedgehog bit off more than he could chew!"},
-													MessageBox{message="Duh{p80}, he musta been cruisin' for a bruisin'!"},
-													MessageBox{message="Coconuts: Well... {p80}best be gettin' 'em home!"}
+													Wait(1)
 												}
 											),
 
-											-- Fade to Sonic hut scene
+											PlayAudio("music", "dumbbots", 1, true, true),
+											Wait(1),
+											Ease(self.coconuts.transform, "x", 460, 1),
+											Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y - 50 end, 8, "linear"),
+											Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y + 50 end, 8, "linear"),
+											MessageBox{message="Coconuts: Rats!{p80} I missed tha part where he got whacked!"},
+											Ease(self.scratch.transform, "x", 400, 1),
+											Do(function() self.scratch:setAnimation("laugh") end),
+											MessageBox{message="Scratch: BaHaa HaHaaa!{p80} Looks like the hedgehog bit off more than he could chew!"},
+											Ease(self.grounder.transform, "x", 320, 1),
+											MessageBox{message="Grounder: Duh{p80}, he musta been cruisin' for a bruisin'!"},
+											Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y - 50 end, 8, "linear"),
+											Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y + 50 end, 8, "linear"),
+											MessageBox{message="Coconuts: Time to go home, Priority One!"},
+											Animate(self.scratch, "idleright"),
+											Animate(self.coconuts, "crouchright"),
+											Wait(0.2),
+											Animate(self.coconuts, "idleright"),
+											Parallel {
+												Ease(self.coconuts.transform, "x", target.sprite.transform.x + 50, 5, "linear"),
+												Serial {
+													Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y - 150 end, 8, "linear"),
+													Wait(0.2),
+													Ease(self.coconuts.transform, "y", target.sprite.transform.y + 32, 8, "linear"),
+												}
+											},
+											Animate(self.coconuts, "crouchright"),
+											Wait(0.2),
+											Animate(self.coconuts, "idleright"),
+											Do(function()
+												target.sprite.visible = false
+											end),
+											Wait(1),
+											Animate(self.coconuts, "crouchright"),
+											Wait(0.2),
+											Animate(self.coconuts, "idleright"),
+											Parallel {
+												Ease(self.coconuts.transform, "x", function() return self.coconuts.transform.x + 200 end, 5, "linear"),
+												Ease(self.coconuts.transform, "y", function() return self.coconuts.transform.y - 150 end, 8, "linear"),
+											},
+											Wait(1),
+											-- Fade out
+											self.scene:fadeOut(0.2),
+
+											-- Fade in to Sonic hut scene
+											Do(function()
+												self.scene.sceneMgr:popScene{noTransition=true}
+												local curScene = self.scene.sceneMgr:getCurrent()
+												local mapName = "maps/sonicshut_scrapheap.lua"
+												self.scene.sceneMgr:switchScene {
+													class = "BasicScene",
+													map = curScene.maps[mapName],
+													mapName = mapName,
+													maps = curScene.maps,
+													images = curScene.images,
+													region = curScene.region,
+													animations = curScene.animations,
+													audio = curScene.audio,
+													hint = "after_cheetah2",
+													tutorial = false,
+													fadeOutSpeed = 0.2,
+													fadeInSpeed = 0.2,
+													fadeOutMusic = true,
+													cache = false,
+													nighttime = false,
+													enterDelay = 1
+												}
+											end)
 										},
 										Action()
 									),
