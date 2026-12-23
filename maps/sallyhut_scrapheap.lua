@@ -8,7 +8,7 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 62,
+  nextobjectid = 64,
   properties = {
     ["ignorenight"] = true,
     ["onload"] = "actions/sallyhut_scrapheap.lua",
@@ -424,6 +424,42 @@ return {
             ["defaultAnim"] = "old_battery_idle",
             ["sprite"] = "../art/sprites/p.png"
           }
+        },
+        {
+          id = 62,
+          name = "Sonic",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = 608,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["ghost"] = true,
+            ["hidden"] = true,
+            ["movespeed"] = 3,
+            ["sprite"] = "../art/sprites/sonic_handicapped.png"
+          }
+        },
+        {
+          id = 63,
+          name = "SonicWP1",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 288,
+          y = 288,
+          width = 64,
+          height = 64,
+          rotation = 0,
+          gid = 4565,
+          visible = true,
+          properties = {
+            ["ghost"] = true
+          }
         }
       }
     },
@@ -490,8 +526,8 @@ return {
         0, 0, 0, 0, 0, 0, 11084, 11084, 0, 0, 0, 0, 0, 0, 0, 0, 11084, 11084, 11084, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 11084, 11084, 0, 0, 0, 0, 0, 0, 0, 0, 11084, 11084, 11084, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 11084, 11084, 11084, 0, 0, 0, 0, 0, 0, 0, 0, 11084, 11084, 11084, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11084, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11084, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

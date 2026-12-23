@@ -68,9 +68,126 @@ if not scene.updateHookAdded then
 			end
 		)
 	end
+	
+	if hint == "after_dream3" then
+		scene.objectLookup.Breezie.hidden = true
+		scene.objectLookup.Sally.sprite:setAnimation("thinking3_tired")
+		
+		return BlockPlayer {
+			Do(function()
+				scene.player.sprite.visible = false
+				scene.player.dropShadow.hidden = true
+				scene.player.hidekeyhints[tostring(scene.objectLookup.Sally)] = scene.objectLookup.Sally
+			end),
+			Wait(2),
+			Do(function()
+				scene.objectLookup.Sonic.hidden = false
+				scene.objectLookup.Sonic.sprite:setAnimation("idleup")
+			end),
+			Move(scene.objectLookup.Sonic, scene.objectLookup.SonicWP1, "walk"),
+			Animate(scene.objectLookup.Sonic.sprite, "idleup"),
+			Wait(1),
+			MessageBox{message="Sonic: Hey Sal, how's it hangin'?"},
+			PlayAudio("music", "sallyworried", 1, true, true),
+			Wait(1),
+			MessageBox{message="Sally: ..."},
+			Wait(1),
+			scene.objectLookup.Sonic:hop(),
+			MessageBox{message="Sonic: *clears throat*"},
+			Wait(1),
+			MessageBox{message="Sally: ..."},
+			Wait(1),
+			Animate(scene.objectLookup.Sonic.sprite, "annoyeddown"),
+			scene.objectLookup.Sonic:hop(),
+			MessageBox{message="Sonic: Why ya still fiddlin' around with that hunk a junk, anyway?"},
+			Animate(scene.objectLookup.Sally.sprite, "thinking_tired"),
+			scene.objectLookup.Sally:hop(),
+			MessageBox{message="Sally: *exasperated breath*"},
+			MessageBox{message="Sally: Because{p60}, Sonic--{p100} this 'hunk of junk' is our only hope of getting home!"},
+			Wait(1),
+			Animate(scene.objectLookup.Sonic.sprite, "idleup"),
+			Animate(scene.objectLookup.Sally.sprite, "thinking3_tired"),
+			MessageBox{message="Sally: Try again, Nicole."},
+			Wait(1),
+			MessageBox{message="Nicole: .{p60}.{p60}."},
+			MessageBox{message="Nicole: Failed to connect to server.", sfx="error"},
+			Animate(scene.objectLookup.Sally.sprite, "thinking_tired"),
+			scene.objectLookup.Sally:hop(),
+			MessageBox{message="Sally: Ugh!!"},
+			MessageBox{message="Sonic: But Breezie said--", closeAction=Wait(1)},
+			Animate(scene.objectLookup.Sally.sprite, "frustrateddown_tired"),
+			Parallel {
+				scene.objectLookup.Sally:hop(),
+				MessageBox{message="Sally: --I know what Breezie said, Sonic!"}
+			},
+			Wait(2),
+			MessageBox{message="Sonic: ...", textSpeed=3},
+			Wait(1),
+			Animate(scene.objectLookup.Sally.sprite, "thinking3_tired"),
+			MessageBox{message="Sally: ...{p80}I-If only I could just boost the signal a little more...", textSpeed=3},
+			Animate(scene.objectLookup.Sonic.sprite, "annoyeddown"),
+			MessageBox{message="Sonic: Even if you do get a hold of someone{p60}, how are we supposed to get past the Cheetah, Sal?"},
+			Wait(0.5),
+			MessageBox{message="Sally: I don't know that yet, Sonic! {p80}I just need to get this working!"},
+			Animate(scene.objectLookup.Sonic.sprite, "idleup"),
+			Wait(1),
+			AudioFade("music", 1, 0, 0.5),
+			MessageBox{message="Sonic: Ya know...{p80} we've been stuck down here for nearly a week..."},
+			Animate(scene.objectLookup.Sonic.sprite, "saddown"),
+			MessageBox{message="Sonic: ...everyone's probably stopped looking for us, anyway..."},
+			Move(scene.objectLookup.Sonic, scene.objectLookup.SallyHutDoor, "walk"),
+			Do(function()
+				scene.objectLookup.Sonic.hidden = true
+			end),
+			Wait(2),
+			Animate(scene.objectLookup.Sally.sprite, "worriedleft_tired"),
+			MessageBox{message="Sally: *sigh*", textSpeed=3},
+			Wait(2),
+			MessageBox{message="Sally: Nicole...{p60} open a new file and begin transcription.", textSpeed=3},
+			PlayAudio("sfx", "nicolebeep", 1),
+			Wait(2),
+			PlayAudio("music", "sallysad3", 0.8, true),
+			MessageBox{message="> I messed up.", textSpeed=3, closeAction=Wait(2.5)},
+			Wait(1),
+			MessageBox{message="> I don't think I'll be able to keep my promise to you, after all...", textSpeed=3, closeAction=Wait(2.5)},
+			Wait(1),
+			Animate(scene.objectLookup.Sally.sprite, "cry"),
+			MessageBox{message="> I'm so sorry, daddy.", textSpeed=3, closeAction=Wait(2.5)},
+			Wait(1),
+			MessageBox{message="> Love always, Sally", textSpeed=3, closeAction=Wait(2.5)},
+			Wait(1),
+			Animate(scene.objectLookup.Sally.sprite, "worriedleft_tired"),
+			MessageBox{message="Sally: *sniff*{p80} Encrypt with pass key 'Bean'.{p80} Send on all available frequencies.", closeAction=Wait(2.5)},
+			Wait(1),
+			MessageBox{message="Nicole: Failed to connect to server.", sfx="error"},
+			Animate(scene.objectLookup.Sally.sprite, "thinking_tired"),
+			Parallel {
+				scene.objectLookup.Sally:hop(),
+				MessageBox{message="Sally: Perfect."}
+			},
+			Wait(1),
+			MessageBox{message="Sally: Time for a break."},
+			Do(function()
+				GameState:addBackToParty("sally")
+				GameState:removeFromParty("sonic_handicapped")
+				GameState.leader = "sally"
 
-	return Spawn(Serial {
-		AudioFade("music", 1, 0, 0.5),
-		PlayAudio("music", "sallyworried", 1, true, true)
-	})
+				scene.player.x = scene.objectLookup.Sally.x + 60
+				scene.player.y = scene.objectLookup.Sally.y + 60
+				scene.player.sprite.visible = true
+				scene.player.dropShadow.hidden = false
+				scene.player:updateSprite()
+				scene.player.movespeed = 4
+				
+				scene.objectLookup.Breezie:remove()
+				scene.objectLookup.Sally:remove()
+			end),
+			PlayAudio("music", "sallysad2", 1, true, true)
+		}
+	else
+		return Spawn(Serial {
+			AudioFade("music", 1, 0, 0.5),
+			PlayAudio("music", "sallyworried", 1, true, true)
+		})
+	end
 end

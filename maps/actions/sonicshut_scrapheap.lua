@@ -318,7 +318,6 @@ return function(scene, hint)
 					scene.camPos.y = 0
 					scene.objectLookup.Grounder.sprite.sortOrderY = 9999
 				end),
-				--[[
 				Animate(scene.objectLookup.Sonic.sprite, "sleeping"),
 				Wait(2),
 				PlayAudio("music", "sonicaimless", 1, true, true),
@@ -457,7 +456,6 @@ return function(scene, hint)
 				MessageBox{message="Sally: I know you want to help, Sonic{p80}, but you just can't... {p100}you need to accept that."},
 				Wait(1),
 				MessageBox{message="Sonic: ..."},
-				]]
 				-- Transition to dream 3
 				Do(function()
 					scene:changeScene{map="sonicdream1", hint="dream3", fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}

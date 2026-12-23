@@ -235,11 +235,17 @@ return {
 		thinking = {
 			frames = {{10,4}}
 		},
+		thinking_tired = {
+			frames = {{4,7}}
+		},
 		thinking2 = {
 			frames = {{9,4}}
 		},
 		thinking3 = {
 			frames = {{10,5}}
+		},
+		thinking3_tired = {
+			frames = {{6,7}}
 		},
 		thinking_laugh = {
 			frames = {{9,5}}
@@ -294,11 +300,17 @@ return {
 		frustrateddown = {
 			frames = {{0,5}}
 		},
+		frustrateddown_tired = {
+			frames = {{4,6}}
+		},
 		frustratedright = {
 			frames = {{0,6}}
 		},
 		worriedleft = {
 			frames = {{1,5}}
+		},
+		worriedleft_tired = {
+			frames = {{6,6}}
 		},
 		meeting_worriedleft = {
 			frames = {{1,5}},

@@ -861,6 +861,17 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/sallysad2.ogg",
+		category = "music",
+		looping = true
+	},
+	{
+		type = "sound",
+		file = "audio/music/sallysad3.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
 		file = "audio/music/sonicdream.ogg",
 		category = "music",
 		looping=true
