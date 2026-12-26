@@ -111,6 +111,19 @@ return function(self)
         return BlockPlayer{MessageBox{message=&quot;Lily: You didn't hear it from me...&quot;}}
     end
 
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            Animate(self.sprite, &quot;poison_crouch&quot;),
+            self:hop(),
+            MessageBox{message=&quot;Lily: With all these bots down here, sometimes you hear things...&quot;},
+            MessageBox{message=&quot;Lily: ...Like I heard there's a roboticized mobian making\nprogress on a {h deroboticizer}! {p100}Pretty juicy, huh?&quot;},
+            Do(function()
+                self.scene.player.state = lastState
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     return BlockPlayer {
         Animate(self.sprite, &quot;poison_crouch&quot;),
         self:hop(),

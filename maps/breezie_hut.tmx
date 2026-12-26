@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="56">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="57">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/breezie_hut.lua"/>
@@ -88,6 +88,11 @@ local Menu = require &quot;actions/Menu&quot;
 local BlockPlayer = require &quot;actions/BlockPlayer&quot;
 local Do = require &quot;actions/Do&quot;
 local Layout = require &quot;util/Layout&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Spawn = require &quot;actions/Spawn&quot;
+local Ease = require &quot;actions/Ease&quot;
+
 local Transform = require &quot;util/Transform&quot;
 
 return function(self)
@@ -98,11 +103,26 @@ return function(self)
             {Layout.Text(&quot;Read it?&quot;), selectable = false},
             {Layout.Text(&quot;Yes&quot;), choose = function(menu)
                     menu:close()
-                    self.scene:run {
-                        menu,
-                        MessageBox{message=&quot;Diary: I never thought I'd see {h her} again...\n{p80}and she doesn't even seem to recognize me...&quot;, blocking = true, textSpeed = 3},
-                        MessageBox{message=&quot;Diary: So much has happened since then. {p60}I'm different now! {p80}I hope we can be friends!&quot;, blocking = true, textSpeed = 3}
-                    }
+
+                    if GameState:isFlagSet(&quot;ep6_breezie_finds_sally&quot;) then
+                        self.scene:run(Spawn(BlockPlayer{
+                            menu,
+                            Do(function()
+                                self.scene.objectLookup.Breezie.hidden = false
+                            end), 
+                            PlayAudio(&quot;sfx&quot;, &quot;smack2&quot;, 1, true),
+                            Ease(self.scene.player, &quot;y&quot;, function() return self.scene.player.y + 60 end, 4),
+                            scene.objectLookup.Breezie:hop(),
+                            MessageBox{message=&quot;Breezie: Hey! {p80}Don't read that!!&quot;},
+                            Do(function() self.scene.objectLookup.Breezie.hidden = true end)
+                        }))
+                    else
+                        self.scene:run {
+                            menu,
+                            MessageBox{message=&quot;Diary: I never thought I'd see {h her} again...\n{p80}and she doesn't even seem to recognize me...&quot;, blocking = true, textSpeed = 3},
+                            MessageBox{message=&quot;Diary: So much has happened since then. {p60}I'm different now! {p80}I hope we can be friends!&quot;, blocking = true, textSpeed = 3}
+                        }
+                    end
                 end},
                 {Layout.Text(&quot;No&quot;), choose = function(menu)
                     menu:close()
@@ -117,6 +137,17 @@ return function(self)
         end)
     }
 end</property>
+   </properties>
+  </object>
+  <object id="56" name="Breezie" type="BasicNPC" gid="6839" x="256" y="320" width="64" height="64">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="-16"/>
+    <property name="alignOffsetY" type="float" value="-28"/>
+    <property name="defaultAnim" value="pose"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="nocollision" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/breezie.png"/>
    </properties>
   </object>
  </objectgroup>

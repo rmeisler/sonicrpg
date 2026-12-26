@@ -73,6 +73,8 @@ return function(scene, hint)
 			end
 		end
 	end
+	
+	scene.objectLookup.Sonic2:removeCollision()
 
 	local scrapheapLayers = {
 		scene:findLayer("scrapheap"),
@@ -298,8 +300,6 @@ return function(scene, hint)
 		scrapheapLayers[2].opacity = 1
 		scrapheapLayers[3].opacity = 1
 		
-		hint = "after_cheetah2"
-		
 		if hint == "after_cheetah2" then
 			scene.objectLookup.Sonic.hidden = false
 			scene.objectLookup.Scratch.hidden = false
@@ -330,7 +330,7 @@ return function(scene, hint)
 				scene.objectLookup.Grounder:hop(),
 				MessageBox{message="Grounder: Well... {p80}he doesn't work like he used to... {p100}it's like he's broken!"},
 				scene.objectLookup.Coconuts:hop(),
-				MessageBox{message="Coconuts: Yeah! {p80}He's broken, he's pitiful, and he's stuck down here{p80}, just like we are!"},
+				MessageBox{message="Coconuts: Yeah! {p80}He's busted, he's pitiful, and he's stuck down here, just like we are!"},
 				Wait(1),
 				MessageBox{message="Scratch: ..."},
 				Wait(1),
@@ -349,60 +349,57 @@ return function(scene, hint)
 				MessageBox{message="Sonic: Yeah... {p80}guess I pushed my luck out there a little, huh?"},
 				scene.objectLookup.Coconuts:hop(),
 				MessageBox{message="Coconuts: You were in bad shape, Priority One! {p80}A minute late-ah and you woulda been Cheetah Chow!"},
-				AudioFade("music", 1, 0, 0.5),
 				MessageBox{message="Coconuts: But then I grabbed ya at tha last second--\n{p80}all cinematically and what not!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_smile"),
-				MessageBox{message="Sonic: You guys rescued me?"},
-				Wait(1),
+				Parallel {
+					MessageBox{message="Sonic: You guys rescued me?"},
+					AudioFade("music", 1, 0, 0.5)
+				},
 				PlayAudio("music", "scrapheap", 1, true, true),
 				scene.objectLookup.Scratch:hop(),
-				MessageBox{message="Scratch: *cough* {p80}U-Uh{p60}, look hedgehog--{p80}ya know, maybe we've been a bit hard on you."},
-				MessageBox{message="Scratch: You really aren't so different from us after all..."},
+				MessageBox{message="Scratch: *cough* {p80}U-Uh, look hedgehog--{p80}maybe we've been a bit hard on you."},
 				MessageBox{message="Sonic: Is that right?"},
 				scene.objectLookup.Grounder:hop(),
-				MessageBox{message="Grounder: Duh{p80}, yeah! {p80}Like we're all in it together down here, right?"},
+				MessageBox{message="Grounder: Duh{p80}, yeah! {p80}We're all in it together down here!"},
 				scene.objectLookup.Coconuts:hop(),
-				MessageBox{message="Coconuts: Yeah! {p80}Ya know, bein' defective ain't so bad-- {p80}ya just gotta find a new ting ta live for!"},
+				MessageBox{message="Coconuts: Yeah! {p80}And ya know, bein' defective ain't so bad-- {p80}ya just gotta find a new ting ta live for!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_sad"),
 				MessageBox{message="Sonic: You guys think I'm defective?"},
-				Wait(1),
-				scene.objectLookup.Grounder:hop(),
-				MessageBox{message="Grounder: Well{p60}, yeah!"},
-				AudioFade("music", 1, 0, 0.5),
-				Wait(1),
-				MessageBox{message="Sonic: ..."},
 				Wait(1),
 				scene.objectLookup.Scratch:hop(),
 				MessageBox{message="Scratch: Look hedgehog{p80}, before Robotnik tossed us down here, we used to be the SSSS!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_sad_left"),
 				MessageBox{message="Sonic: SSSS?"},
 				scene.objectLookup.Coconuts:hop(),
-				MessageBox{message="Coconuts: The {h Sonic Search and Smash Squad}! {p80}Tha\nwas our a-riginal purpose!"},
-				MessageBox{message="Sonic: Your original purpose was to smash me--"},
+				MessageBox{message="Coconuts: The {h Sonic Search and Smash Squad}! {p80}Twas\nour 'riginal purpose!"},
+				Animate(scene.objectLookup.Sonic.sprite, "wake_contemplative_left"),
+				MessageBox{message="Sonic: Your original purpose was to smash me."},
 				scene.objectLookup.Grounder:hop(),
 				MessageBox{message="Grounder: We were built by Robotnik after all..."},
 				scene.objectLookup.Scratch:hop(),
 				MessageBox{message="Scratch: The point is{p60}, we were lost when we first got here too--"},
 				scene.objectLookup.Grounder:hop(),
 				MessageBox{message="Grounder: --yeah{p80}, till we found Breezie!"},
-				Animate(scene.objectLookup.Sonic.sprite, "wake_contemplative_left"),
-				MessageBox{message="Sonic: What's the deal with you three and Breezie, anyhow?"},
-				
-				scene.objectLookup.Scratch:hop(),
-				MessageBox{message="Scratch: Ba-HA! {p80}Cool your jets, I'm gettin' to it!"},
-				Wait(1),
+				MessageBox{message="Sonic: Yeah, what's the deal with you three and Breezie, anyway?"},
+
+				Animate(scene.objectLookup.Scratch.sprite, "laugh"),
+				Parallel {
+					scene.objectLookup.Scratch:hop(),
+					AudioFade("music", 1, 0, 0.5),
+					MessageBox{message="Scratch: Ba-HA! {p80}Cool your jets, I'm gettin' to it!"}
+				},
 				PlayAudio("music", "breeziebackstory", 1, true, true),
+				Animate(scene.objectLookup.Scratch.sprite, "idleright"),
 				scene.objectLookup.Scratch:hop(),
 				MessageBox{message="Scratch: Ya see, when Breezie arrived, she was in rough shape! {p80}Much rougher than you were!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_sad"),
-				MessageBox{message="Scratch: She needed a lot of repair--{p80}new arms{p80}, new legs{p80}, and most importantly{p80} a new purpose!"},
-				MessageBox{message="Scratch: Helping Breezie get back on her feet became our new purpose..."},
-				scene.objectLookup.Grounder:hop(),
-				MessageBox{message="Grounder: And then we helped her find {h her new purpose},{p80}\nwhich was to build Scrapheap!"},
+				MessageBox{message="Scratch: She needed a lot of repair--{p80}new arms{p60}, new legs,\n{p60}and most importantly,{p60} a new purpose!"},
 				scene.objectLookup.Coconuts:hop(),
-				MessageBox{message="Coconuts: Scrapheap is all her a-riginal idea!"},
+				MessageBox{message="Coconuts: Helpin' Breeze get back on 'er feet became our new purpose!"},
+				scene.objectLookup.Grounder:hop(),
+				MessageBox{message="Grounder: Duh, yeah! {p80}And then we helped her find\n{h her new purpose},{p80} which was to build {h Scrapheap}!"},
 				scene.objectLookup.Scratch:hop(),
-				MessageBox{message="Scratch: See hedgehog{p80}, you just need to find 'your' new purpose!"},
+				MessageBox{message="Scratch: So ya see hedgehog{p80}, you just need to find 'your' new purpose!"},
 				AudioFade("music", 1, 0, 0.5),
 				Animate(scene.objectLookup.Sonic.sprite, "wake_smile2"),
 				MessageBox{message="Sonic: Look{p80} guys{p80}, I appreciate what you're tryin' to do here{p100}, but I don't need a new purpose! {p100}I'm totally fine! {p100}I'm not defective!"},
@@ -411,7 +408,7 @@ return function(scene, hint)
 				Wait(1),
 				Animate(scene.objectLookup.Sonic.sprite, "wake_smile3"),
 				scene.objectLookup.Sonic:hop(),
-				MessageBox{message="Sonic: Hey! {p80}I may have gotten into a little trouble out there, but I was still able to bring back the gizmo Sal wanted!"},
+				MessageBox{message="Sonic: Hey! {p80}I may have gotten into a little trouble out there, but I was still able to bring back that gizmo Sal wanted!"},
 				Wait(1),
 				-- Sally walks in
 				Do(function()
@@ -424,6 +421,7 @@ return function(scene, hint)
 				Do(function()
 					scene.objectLookup.Sally.sprite.sortOrderY = scene.objectLookup.Sally.y
 				end),
+				PlayAudio("music", "sonicsad", 1, true, true),
 				scene.objectLookup.Sally:hop(),
 				Parallel {
 					MessageBox{message="Sally: Sonic Hedgehog!!"},
@@ -438,16 +436,17 @@ return function(scene, hint)
 				MessageBox{message="Sally: We can not afford for you to take risks like this! {p80}You could've died out there!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_smile2"),
 				MessageBox{message="Sonic: I know, I know-- {p60}but look! {p80}Sal, I got the gizmo you said you needed!"},
-				Wait(1),
+				AudioFade("music", 1, 0, 0.5),
 				MessageBox{message="Sonic hands Sally the 'gizmo'...", textSpeed=3, sfx="levelup"},
 				Wait(2),
 				Animate(scene.objectLookup.Sally.sprite, "thinking"),
 				scene.objectLookup.Sally:hop(),
-				MessageBox{message="Sally: Sonic{p60}, this isn't even the right model!!"},
+				MessageBox{message="Sally: Sonic{p60}, this isn't even the right model!"},
 				Animate(scene.objectLookup.Sonic.sprite, "wake_scared"),
 				scene.objectLookup.Sonic:hop(),
 				MessageBox{message="Sonic: W-What?!"},
 				Wait(1),
+				PlayAudio("music", "sadintrospect", 1, true),
 				Animate(scene.objectLookup.Sonic.sprite, "wake_sad"),
 				Wait(1),
 				MessageBox{message="Sally: *sigh*..."},
@@ -455,6 +454,10 @@ return function(scene, hint)
 				Animate(scene.objectLookup.Sally.sprite, "worriedleft"),
 				MessageBox{message="Sally: I know you want to help, Sonic{p80}, but you just can't... {p100}you need to accept that."},
 				Wait(1),
+				Move(scene.objectLookup.Sally, scene.objectLookup.ExitWP, "walk"),
+				Do(function()
+					scene.objectLookup.Sally.hidden = true
+				end),
 				MessageBox{message="Sonic: ..."},
 				-- Transition to dream 3
 				Do(function()
@@ -463,6 +466,19 @@ return function(scene, hint)
 			}
 		else
 			scene.objectLookup.Sonic.hidden = true
+			
+			if GameState:isFlagSet("ep6_sonic_argues_with_sally") then
+				scene.objectLookup.Sally.hidden = true
+				scene.objectLookup.Scratch.hidden = true
+				scene.objectLookup.Grounder.hidden = true
+				scene.objectLookup.Coconuts.hidden = true
+				scene.objectLookup.Sonic2.hidden = true
+				
+				if not GameState:isFlagSet("ep6_b_is_gone2") then
+					scene.objectLookup.Sonic2.hidden = false
+					scene.objectLookup.Sonic2:updateCollision()
+				end
+			end
 
 			return Spawn(Serial {
 				AudioFade("music", 1, 0, 0.5),

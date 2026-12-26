@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="340">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="346">
  <properties>
   <property name="battlebg" type="file" value="../art/backgrounds/robotwastelandbg.png"/>
   <property name="bgm" type="file" value="../audio/music/battle.ogg"/>
@@ -1509,15 +1509,21 @@ local Wait = require &quot;actions/Wait&quot;
 local Ease = require &quot;actions/Ease&quot;
 local PlayAudio = require &quot;actions/PlayAudio&quot;
 local Spawn = require &quot;actions/Spawn&quot;
+local Repeat = require &quot;actions/Repeat&quot;
+local Serial = require &quot;actions/Serial&quot;
 
 return function(self)
     return BlockPlayer {
         Do(function()
             self.scene.player.hidekeyhints[self] = true
-            self.scene.player.state = &quot;smileright&quot;
+            if GameState.leader ==&quot;sonic_handicapped&quot; then
+                self.scene.player.state = &quot;smileright&quot;
+            else
+                self.scene.player.state = &quot;thinking&quot;
+            end
         end),
         self.scene.player:hop(),
-        MessageBox{message=&quot;Sonic: Now we're talkin'! {p60}I'm starving!&quot;},
+        MessageBox{message=GameState.leader ==&quot;sonic_handicapped&quot; and &quot;Sonic: Now we're talkin'! {p60}I'm starving!&quot; or &quot;Sally: Gross...&quot;},
         DialogueChoice(
             &quot;Use Chilidog Vending Machine?&quot;,
             {
@@ -1527,14 +1533,10 @@ return function(self)
 
                         self.scene:run(Spawn(BlockPlayer {
                             PlayAudio(&quot;sfx&quot;, &quot;cooking&quot;, 1, true),
-                            self:hop(),
-                            Wait(2),
-                            self:hop(),
-                            Wait(2),
-                            self:hop(),
-                            Wait(2),
-                            self:hop(),
-                            Wait(2),
+                            Repeat(Serial {
+                                self:hop(),
+                                Wait(0.2)
+                            }, 16),
                             MessageBox{message=&quot;You received a {h Synthetic Chilidog}!&quot;, sfx=&quot;levelup&quot;},
                             Do(function()
                                 GameState:grantItem(require &quot;data/items/SyntheticChilidog&quot;, 1)
@@ -1546,6 +1548,7 @@ return function(self)
                 {&quot;No&quot;,
                     function(menu)
                         menu:close()
+                        self.scene.player.state = &quot;idledown&quot;
                     end}
             }
         )
@@ -1581,7 +1584,7 @@ return function(self)
         Do(function()
             self.scene.player.hidekeyhints[self] = true
         end),
-        MessageBox{message=&quot;Sonic: Yo, what is up with this?&quot;},
+        MessageBox{message=GameState.leader==&quot;sonic_handicapped&quot; and &quot;Sonic: Yo, what is up with this?&quot; or &quot;Sally: Interesting...&quot;},
         DialogueChoice(
             &quot;Will you use the Enertron?&quot;,
             {
@@ -1609,7 +1612,11 @@ return function(self)
                             MessageBox{message=&quot;HP/SP recovered!&quot;, sfx=&quot;levelup&quot;},
                             Wait(0.5),
                             Do(function()
-                                self.scene.player.state = &quot;worriedlookupdown&quot;
+                                if GameState.leader == &quot;sonic_handicapped&quot; then
+                                    self.scene.player.state = &quot;worriedlookupdown&quot;
+                                else
+                                    self.scene.player.state = &quot;worriedleft&quot;
+                                end
                             end),
                             MessageBox{message=&quot;But you're still hungry.&quot;},
                             Do(function()
@@ -1940,6 +1947,24 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            Do(function()
+                self:facePlayer()
+            end),
+            self:hop(),
+            MessageBox{message=&quot;Len: *yawn* {p80}Guarding the entrance can get a little\ndull{p60}, so sometimes I just power down.&quot;},
+            Do(function() self.scene.player.state = &quot;thinking&quot; end),
+            self.scene.player:hop(),
+            MessageBox{message=&quot;Sally: Power down?&quot;},
+            MessageBox{message=&quot;Len: .{p60}.{p60}.{p80}&quot;},
+            Do(function()
+                self.scene.player.state = lastState
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     return BlockPlayer {
         Do(function()
             self:facePlayer()
@@ -2029,6 +2054,23 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            Do(function()
+                self:facePlayer()
+            end),
+            self:hop(),
+            MessageBox{message=&quot;Pat: Princess{p80}, I've been curious about something...&quot;},
+            MessageBox{message=&quot;Pat: What are your guards in Knothole like?&quot;},
+            MessageBox{message=&quot;Sally: Well... {p80}we don't really have guards in Knothole...&quot;},
+            self:hop(),
+            MessageBox{message=&quot;Pat: What?! {p80}You must be overrun with violent intruders!&quot;},
+            Do(function()
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     return BlockPlayer {
         Do(function()
             self:facePlayer()
@@ -2118,6 +2160,17 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            MessageBox{message=&quot;Battie: Oh{p80}, you're still here?&quot;},
+            MessageBox{message=&quot;Battie: I guess you haven't left that hut for a few days, huh?&quot;},
+            Do(function()
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     return BlockPlayer {
         MessageBox{message=&quot;Battie: Scrapheap is located within the {h Robot Wasteland}!&quot;},
         MessageBox{message=&quot;Battie: When bots start to break down and stop responding to Robotnik's commands{p60}, rather than try to repair us{p60}, he just throws us down this pit!&quot;},
@@ -2190,6 +2243,8 @@ local Parallel = require &quot;actions/Parallel&quot;
 local Animate = require &quot;actions/Animate&quot;
 local Action = require &quot;actions/Action&quot;
 local AudioFade = require &quot;actions/AudioFade&quot;
+local DialogueChoice = require &quot;actions/DialogueChoice&quot;
+local Spawn = require &quot;actions/Spawn&quot;
 
 local Transform = require &quot;util/Transform&quot;
 local Layout = require &quot;util/Layout&quot;
@@ -2200,6 +2255,42 @@ return function(self)
     local lastState = self.scene.player.state
     if self.scene.objectLookup.VendingMachine.state == NPC.STATE_TOUCHING then
         return Action()
+    end
+
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            MessageBox{message=&quot;Jen: I'm booooored.&quot;},
+        DialogueChoice(
+            &quot;Jen: Wanna fight?&quot;,
+            {
+                {&quot;Yes&quot;,
+                    function(menu)
+                        menu:close()
+
+                        self.scene:run(Spawn(BlockPlayer {
+                            self.scene:enterBattle{
+                                opponents = {&quot;jen&quot;},
+                                bossBattle = true,
+                                practice = true
+                            },
+                            Do(function()
+                                self.scene.player.hidekeyhints[self] = false
+                            end)
+                        }))
+                    end},
+                {&quot;No&quot;,
+                    function(menu)
+                        menu:close()
+
+                        self.scene.player.state = &quot;idledown&quot;
+                        self.scene:run(Spawn(BlockPlayer {
+                            MessageBox{message=&quot;Jen: Boo! {p80}You're boring!&quot;},
+                            Do(function() self.scene.player.hidekeyhints[self] = false end)
+                        }))
+                    end}
+            }
+        )
+        }
     end
 
     return BlockPlayer {
@@ -2239,6 +2330,20 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            self:hop(),
+            Animate(self.sprite, &quot;catr_smile&quot;),
+            MessageBox{message=&quot;Roland: The hedgehog was getting a little testy earlier, so I told him to take a {h chill pill}!&quot;},
+            Animate(self.sprite, &quot;catr&quot;),
+            MessageBox{message=&quot;Roland: ...then he kicked one of my balls away.&quot;},
+            Do(function()
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     return BlockPlayer {
         self:hop(),
         Animate(self.sprite, &quot;catr_smile&quot;),
@@ -2320,6 +2425,26 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_sonic_argues_with_sally&quot;) then
+        return BlockPlayer {
+            Do(function()
+                self:facePlayer()
+            end),
+            self:hop(),
+            MessageBox{message=&quot;Polaroid: Sally, wonderful to see you again!&quot;},
+            MessageBox{message=&quot;Sally: Hi, Polaroid.&quot;},
+            MessageBox{message=&quot;Polaroid: Hey, I saw that your robotic friend finally left his hut!{p80} That must mean he's starting to feel better, right?&quot;},
+            Do(function() self.scene.player.state=&quot;shock&quot; end),
+            self.scene.player:hop(),
+            MessageBox{message=&quot;Sally: He did what?!&quot;},
+            Do(function()
+                self:refreshKeyHint()
+                self.scene.player.state= lastState
+                GameState:setFlag(&quot;ep6_b_is_gone&quot;)
+            end)
+        }
+    end
+
     if self.sprite.color[1] == 500 then
         return BlockPlayer {
             Do(function()
@@ -2434,6 +2559,46 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:hasItem(&quot;Heart Pendant&quot;) then
+        return BlockPlayer {
+            Do(function() self:facePlayer() end),
+            self:hop(),
+            MessageBox{message=&quot;Daryl: Whoah! {p80}Is that a {h Heart Pendant}, by chance?!&quot;},
+            MessageBox{message=&quot;Daryl: I'll give you something {h really special} if you let me have it!&quot;},
+            DialogueChoice(
+                &quot;Give Heart Pendant?&quot;,
+                {
+                    {&quot;Yes&quot;,
+                        function(menu)
+                            menu:close()
+
+                            if GameState:hasItems(&quot;Synthetic Chilidogs&quot;, 3) then
+                                GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
+                                GameState:setFlag(&quot;scrapheap_trade_2&quot;)
+                                self:run(BlockPlayer {
+                                    self:hop(),
+                                    MessageBox{message=&quot;Daryl: Thanks!&quot;, sfx=&quot;levelup&quot;},
+                                    MessageBox{message=&quot;Daryl: Let me give you something in return...&quot;},
+                                    MessageBox{message=&quot;You received a {h Light Bulb}!&quot;, sfx=&quot;levelup&quot;},
+                                })
+                            else
+                                self:run(BlockPlayer {MessageBox{message=&quot;Daryl: It seems like you don't have enough Synthetic Chilidogs...&quot;, sfx=&quot;error&quot;}})
+                            end
+                        end},
+                    {&quot;No&quot;,
+                        function(menu)
+                            menu:close()
+                            
+                            self:run(BlockPlayer {MessageBox{message=&quot;Daryl: Hey, I get it...&quot;}})
+                        end}
+                }
+            ),
+            Do(function()
+                self:refreshKeyHint()
+            end)
+        }
+    end
+
     if not GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap&quot;) then
         return BlockPlayer {
             Do(function() self:facePlayer() end),
@@ -2609,6 +2774,20 @@ local NPC = require &quot;object/NPC&quot;
 
 return function(self)
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_b_is_gone2&quot;) then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Coconuts: I didn't see nuthin'!!&quot;}
+        }
+    end
+
+    if GameState.leader == &quot;sally_tired&quot; then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Coconuts: Breeze is just tha best, ain't she?&quot;}
+        }
+    end
+
     if GameState:isFlagSet(&quot;scrapheap_trade_3&quot;) then
         return BlockPlayer {
             MessageBox{message=&quot;Coconuts: I been lookin' for a new bulb for weeks!&quot;}
@@ -2704,7 +2883,25 @@ local Layout = require &quot;util/Layout&quot;
 local NPC = require &quot;object/NPC&quot;
 
 return function(self)
+    if self.scene.objectLookup.Sonic2.state == NPC.STATE_TOUCHING then
+        return Action()
+    end
+
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_b_is_gone2&quot;) then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Grounder: Oh that old guy{p80}, yeah he was wandering around muttering to himself!&quot;},
+            MessageBox{message=&quot;Grounder: {h Coconuts} saw him too!&quot;}
+        }
+    end
+
+    if GameState.leader == &quot;sally_tired&quot; then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Grounder: Duh{p80}, it's nice to see you and Breezie getting along so well.&quot;}
+        }
+    end
 
     return BlockPlayer {
         self:hop(),
@@ -2743,7 +2940,25 @@ local Layout = require &quot;util/Layout&quot;
 local NPC = require &quot;object/NPC&quot;
 
 return function(self)
+    if self.scene.objectLookup.Sonic2.state == NPC.STATE_TOUCHING then
+        return Action()
+    end
+
     local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_b_is_gone2&quot;) then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Scratch: Huh? {p80}The old roboticized guy?&quot;},
+            MessageBox{message=&quot;Scratch: Ask {h Coconuts}!&quot;}
+        }
+    end
+
+    if GameState.leader == &quot;sally_tired&quot; then
+        return BlockPlayer {
+            self:hop(),
+            MessageBox{message=&quot;Scratch: You're all Breezie can talk about lately! {p80}Ba-HA!&quot;}
+        }
+    end
 
     return BlockPlayer {
         self:hop(),
@@ -2765,6 +2980,184 @@ end</property>
    <properties>
     <property name="ScrapMetal" type="int" value="1"/>
     <property name="sprite" type="file" value="../art/sprites/chest2.png"/>
+   </properties>
+  </object>
+  <object id="340" name="FactoryBot2" type="BasicNPC" gid="2374" x="2528" y="1568" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_center"/>
+    <property name="alignOffsetX" type="float" value="32"/>
+    <property name="defaultAnim" value="idleright"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
+local Do = require &quot;actions/Do&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Wait = require &quot;actions/Wait&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Action = require &quot;actions/Action&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+
+local Transform = require &quot;util/Transform&quot;
+local Layout = require &quot;util/Layout&quot;
+
+local NPC = require &quot;object/NPC&quot;
+
+return function(self)
+    local lastState = self.scene.player.state
+    if self.scene.objectLookup.Enertron.state == NPC.STATE_TOUCHING or self.scene.objectLookup.BunnieBot2.state == NPC.STATE_TOUCHING then
+        return Action()
+    end
+
+    return BlockPlayer {
+        self:hop(),
+        MessageBox{message=&quot;Simone: Holy robo-cow, Juniper! {p80}It's like you were born to play Feels the Rabbit!&quot;},
+        Do(function()
+            self:refreshKeyHint()
+        end)
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/factorybot.png"/>
+   </properties>
+  </object>
+  <object id="342" name="BunnieBot2" type="BasicNPC" gid="2374" x="2624" y="1600" width="64" height="64">
+   <properties>
+    <property name="align" value="bottom_center"/>
+    <property name="alignOffsetX" type="float" value="32"/>
+    <property name="defaultAnim" value="bun"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
+local Do = require &quot;actions/Do&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Wait = require &quot;actions/Wait&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Action = require &quot;actions/Action&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+
+local Transform = require &quot;util/Transform&quot;
+local Layout = require &quot;util/Layout&quot;
+
+local NPC = require &quot;object/NPC&quot;
+
+return function(self)
+    local lastState = self.scene.player.state
+    if self.scene.objectLookup.BunnieBot.state == NPC.STATE_TOUCHING then
+        return Action()
+    end
+
+    return BlockPlayer {
+        self:hop(),
+        MessageBox{message=&quot;Juniper: I am in the flow!!&quot;},
+        Do(function()
+            self:refreshKeyHint()
+        end)
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/scrapheapbots.png"/>
+   </properties>
+  </object>
+  <object id="343" name="Sonic2" type="BasicNPC" gid="2374" x="1568" y="768" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="idleup"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
+local Do = require &quot;actions/Do&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Wait = require &quot;actions/Wait&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Action = require &quot;actions/Action&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+local DialogueChoice = require &quot;actions/DialogueChoice&quot;
+
+local Transform = require &quot;util/Transform&quot;
+local Layout = require &quot;util/Layout&quot;
+
+local NPC = require &quot;object/NPC&quot;
+
+return function(self)
+    local lastState = self.scene.player.state
+
+    return BlockPlayer {
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        self:hop(),
+        MessageBox{message=&quot;Sonic: How could he have just left Scrapheap?! {p80}You're supposed to be guarding the exit!&quot;},
+        self.scene.objectLookup.Coconuts2:hop(),
+        MessageBox{message=&quot;Coconuts: Hey, it ain't exactly my life's purpose to stand here all day! {p80}'sides{p60}, I 'as only gone for a minute!&quot;},
+        Animate(self.sprite, &quot;annoyeddown&quot;),
+        self:hop(),
+        MessageBox{message=&quot;Sonic: Stupid monkey! {p80}B could be anywhere by now!&quot;},
+        self.scene.objectLookup.Coconuts2:hop(),
+        MessageBox{message=&quot;Coconuts: Maybe I oughta go back to my 'riginal purpose!&quot;},
+        Animate(self.sprite, &quot;idleup&quot;),
+        MessageBox{message=&quot;Sonic: Fine by me!&quot;},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;thinking&quot; end),
+        self.scene.player:hop(),
+        MessageBox{message=&quot;Sally: Sonic, I asked you to keep an eye on B!&quot;},
+        Wait(1),
+        Animate(self.sprite, &quot;idledown&quot;),
+        self:hop(),
+        MessageBox{message=&quot;Sonic: Yeah, cause I can't help out in any other way{p80}, right Sal?&quot;},
+        self.scene.player:hop(),
+        MessageBox{message=&quot;Sally: *exasperated breath*&quot;},
+        Do(function()
+            self.scene.objectLookup.Breezie2.hidden = false
+            self.scene.objectLookup.Breezie2.x = self.scene.player.x
+            self.scene.objectLookup.Breezie2.y = self.scene.player.y - 60
+            self.scene.objectLookup.Breezie2.sprite:setAnimation(&quot;idleleft&quot;)
+        end),
+        Ease(self.scene.objectLookup.Breezie2, &quot;x&quot;, function() return self.scene.objectLookup.Breezie2.x + 60 end, 3),
+        Wait(0.5),
+        self.scene.objectLookup.Breezie2:hop(),
+        MessageBox{message=&quot;Breezie: Don't worry, Sally! {p80}I'm sure B won't be too hard to find!&quot;},
+        Wait(2),
+        MessageBox{message=&quot;Sally: ...&quot;, textSpeed=3},
+        self.scene.objectLookup.Breezie2:hop(),
+        MessageBox{message=&quot;Breezie: You know what they say-- {p80}when you lose something, you don't have to look far!&quot;},
+        Wait(2),
+        self.scene.objectLookup.Breezie2:hop(),
+        MessageBox{message=&quot;Breezie: And who knows{p80}, maybe a nice trek through the Robot Wasteland is just what you need to clear your head, and get unblocked on that communications\nsystem--&quot;},
+        self.scene.player:hop(),
+        MessageBox{message=&quot;Sally: Will you please just put a sock in it?!&quot;},
+        MessageBox{message=&quot;Breezie: W-{p60}What?&quot;},
+        Wait(1),
+        self.scene.player:hop(),
+        MessageBox{message=&quot;Sally: I've been working around the clock for days trying to get us out of here, and nothing--{p80}NOTHING--{p80} has been working!&quot;},
+        MessageBox{message=&quot;Sally: And you know what REALLY isn't helping!? {p80}Your constant {p60}cheerful{p60} commmentary!&quot;},
+        MessageBox{message=&quot;Sally: \&quot;it'll work out\&quot; she says{p80}, \&quot;everything will be ok\&quot; she says{p80}--well, you know what? {p80}No! {p80}It WON'T work out!&quot;},
+        MessageBox{message=&quot;Sally: I am so sick of you trying to spin every little thing into a positive affirmation when we're stuck in the worst place we could possibly be{p60}, at the worst possible time!!&quot;},
+        MessageBox{message=&quot;Sally: So please{p60}, can you just shut your mouth for 10 seconds!?&quot;},
+        Do(function()
+            self:refreshKeyHint()
+        end)
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/sonic_handicapped.png"/>
+   </properties>
+  </object>
+  <object id="345" name="Breezie2" type="BasicNPC" gid="2374" x="1696" y="1152" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_left"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="idleright"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="nocollision" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/breezie.png"/>
    </properties>
   </object>
  </objectgroup>

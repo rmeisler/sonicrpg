@@ -16,7 +16,7 @@ local SpriteNode = require "object/SpriteNode"
 
 local Transform = require "util/Transform"
 
-return function()
+return function(numTurns)
 	return function(self, target)
 		local direction = (target.sprite.transform.x > love.graphics.getWidth()/2) and 1 or -1
 		local bouncyTextOffset = (direction > 0) and -10 or -30
@@ -81,7 +81,7 @@ return function()
 					),
 					{255, 255, 255, 255},
 					FontCache.Consolas,
-					"+3 turns",
+					"+"..tostring(numTurns).." turns",
 					10,
 					false,
 					true

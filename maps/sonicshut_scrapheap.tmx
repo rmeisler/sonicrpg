@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="57">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextobjectid="58">
  <properties>
   <property name="ignorenight" type="bool" value="true"/>
   <property name="onload" type="file" value="actions/sonicshut_scrapheap.lua"/>
@@ -409,6 +409,56 @@
   <object id="56" name="SallyWP3" type="BasicNPC" gid="4565" x="352" y="320" width="32" height="32">
    <properties>
     <property name="ghost" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="57" name="Sonic2" type="BasicNPC" gid="4565" x="384" y="416" width="32" height="96">
+   <properties>
+    <property name="alignOffsetX" type="float" value="-32"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="idleup"/>
+    <property name="hidden" type="bool" value="true"/>
+    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
+local Do = require &quot;actions/Do&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Menu = require &quot;actions/Menu&quot;
+local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local PlayAudio = require &quot;actions/PlayAudio&quot;
+local Wait = require &quot;actions/Wait&quot;
+local Ease = require &quot;actions/Ease&quot;
+local Parallel = require &quot;actions/Parallel&quot;
+local Animate = require &quot;actions/Animate&quot;
+local Action = require &quot;actions/Action&quot;
+local AudioFade = require &quot;actions/AudioFade&quot;
+
+local Transform = require &quot;util/Transform&quot;
+local Layout = require &quot;util/Layout&quot;
+
+local NPC = require &quot;object/NPC&quot;
+
+return function(self)
+    local lastState = self.scene.player.state
+    if GameState:isFlagSet(&quot;ep6_sonic_sally_sad_hut&quot;) then
+        return BlockPlayer {
+            MessageBox{message=&quot;Sonic: Just leave me alone, ok?&quot;},
+        }
+    end
+
+    GameState:setFlag(&quot;ep6_sonic_sally_sad_hut&quot;)
+    return BlockPlayer {
+        MessageBox{message=&quot;Sally: Sonic, I...&quot;},
+        MessageBox{message=&quot;Sonic: I don't wanna argue anymore, Sal...&quot;},
+        Wait(1),
+        MessageBox{message=&quot;Sonic: You can go back to working on stuff{p80}, I\nwon't bother you again.&quot;},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
+        MessageBox{message=&quot;Sally: ...&quot;},
+        Do(function()
+            self.scene.player.state = &quot;idledown&quot;
+            self:refreshKeyHint()
+        end)
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/sonic_handicapped.png"/>
    </properties>
   </object>
  </objectgroup>

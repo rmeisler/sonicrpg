@@ -188,7 +188,69 @@ return function(scene, hint)
 
 	local megamuckLayer1 = scene:findLayer("megamuck1")
 	local megamuckLayer2 = scene:findLayer("megamuck2")
+	local openingAction = Action()
 	
+	if GameState:isFlagSet("ep6_b_is_gone2") then
+		scene.objectLookup.Sonic2.hidden = false
+		scene.objectLookup.Sonic2:updateCollision()
+	else
+		scene.objectLookup.Sonic2.hidden = true
+		scene.objectLookup.Sonic2:removeCollision()
+	end
+
+	if GameState:isFlagSet("ep6_sonic_argues_with_sally") then
+		scene.audio:stopMusic()
+		scene.objectLookup.FactoryBot.hidden = true
+		scene.objectLookup.BunnieBot.hidden = true
+		scene.objectLookup.FactoryBot2.hidden = false
+		scene.objectLookup.BunnieBot2.hidden = false
+		
+		if not GameState:isFlagSet("ep6_breezie_finds_sally") then
+			scene.objectLookup.Breezie2.hidden = false
+			scene.objectLookup.Breezie2.sprite.sortOrderY = scene.objectLookup.Breezie2.y
+			GameState:setFlag("ep6_breezie_finds_sally")
+			
+			openingAction = Serial {
+				Wait(2),
+				scene.objectLookup.Breezie2:hop(),
+				MessageBox{message="Breezie: Good morning, Sally! {p80}I was just on my way to see you!"},
+				Wait(1),
+				Do(function()
+					scene.player.state = "thinking"
+				end),
+				scene.player:hop(),
+				MessageBox{message="Sally: Good morning, Breezie."},
+				Animate(scene.objectLookup.Breezie2.sprite, "pose"),
+				scene.objectLookup.Breezie2:hop(),
+				MessageBox{message="Breezie: What's on the docket today? {p80}More work on the comms system? {p80}Hunting down new parts? {p80}I'm ready to help!!"},
+				Wait(1),
+				MessageBox{message="Sally: *exasperated breath* {p80}Actually...{p80} I'm taking a break right now--"},
+				Animate(scene.objectLookup.Breezie2.sprite, "idleright"),
+				scene.objectLookup.Breezie2:hop(),
+				MessageBox{message="Breezie: --Great idea!! {p80}You've been working so\nhard, you really could use a break! {p80}You know what they\nsay--{p60} breakthroughs happen in the tub! {p80}Or was it the\nshower?..."},
+				Do(function()
+					scene.player.state = "idleleft"
+				end),
+				MessageBox{message="Sally: Right.{p80} Listen, I'll see you later ok?"},
+				Wait(1),
+				MessageBox{message="Breezie: .{p60}.{p60}."},
+				Do(function()
+					scene.player.state = "thinking"
+				end),
+				MessageBox{message="Sally: *exasperated breath* {p80}Do you want to tag along?", textSpeed=3},
+				Wait(1),
+				Animate(scene.objectLookup.Breezie2.sprite, "pose"),
+				scene.objectLookup.Breezie2:hop(),
+				MessageBox{message="Breezie: YES!!!"},
+				Ease(scene.objectLookup.Breezie2, "x", function() return scene.objectLookup.Breezie2.x + 90 end, 2),
+				Do(function()
+					scene.objectLookup.Breezie2:remove()
+					scene.player.state = "idleleft"
+				end)
+			}
+		end
+	end
+
 	return BlockPlayer {
 		Spawn(Serial {
 			subtext,
@@ -204,6 +266,8 @@ return function(scene, hint)
 				Ease(subtext.color, 4, 0, 1)
 			}
 		}),
+		
+		openingAction,
 		
 		-- Mud effect
 		Spawn(Repeat(Serial {

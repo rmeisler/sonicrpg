@@ -68,9 +68,34 @@ if not scene.updateHookAdded then
 			end
 		)
 	end
-
-	return Spawn(Serial {
-		AudioFade("music", 1, 0, 0.5),
-		PlayAudio("music", "bsad", 1, true, true)
-	})
+	
+	if GameState:isFlagSet("ep6_b_is_gone") then
+		scene.objectLookup.B.hidden = true
+		scene.objectLookup.B:removeCollision()
+		GameState:setFlag("ep6_b_is_gone2")
+		return BlockPlayer {
+			Do(function()
+				scene.player.noIdle = true
+				scene.player.state = "walkup"
+			end),
+			Parallel {
+				AudioFade("music", 1, 0, 0.5),
+				Serial {
+					Ease(scene.player, "y", function() return scene.player.y - 120 end, 1),
+					Do(function() scene.player.state = "idleup" end),
+					Wait(1)
+				}
+			},
+			scene.player:hop(),
+			MessageBox{message="Sally: B?! {p80}Where did he go?!"},
+			Do(function()
+				scene.player.noIdle = false
+			end)
+		}
+	else
+		return Spawn(Serial {
+			AudioFade("music", 1, 0, 0.5),
+			PlayAudio("music", "bsad", 1, true, true)
+		})
+	end
 end

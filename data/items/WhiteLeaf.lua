@@ -16,7 +16,7 @@ return {
 			for i=1,3 do
 				table.insert(self.scene.partyTurns, 1, target)
 			end
-			return TurnInc()(self, target)
+			return TurnInc(3)(self, target)
 		end
 	end
 }

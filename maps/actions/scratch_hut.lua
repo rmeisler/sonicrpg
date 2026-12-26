@@ -68,7 +68,7 @@ if not scene.updateHookAdded then
 			end
 		)
 	end
-
+	
 	return Spawn(Serial {
 		AudioFade("music", 1, 0, 0.5),
 		PlayAudio("music", "ssss", 1, true, true)

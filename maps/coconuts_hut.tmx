@@ -114,10 +114,11 @@ return function(self)
     return BlockPlayer {
         MessageBox{message=&quot;B: You... {p60}look familiar...&quot;},
         Animate(self.sprite, &quot;pose&quot;),
+        GameState.leader == &quot;sally_tired&quot; and  Do(function() self.scene.player.state = &quot;cry&quot; end) or Action(),
         MessageBox{message=&quot;B: We know eachother...{p60} don't we?&quot;},
         Wait(1),
-        Do(function() self.scene.player.state = &quot;saddown&quot; end),
-        MessageBox{message=&quot;Sonic: *sigh* {p60}It's ok, big guy. {p80}We'll help ya jog the ol' memory, soon as we get back to Knothole...&quot;},
+        GameState.leader == &quot;sonic_handicapped&quot; and  Do(function() self.scene.player.state = &quot;saddown&quot; end) or Action(),
+        MessageBox{message=(GameState.leader == &quot;sonic_handicapped&quot; and &quot;Sonic: *sigh* {p60}It's ok, big guy. {p80}We'll help ya jog the ol' memory, soon as we get back to Knothole...&quot; or &quot;Sally: ...&quot;)},
         Do(function()
             self.scene.player.state = &quot;idledown&quot;
             self:refreshKeyHint()

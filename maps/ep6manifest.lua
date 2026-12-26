@@ -392,6 +392,10 @@ return {
 	},
 	{
 		type = "image",
+		file = "art/sprites/sally_tired.png"
+	},
+	{
+		type = "image",
 		file = "art/sprites/sally.png"
 	},
 	{

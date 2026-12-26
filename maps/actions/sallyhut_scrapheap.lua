@@ -72,6 +72,15 @@ if not scene.updateHookAdded then
 	if hint == "after_dream3" then
 		scene.objectLookup.Breezie.hidden = true
 		scene.objectLookup.Sally.sprite:setAnimation("thinking3_tired")
+		GameState:setFlag("ep6_sonic_argues_with_sally")
+		
+		local text = TypeText(
+			Transform(50, 500),
+			{255, 255, 255, 0},
+			FontCache.Techno,
+			"3 days later...",
+			100
+		)
 		
 		return BlockPlayer {
 			Do(function()
@@ -80,6 +89,10 @@ if not scene.updateHookAdded then
 				scene.player.hidekeyhints[tostring(scene.objectLookup.Sally)] = scene.objectLookup.Sally
 			end),
 			Wait(2),
+			text,
+			Ease(text.color, 4, 255, 1),
+			Wait(2),
+			Ease(text.color, 4, 0, 1),
 			Do(function()
 				scene.objectLookup.Sonic.hidden = false
 				scene.objectLookup.Sonic.sprite:setAnimation("idleup")
@@ -146,15 +159,16 @@ if not scene.updateHookAdded then
 			MessageBox{message="Sally: Nicole...{p60} open a new file and begin transcription.", textSpeed=3},
 			PlayAudio("sfx", "nicolebeep", 1),
 			Wait(2),
-			PlayAudio("music", "sallysad3", 0.8, true),
-			MessageBox{message="> I messed up.", textSpeed=3, closeAction=Wait(2.5)},
+			PlayAudio("music", "sallysad3", 1, true),
 			Wait(1),
-			MessageBox{message="> I don't think I'll be able to keep my promise to you, after all...", textSpeed=3, closeAction=Wait(2.5)},
+			MessageBox{message="> I don't think I'll be able to keep my promise to you, after all...", textSpeed=3, closeAction=Wait(3.5)},
+			Wait(1),
+			MessageBox{message="> ...things were going so well{p60}, I let it go to my head. {p80}To think that I could defeat Robotnik...", textSpeed=3, closeAction=Wait(3.5)},
 			Wait(1),
 			Animate(scene.objectLookup.Sally.sprite, "cry"),
-			MessageBox{message="> I'm so sorry, daddy.", textSpeed=3, closeAction=Wait(2.5)},
+			MessageBox{message="> ...I hope that some day, you will forgive me, daddy.", textSpeed=3, closeAction=Wait(3)},
 			Wait(1),
-			MessageBox{message="> Love always, Sally", textSpeed=3, closeAction=Wait(2.5)},
+			MessageBox{message="> Love always, Sally", textSpeed=3, closeAction=Wait(3)},
 			Wait(1),
 			Animate(scene.objectLookup.Sally.sprite, "worriedleft_tired"),
 			MessageBox{message="Sally: *sniff*{p80} Encrypt with pass key 'Bean'.{p80} Send on all available frequencies.", closeAction=Wait(2.5)},
@@ -166,24 +180,37 @@ if not scene.updateHookAdded then
 				MessageBox{message="Sally: Perfect."}
 			},
 			Wait(1),
-			MessageBox{message="Sally: Time for a break."},
+			MessageBox{message="Sally: *exasperated breath*{p80} Time for a break."},
 			Do(function()
-				GameState:addBackToParty("sally")
+				--GameState:addBackToParty("sally")
+				GameState:addToParty("sally_tired", 10, true)
 				GameState:removeFromParty("sonic_handicapped")
-				GameState.leader = "sally"
+				
+				-- Unequip Sally, equip tired Sally
+				-- Remove Sally from party, add tired Sally
+				
+				GameState.leader = "sally_tired"
 
 				scene.player.x = scene.objectLookup.Sally.x + 60
 				scene.player.y = scene.objectLookup.Sally.y + 60
 				scene.player.sprite.visible = true
 				scene.player.dropShadow.hidden = false
 				scene.player:updateSprite()
-				scene.player.movespeed = 4
+				scene.player.sprite:setAnimation("idledown")
+				scene.player.movespeed = 3
 				
 				scene.objectLookup.Breezie:remove()
 				scene.objectLookup.Sally:remove()
 			end),
 			PlayAudio("music", "sallysad2", 1, true, true)
 		}
+	elseif GameState:isFlagSet("ep6_sonic_argues_with_sally") then
+		scene.objectLookup.Breezie:remove()
+		scene.objectLookup.Sally:remove()
+		return Spawn(Serial {
+			AudioFade("music", 1, 0, 0.5),
+			PlayAudio("music", "sallysad2", 1, true, true)
+		})
 	else
 		return Spawn(Serial {
 			AudioFade("music", 1, 0, 0.5),

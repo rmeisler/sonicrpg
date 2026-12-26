@@ -8,7 +8,7 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 56,
+  nextobjectid = 57,
   properties = {
     ["ignorenight"] = true,
     ["onload"] = "actions/breezie_hut.lua",
@@ -317,7 +317,29 @@ return {
           visible = true,
           properties = {
             ["ghost"] = true,
-            ["onInteract"] = "local MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal Do = require \"actions/Do\"\nlocal Layout = require \"util/Layout\"\nlocal Transform = require \"util/Transform\"\n\nreturn function(self)\n    return BlockPlayer {\n        MessageBox {message = \"On the desk is Breezie's diary...\", blocking = true, textSpeed = 3},\n        Menu {\n        layout = Layout {\n            {Layout.Text(\"Read it?\"), selectable = false},\n            {Layout.Text(\"Yes\"), choose = function(menu)\n                    menu:close()\n                    self.scene:run {\n                        menu,\n                        MessageBox{message=\"Diary: I never thought I'd see {h her} again...\\n{p80}and she doesn't even seem to recognize me...\", blocking = true, textSpeed = 3},\n                        MessageBox{message=\"Diary: So much has happened since then. {p60}I'm different now! {p80}I hope we can be friends!\", blocking = true, textSpeed = 3}\n                    }\n                end},\n                {Layout.Text(\"No\"), choose = function(menu)\n                    menu:close()\n                end}\n            },\n            cancellable = true,\n            selectedRow = 2,\n            transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30)\n        },\n        Do(function()\n            self:refreshKeyHint()\n        end)\n    }\nend"
+            ["onInteract"] = "local MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal Do = require \"actions/Do\"\nlocal Layout = require \"util/Layout\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Spawn = require \"actions/Spawn\"\nlocal Ease = require \"actions/Ease\"\n\nlocal Transform = require \"util/Transform\"\n\nreturn function(self)\n    return BlockPlayer {\n        MessageBox {message = \"On the desk is Breezie's diary...\", blocking = true, textSpeed = 3},\n        Menu {\n        layout = Layout {\n            {Layout.Text(\"Read it?\"), selectable = false},\n            {Layout.Text(\"Yes\"), choose = function(menu)\n                    menu:close()\n\n                    if GameState:isFlagSet(\"ep6_breezie_finds_sally\") then\n                        self.scene:run(Spawn(BlockPlayer{\n                            menu,\n                            Do(function()\n                                self.scene.objectLookup.Breezie.hidden = false\n                            end), \n                            PlayAudio(\"sfx\", \"smack2\", 1, true),\n                            Ease(self.scene.player, \"y\", function() return self.scene.player.y + 60 end, 4),\n                            scene.objectLookup.Breezie:hop(),\n                            MessageBox{message=\"Breezie: Hey! {p80}Don't read that!!\"},\n                            Do(function() self.scene.objectLookup.Breezie.hidden = true end)\n                        }))\n                    else\n                        self.scene:run {\n                            menu,\n                            MessageBox{message=\"Diary: I never thought I'd see {h her} again...\\n{p80}and she doesn't even seem to recognize me...\", blocking = true, textSpeed = 3},\n                            MessageBox{message=\"Diary: So much has happened since then. {p60}I'm different now! {p80}I hope we can be friends!\", blocking = true, textSpeed = 3}\n                        }\n                    end\n                end},\n                {Layout.Text(\"No\"), choose = function(menu)\n                    menu:close()\n                end}\n            },\n            cancellable = true,\n            selectedRow = 2,\n            transform = Transform(love.graphics.getWidth()/2, love.graphics.getHeight()/2 + 30)\n        },\n        Do(function()\n            self:refreshKeyHint()\n        end)\n    }\nend"
+          }
+        },
+        {
+          id = 56,
+          name = "Breezie",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 256,
+          y = 320,
+          width = 64,
+          height = 64,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["alignOffsetX"] = -16,
+            ["alignOffsetY"] = -28,
+            ["defaultAnim"] = "pose",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/breezie.png"
           }
         }
       }
