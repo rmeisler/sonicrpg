@@ -2431,8 +2431,6 @@ return function(self)
                 self:facePlayer()
             end),
             self:hop(),
-            MessageBox{message=&quot;Polaroid: Sally, wonderful to see you again!&quot;},
-            MessageBox{message=&quot;Sally: Hi, Polaroid.&quot;},
             MessageBox{message=&quot;Polaroid: Hey, I saw that your robotic friend finally left his hut!{p80} That must mean he's starting to feel better, right?&quot;},
             Do(function() self.scene.player.state=&quot;shock&quot; end),
             self.scene.player:hop(),
@@ -2572,7 +2570,7 @@ return function(self)
                         function(menu)
                             menu:close()
 
-                            if GameState:hasItems(&quot;Synthetic Chilidogs&quot;, 3) then
+                            if GameState:hasItems(&quot;Synthetic Chilidog&quot;, 3) then
                                 GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
                                 GameState:setFlag(&quot;scrapheap_trade_2&quot;)
                                 self:run(BlockPlayer {
@@ -2614,13 +2612,13 @@ return function(self)
             self:hop(),
             MessageBox{message=&quot;Daryl: Would you be able to spare {h 3 Synthetic Chilidogs}?&quot;},
             DialogueChoice(
-                &quot;Give Scrap Metal?&quot;,
+                &quot;Give Synthetic Chilidogs?&quot;,
                 {
                     {&quot;Yes&quot;,
                         function(menu)
                             menu:close()
 
-                            if GameState:hasItems(&quot;Synthetic Chilidogs&quot;, 3) then
+                            if GameState:hasItems(&quot;Synthetic Chilidog&quot;, 3) then
                                 GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
                                 GameState:setFlag(&quot;scrapheap_trade_2&quot;)
                                 self:run(BlockPlayer {
@@ -2808,6 +2806,7 @@ return function(self)
                             menu:close()
     
                             GameState:setFlag(&quot;scrapheap_trade_3&quot;)
+                            GameState:useItem(GameState:getItem(&quot;Light Bulb&quot;))
                             self:run(BlockPlayer {
                                 MessageBox{message=&quot;Coconuts: Pleasure doin' b'ness with ya!&quot;, sfx=&quot;levelup&quot;},
                                 Animate(self.sprite, &quot;crouchleft&quot;),
@@ -2821,7 +2820,7 @@ return function(self)
                                 MessageBox{message=&quot;Sonic: Chill, metal heads! {p80}I'll be back in a Sonic second.&quot;},
                                 self.scene.objectLookup.Grounder:hop(),
                                 MessageBox{message=&quot;Grounder: Duh{p80}, but Breezie says--&quot;},
-                                MessageBox{message=&quot;Sonic: Look{p60}, guys--{p80} I already told Breezie I'm goin' and she said it was fine! {p80}I'll see ya when I get back!&quot;},
+                                MessageBox{message=&quot;Sonic: Look{p60}, guys--{p80} I already told Breezie I'm goin' and she said it was fine! {p80}I'll see ya when I get\nback!&quot;},
                                 self.scene.objectLookup.Coconuts:hop(),
                                 MessageBox{message=&quot;Coconuts: Ya see? {p80}It's all koshah!&quot;},
                                 self.scene.objectLookup.Scratch:hop(),
@@ -2829,7 +2828,8 @@ return function(self)
                                 self.scene.objectLookup.Grounder:hop(),
                                 MessageBox{message=&quot;Grounder: Duh{p80}, uh oh! {p80}W-Whadda we do, Scratch?&quot;},
                                 self.scene.objectLookup.Scratch:hop(),
-                                MessageBox{message=&quot;Scratch: We follow him!&quot;}
+                                MessageBox{message=&quot;Scratch: We follow him!&quot;},
+                                Do(function() self.scene:changeScene{map=&quot;robot_wasteland8&quot;, fadeOutSpeed=0.2, fadeInSpeed=0.2} end)
                             })
                         end},
                     {&quot;No&quot;,
@@ -2891,8 +2891,7 @@ return function(self)
     if GameState:isFlagSet(&quot;ep6_b_is_gone2&quot;) then
         return BlockPlayer {
             self:hop(),
-            MessageBox{message=&quot;Grounder: Oh that old guy{p80}, yeah he was wandering around muttering to himself!&quot;},
-            MessageBox{message=&quot;Grounder: {h Coconuts} saw him too!&quot;}
+            MessageBox{message=&quot;Grounder: Oh that old guy{p80}, yeah he was wandering around muttering to himself!&quot;}
         }
     end
 
@@ -2948,8 +2947,7 @@ return function(self)
     if GameState:isFlagSet(&quot;ep6_b_is_gone2&quot;) then
         return BlockPlayer {
             self:hop(),
-            MessageBox{message=&quot;Scratch: Huh? {p80}The old roboticized guy?&quot;},
-            MessageBox{message=&quot;Scratch: Ask {h Coconuts}!&quot;}
+            MessageBox{message=&quot;Scratch: Huh? {p80}The old roboticized guy?&quot;}
         }
     end
 
@@ -3094,6 +3092,7 @@ return function(self)
 
     return BlockPlayer {
         AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        PlayAudio(&quot;music&quot;, &quot;ep6trapped&quot;, 1, true, true),
         self:hop(),
         MessageBox{message=&quot;Sonic: How could he have just left Scrapheap?! {p80}You're supposed to be guarding the exit!&quot;},
         self.scene.objectLookup.Coconuts2:hop(),
@@ -3112,7 +3111,7 @@ return function(self)
         Wait(1),
         Animate(self.sprite, &quot;idledown&quot;),
         self:hop(),
-        MessageBox{message=&quot;Sonic: Yeah, cause I can't help out in any other way{p80}, right Sal?&quot;},
+        MessageBox{message=&quot;Sonic: Yeah, cause I can't help out in any other\nway{p80}, right Sal?&quot;},
         self.scene.player:hop(),
         MessageBox{message=&quot;Sally: *exasperated breath*&quot;},
         Do(function()
@@ -3130,6 +3129,7 @@ return function(self)
         self.scene.objectLookup.Breezie2:hop(),
         MessageBox{message=&quot;Breezie: You know what they say-- {p80}when you lose something, you don't have to look far!&quot;},
         Wait(2),
+        MessageBox{message=&quot;Sally: ...&quot;, textSpeed=2},
         self.scene.objectLookup.Breezie2:hop(),
         MessageBox{message=&quot;Breezie: And who knows{p80}, maybe a nice trek through the Robot Wasteland is just what you need to clear your head, and get unblocked on that communications\nsystem--&quot;},
         self.scene.player:hop(),
@@ -3142,6 +3142,11 @@ return function(self)
         MessageBox{message=&quot;Sally: \&quot;it'll work out\&quot; she says{p80}, \&quot;everything will be ok\&quot; she says{p80}--well, you know what? {p80}No! {p80}It WON'T work out!&quot;},
         MessageBox{message=&quot;Sally: I am so sick of you trying to spin every little thing into a positive affirmation when we're stuck in the worst place we could possibly be{p60}, at the worst possible time!!&quot;},
         MessageBox{message=&quot;Sally: So please{p60}, can you just shut your mouth for 10 seconds!?&quot;},
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        PlayAudio(&quot;music&quot;, &quot;sallywrong&quot;, 1, true),
+        MessageBox{message=&quot;Breezie: ...&quot;, textSpeed=2},
+        Wait(1),
+        MessageBox{message=&quot;Breezie: I... {p40}I'm sorry {p40}*sniff*&quot;, textSpeed=2},
         Do(function()
             self:refreshKeyHint()
         end)

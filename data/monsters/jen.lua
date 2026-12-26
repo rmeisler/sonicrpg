@@ -24,8 +24,8 @@ local Smack = require "data/monsters/actions/Smack"
 local TurnInc = require "data/items/actions/TurnInc"
 
 return {
-	name = "Rover",
-	altName = "Rover",
+	name = "Jen",
+	altName = "Jen",
 	sprite = "sprites/rover",
 
 	stats = {
@@ -123,7 +123,7 @@ return {
 			end
 			return Serial {
 				Telegraph(self, "Running Start", {255,255,255,50}),
-				TurnInc(3)(self, target)
+				TurnInc(3)(self, self)
 			}
 		end
 	
@@ -131,22 +131,24 @@ return {
 		-- If you attack when crouched, you hurt it
 		-- If you attack when up, it does sweep
 		if self.stance == "transition_to_crouched" then
+			for i=1,3 do
+				table.insert(self.scene.opponentTurns, self)
+			end
 			return Serial {
 				Animate(self.sprite, "transition"),
 				Animate(self.sprite, "crouched"),
 				Do(function()
 					self.stance = "crouched"
 					self.turnsBeforeTransition = 2
-				end)
+				end),
+				Telegraph(self, "Running Start", {255,255,255,50}),
+				TurnInc(3)(self, self)
 			}
 		elseif self.stance == "crouched" then
 			if math.random() > 0.5 then
 				local origX, origY = self.sprite.transform.x, self.sprite.transform.y
 				return Serial {
 					Telegraph(self, "Bomb Drop", {255,255,255,50}),
-					Do(function()
-						self.sprite:setAnimation("throw")
-					end),
 					Parallel {
 						Ease(self.sprite.transform, "x", target.sprite.transform.x - target.sprite.w*2 - 20, 1, "inout"),
 						Ease(self.sprite.transform, "y", target.sprite.transform.y + target.sprite.h*2 - self.sprite.h*2 + 40, 1, "inout")

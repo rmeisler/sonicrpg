@@ -876,6 +876,11 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/sallywrong.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
 		file = "audio/music/sonicdream.ogg",
 		category = "music",
 		looping=true

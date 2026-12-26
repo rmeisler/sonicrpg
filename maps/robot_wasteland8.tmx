@@ -2465,7 +2465,7 @@ return function(self)
                         self.scene.noBattleMusic = false
                         self.scene:run(Spawn(BlockPlayer{
                             AudioFade(&quot;music&quot;, 1, 0, 0.5),
-                            MessageBox{message=&quot;Found a {h Bidirectional Signal Amplifier}!&quot;, sfx=&quot;levelup&quot;},
+                            MessageBox{message=&quot;Found a {h Bidirectional Signal Amplifier}!&quot;, sfx=&quot;levelup&quot;, closeAction=Wait(2)},
                             Do(function()
                                 self.scene.player.state = &quot;pose&quot;
                                 self.scene.audio:stopMusic()

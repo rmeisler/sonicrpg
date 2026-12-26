@@ -108,7 +108,7 @@ local NPC = require &quot;object/NPC&quot;
 return function(self)
     local lastState = self.scene.player.state
     if GameState:isFlagSet(&quot;ep6_spoketosally_scrapheap&quot;) and GameState:hasItem(&quot;Battery&quot;) then
-        GameState:useItem(require &quot;data/items/Battery&quot;)
+        GameState:useItem(GameState:getItem(&quot;Battery&quot;))
         GameState:setFlag(&quot;ep6_spoketosally_scrapheap2&quot;)
         return BlockPlayer {
             Do(function() self:facePlayer() end),
@@ -116,13 +116,11 @@ return function(self)
             MessageBox{message=&quot;Sally: Oh! {p80}Uh... {p60}thank you!{p80}... &quot;},
             Animate(self.sprite, &quot;thinking&quot;),
             MessageBox{message=&quot;Sally: Actually{p60}, I was able to make due without a new Battery{p80}, but I will definitely find a use for this!&quot;, sfx=&quot;levelup&quot;},
-            Wait(1),
             Do(function() self.scene.player.state = &quot;saddown&quot; end),
             MessageBox{message=&quot;Sonic: ...&quot;},
             Wait(1),
             Animate(self.sprite, &quot;thinking3&quot;),
             MessageBox{message=&quot;Sally: *sigh* What I could really use now is a {h Bidirectional Signal Amplifier}...&quot;},
-            Wait(1),
             Animate(self.sprite, &quot;worriedleft&quot;),
             MessageBox{message=&quot;Sally: But Breezie tells me that no one in Scrapheap has one.&quot;},
             Do(function()
@@ -136,18 +134,18 @@ return function(self)
             end),
             self.scene.player:hop(),
             MessageBox{message=&quot;Sonic: There's gotta be one out there in the dump though, right?&quot;},
-            Animate(self.sprite, &quot;frustratedright&quot;),
+            Animate(self.sprite, &quot;thinking&quot;),
             self:hop(),
-            MessageBox{message=&quot;Sally: Don't even think about it, Sonic! {p80}In your condition{p60}, with the {h Cheetah bot} out there?! {p80}You don't stand a chance!&quot;},
+            MessageBox{message=&quot;Sally: Don't even think about it, Sonic!\n{p80}In your condition{p60}, with the {h Cheetah bot} out there?!\n{p80}You don't stand a chance!&quot;},
             Do(function() self.scene.player.state = &quot;annoyeddown&quot; end),
             self.scene.player:hop(),
-            MessageBox{message=&quot;Sonic: Hey! {p60}I may be a little impaired, but I can still handle myself!&quot;},
+            MessageBox{message=&quot;Sonic: Hey! {p60}I may be a little slow, but I can still handle myself!&quot;},
             Animate(self.sprite, &quot;thinking&quot;),
             self:hop(),
             MessageBox{message=&quot;Sally: Promise me you won't go!&quot;},
-            Wait(2),
+            Wait(1),
             Do(function() self.scene.player.state = &quot;saddown&quot; end),
-            MessageBox{message=&quot;Sonic: Ok.&quot;},
+            MessageBox{message=&quot;Sonic: Ok.&quot;, textSpeed=2},
             Do(function() self:facePlayer() end),
             self:hop(),
             MessageBox{message=&quot;Sally: Thank you!&quot;},
@@ -215,7 +213,7 @@ end</property>
    <properties>
     <property name="align" value="bottom_left"/>
     <property name="alignOffsetY" type="float" value="-32"/>
-    <property name="defaultAnim" value="idledown"/>
+    <property name="defaultAnim" value="idleleft"/>
     <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
 local Do = require &quot;actions/Do&quot;
 local MessageBox = require &quot;actions/MessageBox&quot;
@@ -242,10 +240,10 @@ return function(self)
 
     local lastState = self.scene.player.state
     return BlockPlayer {
-        self:hop(),
         Animate(self.sprite, &quot;pose&quot;),
+        self:hop(),
         MessageBox{message=&quot;Breezie: I'm helping!&quot;},
-        Animate(self.sprite, &quot;idledown&quot;),
+        Animate(self.sprite, &quot;idleleft&quot;),
         Do(function()
             self.scene.player.state = lastState
             self:refreshKeyHint()

@@ -68,13 +68,9 @@ return function(scene, hint)
 			end
 		)
 	end
-	
-	if GameState:isFlagSet("ep6_sonic_argues_with_sally") then
-		return Action()
-	else
-		return Spawn(Serial {
-			AudioFade("music", 1, 0, 0.5),
-			PlayAudio("music", "breeziebackstory", 1, true, true)
-		})
-	end
+
+	return Spawn(Serial {
+		AudioFade("music", 1, 0, 0.5),
+		PlayAudio("music", "breeziebackstory", 1, true, true)
+	})
 end

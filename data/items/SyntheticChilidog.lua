@@ -6,7 +6,7 @@ return {
 	target = TargetType.Party,
 	usableFromMenu = true,
 	unusable = function(target)
-		return target.id ~= "sonic"
+		return not (target.id == "sonic" or target.id == "sonic_handicapped")
 	end,
 	icon = "icon_item",
 	battleAction = function()
