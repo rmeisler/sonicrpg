@@ -30,8 +30,6 @@ local BasicNPC = require "object/BasicNPC"
 return function(scene, hint)
 	scene.player.sprite.visible = false
 	scene.player.dropShadow.hidden = true
-	
-	hint="dream3"
 
 	-- TV Static shader
 	local shine = require "lib/shine"
@@ -309,7 +307,7 @@ return function(scene, hint)
 			Wait(1.5),
 			MessageBox{message="Uncle Chuck: I'm not sure, Sonny...", closeAction=Wait(3), textSpeed=3},
 			Do(function()
-				scene:changeScene{map="sallyhut_scrapheap", hint="after_dream3", fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}
+				scene:changeScene{map="sonicshut_scrapheap", hint="after_cheetah2", fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}
 			end)
 		}
 	end

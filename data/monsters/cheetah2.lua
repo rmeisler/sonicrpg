@@ -510,8 +510,11 @@ return {
 													PlayAudio("sfx", "cheetabreathe", 1, true),
 													Wait(1),
 													Ease(self.sprite.transform, "x", -100, 1),
-													Telegraph(target, target.name.." disengaged.", {255,255,255,50}, 1),
+													Telegraph(target, self.name.." disengaged.", {255,255,255,50}, 1),
 													Wait(1),
+													Do(function() self.muttski:setAnimation("happy") end),
+													Wait(1),
+													Ease(self.muttski.transform, "x", function() return target.sprite.transform.x + 150 end, 3)
 												},
 												-- If no flag, suddenly a cage falls over Cheetah. Cheetah looks confused. Grounder shows up, then Scratch, then Coconuts
 												--     Coconuts picks up Sonic and jumps away
@@ -576,7 +579,7 @@ return {
 											Do(function()
 												self.scene.sceneMgr:popScene{noTransition=true}
 												local curScene = self.scene.sceneMgr:getCurrent()
-												local mapName = "maps/sonicshut_scrapheap.lua"
+												local mapName = "maps/sonicdream1.lua"
 												self.scene.sceneMgr:switchScene {
 													class = "BasicScene",
 													map = curScene.maps[mapName],
@@ -586,7 +589,7 @@ return {
 													region = curScene.region,
 													animations = curScene.animations,
 													audio = curScene.audio,
-													hint = "after_cheetah2",
+													hint = "dream3",
 													tutorial = false,
 													fadeOutSpeed = 0.2,
 													fadeInSpeed = 0.2,

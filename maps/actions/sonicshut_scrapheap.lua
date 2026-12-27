@@ -319,7 +319,7 @@ return function(scene, hint)
 					scene.objectLookup.Grounder.sprite.sortOrderY = 9999
 				end),
 				Animate(scene.objectLookup.Sonic.sprite, "sleeping"),
-				Wait(2),
+				Wait(3),
 				PlayAudio("music", "sonicaimless", 1, true, true),
 				scene.objectLookup.Grounder:hop(),
 				MessageBox{message="Grounder: Duh{p80}, I've never seen the hedgehog like this..."},
@@ -459,9 +459,9 @@ return function(scene, hint)
 					scene.objectLookup.Sally.hidden = true
 				end),
 				MessageBox{message="Sonic: ..."},
-				-- Transition to dream 3
+				-- Transition to sally hut scene
 				Do(function()
-					scene:changeScene{map="sonicdream1", hint="dream3", fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}
+					scene:changeScene{map="sallyhut_scrapheap", hint="after_dream3", fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}
 				end)
 			}
 		else
