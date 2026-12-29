@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="350">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="90" height="125" tilewidth="32" tileheight="32" infinite="0" nextobjectid="352">
  <properties>
   <property name="battlebg" type="file" value="../art/backgrounds/robotwastelandbg.png"/>
   <property name="bgm" type="file" value="../audio/music/battle.ogg"/>
@@ -2619,6 +2619,9 @@ return function(self)
                             menu:close()
 
                             if GameState:hasItems(&quot;Synthetic Chilidog&quot;, 3) then
+                            GameState:useItem(GameState:getItem(&quot;Synthetic Chilidog&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Synthetic Chilidog&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Synthetic Chilidog&quot;))
                                 GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
                                 GameState:setFlag(&quot;scrapheap_trade_2&quot;)
                                 self:run(BlockPlayer {
@@ -2665,6 +2668,11 @@ return function(self)
                         menu:close()
 
                         if GameState:hasItems(&quot;Scrap Metal&quot;, 5) then
+                            GameState:useItem(GameState:getItem(&quot;Scrap Metal&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Scrap Metal&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Scrap Metal&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Scrap Metal&quot;))
+                            GameState:useItem(GameState:getItem(&quot;Scrap Metal&quot;))
                             GameState:grantItem(require &quot;data/items/Battery&quot;, 1)
                             GameState:setFlag(&quot;scrapheap_trade_1&quot;)
                             self:run(BlockPlayer {
@@ -2820,22 +2828,7 @@ return function(self)
                                     self.object.width = 64
                                     self:updateCollision()
                                 end),
-                                Animate(self.sprite, &quot;idleleft&quot;), --[[
-                                self.scene.objectLookup.Scratch:hop(),
-                                MessageBox{message=&quot;Scratch: Hey! {p80}Rust monkey! {p80}You're not supposed to let anyone leave!&quot;},
-                                MessageBox{message=&quot;Sonic: Chill, metal heads! {p80}I'll be back in a Sonic second.&quot;},
-                                self.scene.objectLookup.Grounder:hop(),
-                                MessageBox{message=&quot;Grounder: Duh{p80}, but Breezie says--&quot;},
-                                MessageBox{message=&quot;Sonic: Look{p60}, guys--{p80} I already told Breezie I'm goin' and she said it was fine! {p80}I'll see ya when I get\nback!&quot;},
-                                self.scene.objectLookup.Coconuts:hop(),
-                                MessageBox{message=&quot;Coconuts: Ya see? {p80}It's all koshah!&quot;},
-                                self.scene.objectLookup.Scratch:hop(),
-                                MessageBox{message=&quot;Scratch: You idiots! {p80}Ba-HA! {p80}Obviously the hedgehog is up to no good!&quot;},
-                                self.scene.objectLookup.Grounder:hop(),
-                                MessageBox{message=&quot;Grounder: Duh{p80}, uh oh! {p80}W-Whadda we do, Scratch?&quot;},
-                                self.scene.objectLookup.Scratch:hop(),
-                                MessageBox{message=&quot;Scratch: We follow him!&quot;},
-                                Do(function() self.scene:changeScene{map=&quot;robot_wasteland8&quot;, fadeOutSpeed=0.2, fadeInSpeed=0.2} end)]]
+                                Animate(self.sprite, &quot;idleright&quot;)
                             })
                         end},
                     {&quot;No&quot;,
@@ -3068,9 +3061,10 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/scrapheapbots.png"/>
    </properties>
   </object>
-  <object id="343" name="Sonic2" type="BasicNPC" gid="2374" x="1600" y="768" width="64" height="96">
+  <object id="343" name="Sonic2" type="BasicNPC" gid="2374" x="1472" y="768" width="320" height="96">
    <properties>
     <property name="align" value="bottom_left"/>
+    <property name="alignOffsetX" type="float" value="128"/>
     <property name="alignOffsetY" type="float" value="-32"/>
     <property name="defaultAnim" value="idleup"/>
     <property name="hidden" type="bool" value="true"/>
@@ -3085,6 +3079,7 @@ local Ease = require &quot;actions/Ease&quot;
 local Parallel = require &quot;actions/Parallel&quot;
 local Animate = require &quot;actions/Animate&quot;
 local Action = require &quot;actions/Action&quot;
+local Move = require &quot;actions/Move&quot;
 local AudioFade = require &quot;actions/AudioFade&quot;
 local DialogueChoice = require &quot;actions/DialogueChoice&quot;
 
@@ -3127,14 +3122,11 @@ return function(self)
             self.scene.objectLookup.Breezie2.sprite:setAnimation(&quot;idleleft&quot;)
         end),
         Ease(self.scene.objectLookup.Breezie2, &quot;x&quot;, function() return self.scene.objectLookup.Breezie2.x + 60 end, 3),
-        Wait(0.5),
         self.scene.objectLookup.Breezie2:hop(),
         MessageBox{message=&quot;Breezie: Don't worry, Sally! {p80}I'm sure B won't be too hard to find!&quot;},
-        Wait(2),
         MessageBox{message=&quot;Sally: ...&quot;, textSpeed=3},
         self.scene.objectLookup.Breezie2:hop(),
         MessageBox{message=&quot;Breezie: You know what they say-- {p80}when you lose something, you don't have to look far!&quot;},
-        Wait(2),
         MessageBox{message=&quot;Sally: ...&quot;, textSpeed=2},
         self.scene.objectLookup.Breezie2:hop(),
         MessageBox{message=&quot;Breezie: And who knows{p80}, maybe a nice trek through the Robot Wasteland is just what you need to clear your head, and get unblocked on that communications\nsystem--&quot;},
@@ -3152,9 +3144,45 @@ return function(self)
         PlayAudio(&quot;music&quot;, &quot;sallywrong&quot;, 1, true),
         MessageBox{message=&quot;Breezie: ...&quot;, textSpeed=2},
         Wait(1),
-        MessageBox{message=&quot;Breezie: I... {p40}I'm sorry {p40}*sniff*&quot;, textSpeed=2},
+        MessageBox{message=&quot;Breezie: I... {p40}I'm sorry *sniff*&quot;, textSpeed=2},
+        Move(self.scene.objectLookup.Breezie2, self.scene.objectLookup.BreezieWP1),
+        Move(self.scene.objectLookup.Breezie2, self.scene.objectLookup.BreezieWP2),
+        Animate(self.scene.objectLookup.Breezie2.sprite, &quot;idleright&quot;),
+        Animate(self.scene.objectLookup.Coconuts2.sprite, &quot;idleup&quot;),
+        Animate(self.scene.objectLookup.Scratch2.sprite, &quot;idleup&quot;),
+        Animate(self.scene.objectLookup.Grounder2.sprite, &quot;idleup&quot;),
+        Animate(self.scene.objectLookup.Sonic2.sprite, &quot;idleup&quot;),
+        Do(function() self.scene.player.state = &quot;idleup&quot; end),
+        Wait(0.5),
+        Parallel {
+            Do(function()
+                self.scene.objectLookup.Breezie2.x = self.scene.objectLookup.HoverPad.x + self.scene.objectLookup.HoverPad.sprite.w
+                self.scene.objectLookup.Breezie2.y = self.scene.objectLookup.HoverPad.y + self.scene.objectLookup.HoverPad.sprite.h/2
+            end),
+            Move(self.scene.objectLookup.HoverPad, self.scene.objectLookup.HoverPadWP),
+            self.scene.objectLookup.Coconuts2:hop(),
+            self.scene.objectLookup.Scratch2:hop(),
+            self.scene.objectLookup.Grounder2:hop()
+        },
+        PlayAudio(&quot;music&quot;, &quot;sonicsad&quot;, 1, true, true),
+        self.scene.objectLookup.Scratch2:hop(),
+        Animate(self.scene.objectLookup.Scratch2.sprite, &quot;idleright&quot;),
+        MessageBox{message=&quot;Scratch: What is your problem?!&quot;},
+        self.scene.objectLookup.Grounder2:hop(),
+        Animate(self.scene.objectLookup.Grounder2.sprite, &quot;idleleft&quot;),
+        MessageBox{message=&quot;Grounder: Duh{p80}, all Breezie's tryin' to do is help!&quot;},
+        self.scene.objectLookup.Coconuts2:hop(),
+        Animate(self.scene.objectLookup.Coconuts2.sprite, &quot;idleleft&quot;),
+        MessageBox{message=&quot;Coconuts: Breez just sees tha good in thangs! {p80}Why ya gotta yell at 'er for it?!&quot;},
+        Animate(self.scene.objectLookup.Sonic2.sprite, &quot;saddown&quot;),
+        MessageBox{message=&quot;Sonic: Sal...{p80} this isn't like you...&quot;, textSpeed=3},
+        Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
+        MessageBox{message=&quot;Sally: ...&quot;, textSpeed=2},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;idleup&quot; end),        
+        MessageBox{message=&quot;Sally: *sigh*{p80} I'll find Breezie. {p80}Can you guys please find B?&quot;},
         Do(function()
-            self:refreshKeyHint()
+            self.scene:changeScene{map=&quot;robot_wasteland8&quot;, hint=&quot;enter_pad&quot;, fadeOutSpeed=0.2, fadeInSpeed=0.2, fadeOutMusic=true}
         end)
     }
 end</property>
@@ -3167,6 +3195,7 @@ end</property>
     <property name="alignOffsetY" type="float" value="-32"/>
     <property name="defaultAnim" value="idleright"/>
     <property name="hidden" type="bool" value="true"/>
+    <property name="ignoreMapCollision" type="bool" value="true"/>
     <property name="nocollision" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/breezie.png"/>
    </properties>
@@ -3234,6 +3263,16 @@ return function(self)
 end</property>
     <property name="sortOrderY" type="float" value="-1000"/>
     <property name="sprite" type="file" value="../art/sprites/discplatform2.png"/>
+   </properties>
+  </object>
+  <object id="350" name="BreezieWP1" type="BasicNPC" gid="2374" x="1728" y="544" width="64" height="64">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="351" name="BreezieWP2" type="BasicNPC" gid="2374" x="1568" y="352" width="64" height="64">
+   <properties>
+    <property name="ghost" type="bool" value="true"/>
    </properties>
   </object>
  </objectgroup>

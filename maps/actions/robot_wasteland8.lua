@@ -32,7 +32,34 @@ return function(scene, hint)
 	local megamuckLayer2 = scene:findLayer("megamuck2")
 	local entranceAction = Action()
 
-	if hint == "enter_pad" then
+	scene.objectLookup.B:removeCollision()
+	scene.objectLookup.Scratch:removeCollision()
+	scene.objectLookup.Grounder:removeCollision()
+	scene.objectLookup.Coconuts:removeCollision()
+	scene.objectLookup.Sonic:removeCollision()
+
+	if GameState:isFlagSet("ep6_b_is_gone2") and not GameState:isFlagSet("ep6_breezie_pile") then
+		scene.objectLookup.Breezie.hidden = false
+		scene.objectLookup.Swatbot1:permanentRemove()
+		scene.objectLookup.Swatbot2:permanentRemove()
+	end
+	
+	if GameState:isFlagSet("ep6_breezie_pile") then
+		scene.objectLookup.B:updateCollision()
+		scene.objectLookup.B.hidden = false
+		scene.objectLookup.Breezie.hidden = true
+		
+		scene.objectLookup.Scratch:updateCollision()
+		scene.objectLookup.Scratch.hidden = false
+		scene.objectLookup.Grounder:updateCollision()
+		scene.objectLookup.Grounder.hidden = false
+		scene.objectLookup.Coconuts:updateCollision()
+		scene.objectLookup.Coconuts.hidden = false
+		scene.objectLookup.Sonic:updateCollision()
+		scene.objectLookup.Sonic.hidden = false
+	end
+
+	if hint == "enter_pad" and not scene.reenteringFromBattle then
 		local subtext = TypeText(
 			Transform(10, 470),
 			{255, 255, 255, 0},

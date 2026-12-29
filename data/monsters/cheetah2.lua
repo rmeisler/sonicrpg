@@ -579,6 +579,7 @@ return {
 											Do(function()
 												self.scene.sceneMgr:popScene{noTransition=true}
 												local curScene = self.scene.sceneMgr:getCurrent()
+												curScene:remove()
 												local mapName = "maps/sonicdream1.lua"
 												self.scene.sceneMgr:switchScene {
 													class = "BasicScene",
