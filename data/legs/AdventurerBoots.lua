@@ -5,7 +5,7 @@ return {
 	desc = "Upgraded attack and can counter on dodge.",
 	type = ItemType.Legs,
 	color = {50,50,50,255},
-	usableBy = {"sally"},
+	usableBy = {"sally", "sally_tired"},
 	stats = {
 		attack = 6,
 		defense = 1,

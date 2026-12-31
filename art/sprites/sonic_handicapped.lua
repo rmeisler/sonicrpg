@@ -140,6 +140,9 @@ return {
 		smileup = {
 			frames = {{0,3}}
 		},
+		worriedlookright = {
+            frames = {{5,3}}
+        },
 		
 		worriedlookupright = {
             frames = {{5,0}}

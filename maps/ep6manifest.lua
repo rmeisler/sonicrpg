@@ -316,6 +316,10 @@ return {
 	},
 	{
 		type = "image",
+		file = "art/sprites/muttski.png"
+	},
+	{
+		type = "image",
 		file = "art/sprites/sonic.png"
 	},
 	{
@@ -1007,6 +1011,11 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/bheart.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
 		file = "audio/music/bheart2.ogg",
 		category = "music"
 	},
@@ -1159,6 +1168,16 @@ return {
 	{
 		type = "sound",
 		file = "audio/music/btheme.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/bremembers.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/btriumphant.ogg",
 		category = "music"
 	},
 	{

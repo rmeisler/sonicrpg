@@ -4,6 +4,6 @@ return {
 	name = "Signal Booster",
 	desc = "Reduces cost of Computer-based skills by 25%.",
 	type = ItemType.Accessory,
-	usableBy = {"sally", "logan"},
+	usableBy = {"sally", "sally_tired", "logan"},
 	stats = {}
 }

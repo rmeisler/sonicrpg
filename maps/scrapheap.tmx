@@ -2570,18 +2570,15 @@ return function(self)
                         function(menu)
                             menu:close()
 
-                            if GameState:hasItems(&quot;Synthetic Chilidog&quot;, 3) then
-                                GameState:grantItem(require &quot;data/items/LightBulb&quot;, 1)
+                                GameState:grantItem(require &quot;data/items/HeartBracelet&quot;, 1)
+                                GameState:useItem(GameState:getItem(&quot;Heart Bracelet&quot;))
                                 GameState:setFlag(&quot;scrapheap_trade_2&quot;)
                                 self:run(BlockPlayer {
                                     self:hop(),
                                     MessageBox{message=&quot;Daryl: Thanks!&quot;, sfx=&quot;levelup&quot;},
                                     MessageBox{message=&quot;Daryl: Let me give you something in return...&quot;},
-                                    MessageBox{message=&quot;You received a {h Light Bulb}!&quot;, sfx=&quot;levelup&quot;},
+                                    MessageBox{message=&quot;You received a {h Heart Bracelet}!&quot;, sfx=&quot;levelup&quot;},
                                 })
-                            else
-                                self:run(BlockPlayer {MessageBox{message=&quot;Daryl: It seems like you don't have enough Synthetic Chilidogs...&quot;, sfx=&quot;error&quot;}})
-                            end
                         end},
                     {&quot;No&quot;,
                         function(menu)

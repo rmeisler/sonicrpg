@@ -5,7 +5,7 @@ return {
 	name = "Swatbot Boots",
 	desc = "Metal boots worn by a Swatbot.",
 	type = ItemType.Legs,
-	usableBy = {"antoine", "sally", "sonic", "rotor", "bunny", "logan"},
+	usableBy = {"antoine", "sally", "sally_tired", "sonic", "rotor", "bunny", "logan"},
 	stats = {
 		defense = 2,
 		speed = -1,

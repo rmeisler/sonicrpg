@@ -32,6 +32,9 @@ return {
 		focus = {
 			frames = {{2,4}}
 		},
+		hug_r = {
+			frames = {{0,5}}
+		},
 		holdrarm = {
 			frames = {{15,1}}
 		},
@@ -230,6 +233,9 @@ return {
 		},
 		kneel_worry = {
 			frames = {{14,0}}
+		},
+		kneel_worry_right = {
+			frames = {{1,5}}
 		},
 		
 		questionright = {

@@ -7,7 +7,7 @@ return {
 	desc = "Allows you to use mines in battle.",
 	type = ItemType.Weapon,
 	subtype = WeaponType.Sword,
-	usableBy = {"sally"},
+	usableBy = {"sally", "sally_tired"},
 	stats = {
 		attack = 5
 	}

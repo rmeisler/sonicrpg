@@ -7,7 +7,7 @@ return {
 	type = ItemType.Weapon,
 	subtype = WeaponType.Sword,
 	sprite = "sword",
-	usableBy = {"antoine", "sonic_handicapped", "sally", "sonic", "rotor", "bunny", "logan"},
+	usableBy = {"antoine", "sonic_handicapped", "sally", "sally_tired", "sonic", "rotor", "bunny", "logan"},
 	stats = {
 		attack = 2,
 		speed = -1

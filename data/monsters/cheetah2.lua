@@ -501,7 +501,7 @@ return {
 											PlayAudio("sfx", "cheetabreathe", 1, true),
 											Wait(2),
 											IfElse(
-												function() return GameState:isFlagSet("ep6_muttski1") end,
+												function() return GameState:isEquipped("sonic_handicapped", ItemType.Accessory, "Dog Tag") end,
 												-- If Muttski flag, he shows up to defend Sonic. Cheetah looks confused, decides to disengage. Muttski leaves
 												--     Trio shows up, first Scratch, then Grounder, then Coconuts on opponent side. Coconuts picks up Sonic and jumps away
 												Serial {

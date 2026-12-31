@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="120" height="166" tilewidth="32" tileheight="32" infinite="0" nextobjectid="345">
+<map version="1.0" tiledversion="1.1.5" orientation="orthogonal" renderorder="right-down" width="120" height="166" tilewidth="32" tileheight="32" infinite="0" nextobjectid="348">
  <properties>
   <property name="battlebg" type="file" value="../art/backgrounds/robotwastelandbg.png"/>
   <property name="bgm" type="file" value="../audio/music/battle.ogg"/>
@@ -121,14 +121,14 @@
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2497,2496,2497,2496,2497,2628,2628,2628,2628,2628,2628,2602,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2604,2605,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2536,2462,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2535,2536,2537,2532,2533,2628,2628,2628,2628,2628,2628,2637,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2639,2640,2638,2639,2640,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2602,2497,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2605,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2567,2567,2568,2569,2570,2628,2628,2628,2628,2628,2628,2628,2604,2605,2568,2569,2570,2570,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2637,2536,2462,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2640,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2602,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2639,2640,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2602,2602,2497,2462,2462,2461,2462,2461,2462,2462,2462,2461,2462,2462,2461,2462,2628,2628,2461,2462,2461,2462,2462,2462,2461,2462,2462,2461,2462,2461,2462,2462,2461,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2605,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2637,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2603,2604,2605,2639,2640,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2637,2637,2536,2497,2497,2496,2497,2496,2497,2497,2497,2496,2497,2497,2496,2497,2628,2628,2496,2497,2496,2497,2497,2497,2496,2497,2497,2496,2497,2496,2497,2497,2496,2497,2496,2497,2497,2496,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2462,2461,2462,2462,2461,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2640,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2602,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2567,2602,2602,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2532,2628,2628,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2497,2496,2497,2497,2496,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2570,2567,2568,2569,2570,2662,2662,2662,2662,2662,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2604,2605,2602,2603,2604,2605,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2637,2637,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2628,2628,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2536,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2536,2537,2532,2533,2535,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2637,2638,2639,2640,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2567,2602,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2628,2628,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2602,2536,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2602,2603,2604,2605,2605,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2567,2568,2569,2570,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2603,2604,2567,2568,2569,2570,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2628,2637,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2628,2628,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2637,2602,2536,2497,2496,2497,2497,2496,2628,2628,2628,2628,2628,2628,2628,2628,2637,2638,2639,2640,2640,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2604,2605,2603,2604,2605,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2628,2567,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2628,2628,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2602,2637,2602,2536,2537,2532,2533,2535,2628,2628,2628,2628,2628,2628,2628,2628,2602,2603,2604,2605,2605,2628,2628,2628,2628,
-2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2462,2461,2462,2461,2462,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2638,2639,2640,2462,2461,2462,2461,2462,2462,2461,2462,2461,2462,2628,2628,2628,2628,2628,2628,2628,2628,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2569,2628,2628,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2637,2602,2637,2602,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2637,2638,2639,2640,2640,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2640,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2602,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2639,2640,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2602,2602,2497,2462,2462,2461,2462,2461,2462,2462,2462,2461,2462,2462,2461,2628,2628,2628,2461,2462,2461,2462,2462,2462,2461,2462,2462,2461,2462,2461,2462,2462,2461,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2605,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2637,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2603,2604,2605,2639,2640,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2637,2637,2536,2497,2497,2496,2497,2496,2497,2497,2497,2496,2497,2497,2496,2628,2628,2628,2496,2497,2496,2497,2497,2497,2496,2497,2497,2496,2497,2496,2497,2497,2496,2497,2496,2497,2497,2496,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2462,2461,2462,2462,2461,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2640,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2602,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2567,2602,2602,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2628,2628,2628,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2536,2537,2532,2533,2535,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2497,2496,2497,2497,2496,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2570,2567,2568,2569,2570,2662,2662,2662,2662,2662,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2604,2605,2602,2603,2604,2605,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2637,2637,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2628,2628,2628,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2536,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2628,2536,2537,2532,2533,2535,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2637,2638,2639,2640,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2567,2602,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2628,2628,2628,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2602,2536,2497,2462,2461,2462,2462,2461,2628,2628,2628,2628,2628,2628,2628,2628,2602,2603,2604,2605,2605,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2567,2568,2569,2570,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2603,2604,2567,2568,2569,2570,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2628,2637,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2628,2628,2628,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2602,2603,2604,2605,2605,2637,2602,2536,2497,2496,2497,2497,2496,2628,2628,2628,2628,2628,2628,2628,2628,2637,2638,2639,2640,2640,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2662,2662,2662,2662,2662,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2604,2605,2603,2604,2605,2662,2662,2662,2662,2662,2662,2662,2662,2662,2662,2628,2628,2628,2628,2628,2628,2628,2567,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2628,2628,2628,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2637,2638,2639,2640,2640,2602,2637,2602,2536,2537,2532,2533,2535,2628,2628,2628,2628,2628,2628,2628,2628,2602,2603,2604,2605,2605,2628,2628,2628,2628,
+2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2462,2461,2462,2461,2462,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2638,2639,2640,2462,2461,2462,2461,2462,2462,2461,2462,2461,2462,2628,2628,2628,2628,2628,2628,2628,2628,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2628,2628,2628,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2567,2568,2569,2570,2570,2637,2602,2637,2602,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2637,2638,2639,2640,2640,2628,2628,2628,2628,
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2497,2496,2497,2496,2497,2602,2603,2604,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2604,2605,2603,2604,2605,2497,2496,2497,2496,2497,2497,2496,2497,2496,2497,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2567,2637,2602,2637,2638,2639,2640,2640,2628,2628,2628,2628,2628,2628,2628,2628,2567,2568,2569,2570,2570,2628,2628,2628,2628,
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2496,2637,2638,2639,2640,2637,2638,2639,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2639,2640,2638,2639,2640,2637,2638,2639,2640,2530,2496,2497,2529,2530,2496,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2567,2637,2602,2603,2604,2605,2605,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
 2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2602,2603,2604,2605,2602,2603,2604,2605,2570,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2603,2604,2602,2603,2604,2605,2602,2603,2604,2605,2602,2603,2604,2605,2602,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2567,2637,2638,2639,2640,2640,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,2628,
@@ -524,6 +524,18 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
+ <objectgroup name="lower">
+  <object id="346" name="R" type="BasicNPC" gid="2374" x="2336" y="3584" width="64" height="96">
+   <properties>
+    <property name="align" value="bottom_center"/>
+    <property name="alignOffsetY" type="float" value="-32"/>
+    <property name="defaultAnim" value="idledown"/>
+    <property name="ghost" type="bool" value="true"/>
+    <property name="ignoreMapCollision" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/r.png"/>
+   </properties>
+  </object>
+ </objectgroup>
  <layer name="movable1" width="120" height="166">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -631,14 +643,14 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2462,2462,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2497,2497,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2533,2535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2605,2605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2640,2640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2605,2605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2640,2640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2570,2570,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2462,2462,2462,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2497,2497,2497,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2532,2533,2535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2604,2605,2605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2639,2640,2640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2604,2605,2605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2639,2640,2640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2569,2570,2570,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -694,7 +706,6 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup name="lower"/>
  <layer name="ObstacleShadow2" width="120" height="166" opacity="0.4">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -3405,69 +3416,6 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/lasertrap.png"/>
    </properties>
   </object>
-  <object id="316" name="Muttski" type="BasicNPC" gid="2374" x="2592" y="2144" width="96" height="96">
-   <properties>
-    <property name="align" value="bottom_center"/>
-    <property name="alignOffsetX" type="float" value="16"/>
-    <property name="defaultAnim" value="idle"/>
-    <property name="hidden" type="bool" value="false"/>
-    <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
-local Do = require &quot;actions/Do&quot;
-local MessageBox = require &quot;actions/MessageBox&quot;
-local Menu = require &quot;actions/Menu&quot;
-local BlockPlayer = require &quot;actions/BlockPlayer&quot;
-local PlayAudio = require &quot;actions/PlayAudio&quot;
-local Wait = require &quot;actions/Wait&quot;
-local Ease = require &quot;actions/Ease&quot;
-local Parallel = require &quot;actions/Parallel&quot;
-local Animate = require &quot;actions/Animate&quot;
-local Action = require &quot;actions/Action&quot;
-local AudioFade = require &quot;actions/AudioFade&quot;
-
-local Transform = require &quot;util/Transform&quot;
-local Layout = require &quot;util/Layout&quot;
-
-local NPC = require &quot;object/NPC&quot;
-
-return function(self)
-    if GameState:isFlagSet(&quot;ep6_muttski1&quot;) then
-        return BlockPlayer{MessageBox{message=&quot;Sonic: Stay...&quot;}}
-    end
-
-    GameState:setFlag(&quot;ep6_muttski1&quot;)
-    local lastState = self.scene.player.state
-    return BlockPlayer {
-        self:hop(),
-        Do(function() self.sprite:setAnimation(&quot;excited&quot;) end),
-        Do(function()
-            self.scene.player.state = &quot;shock&quot;
-        end),
-        self.scene.player:hop(),
-        MessageBox{message=&quot;Sonic: {h Muttski}?! {p80}Is that you, boy?!&quot;},
-        self:hop(),
-        Do(function() self.sprite:setAnimation(&quot;happy&quot;) end),
-        Do(function()
-            if lastState == &quot;idleleft&quot; then
-                self.scene.player.state = &quot;smileleft&quot;
-            elseif lastState == &quot;idleright&quot; then
-                self.scene.player.state = &quot;smileright&quot;
-            elseif lastState == &quot;idledown&quot; then
-                self.scene.player.state = &quot;smiledown&quot;
-            else
-                self.scene.player.state = &quot;smileup&quot;
-            end
-        end),
-        self.scene.player:hop(),
-        MessageBox{message=&quot;Sonic: Good boy! {p80}How'd you get down here, huh?&quot;},
-        MessageBox{message=&quot;Sonic: Stay right there, Muttski! {p80}I'll be back in a Sonic second! {p80}I just gotta get somethin' for Sal really quick, then we can both go back to Scrapheap!&quot;},
-        Do(function()
-            self:refreshKeyHint()
-        end)
-    }
-end</property>
-    <property name="sprite" type="file" value="../art/sprites/muttski.png"/>
-   </properties>
-  </object>
   <object id="317" name="Cheetah" type="BasicNPC" gid="1922" x="2688" y="2720" width="64" height="64">
    <properties>
     <property name="align" value="bottom_left"/>
@@ -3609,6 +3557,14 @@ return function(self)
     GameState:setFlag(&quot;ep6_breezie_pile&quot;)
     scene.objectLookup.B:updateCollision()
     scene.objectLookup.B.hidden = false
+    scene.objectLookup.Scratch:updateCollision()
+    scene.objectLookup.Scratch.hidden = false
+    scene.objectLookup.Grounder:updateCollision()
+    scene.objectLookup.Grounder.hidden = false
+    scene.objectLookup.Coconuts:updateCollision()
+    scene.objectLookup.Coconuts.hidden = false
+    scene.objectLookup.Sonic:updateCollision()
+    scene.objectLookup.Sonic.hidden = false
 
     return BlockPlayer {
         Wait(1),
@@ -3660,7 +3616,6 @@ end</property>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
     <property name="defaultAnim" value="idleup"/>
-    <property name="hidden" type="bool" value="true"/>
     <property name="onInteract">local Serial = require &quot;actions/Serial&quot;
 local Do = require &quot;actions/Do&quot;
 local MessageBox = require &quot;actions/MessageBox&quot;
@@ -3673,6 +3628,7 @@ local Parallel = require &quot;actions/Parallel&quot;
 local Animate = require &quot;actions/Animate&quot;
 local Action = require &quot;actions/Action&quot;
 local AudioFade = require &quot;actions/AudioFade&quot;
+local Move = require &quot;actions/Move&quot;
 local DialogueChoice = require &quot;actions/DialogueChoice&quot;
 
 local Transform = require &quot;util/Transform&quot;
@@ -3688,19 +3644,19 @@ return function(self)
         AudioFade(&quot;music&quot;, 1, 0, 0.5),
         MessageBox{message=&quot;Sally: B!&quot;},
         MessageBox{message=&quot;B: ...&quot;, textSpeed=3},
+        Animate(self.scene.objectLookup.B.sprite, &quot;idledown&quot;),
         MessageBox{message=&quot;B: ...who is this B?...&quot;, textSpeed=3},
         Wait(1),
         Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
-        Wait(2),
-        Do(function() self.scene.player.state = &quot;idleup&quot; end),
-        Wait(1),
         PlayAudio(&quot;music&quot;, &quot;sonicsad&quot;, 1, true, true),
+        Wait(2),
         MessageBox{message=&quot;Sally: Your name is B... {p40}at least, that's as much of your name as you can remember.&quot;, textSpeed=3},
         MessageBox{message=&quot;Sally: You had a big family... {p40}a family that I may have caused you to lose.&quot;, textSpeed=3},
-        Animate(self.scene.objectLookup.Sonic.sprite, &quot;worriedlookupright&quot;),
+        Animate(self.scene.objectLookup.Sonic.sprite, &quot;worriedlookright&quot;),
         MessageBox{message=&quot;Sonic: Sal--&quot;, textSpeed=3},
         MessageBox{message=&quot;Sally: Just let me say this, Sonic.&quot;, textSpeed=3},
         Wait(1),
+        Do(function() self.scene.player.state = &quot;idleup&quot; end),
         MessageBox{message=&quot;Sally: I know you can't remember any of this, but... {p40}I didn't keep my promise to you. {p40}I kept putting the mission above everything else{p40}, including bringing your family to Knothole.&quot;, textSpeed=3},
         Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
         MessageBox{message=&quot;Sally: The truth is{p60}, I was being selfish. {p80}I wasn't thinking about what might happen to them, and that ended up costing you so much... {p100} I'm so sorry, B.&quot;},
@@ -3709,12 +3665,14 @@ return function(self)
         Do(function() self.scene.player.state = &quot;shock&quot; end),
         self.scene.player:hop(),
         MessageBox{message=&quot;Sally: What?!&quot;},
+        Wait(1),
         MessageBox{message=&quot;B: I'm not sure, I just--&quot;},
         Parallel {
             AudioFade(&quot;music&quot;, 1, 0, 0.5),
             Serial {
                 Do(function() self.scene.player.state = &quot;idleup&quot; end),
                 Animate(self.scene.objectLookup.B.sprite, &quot;focus&quot;),
+                self.scene.objectLookup.B:hop(),
                 PlayAudio(&quot;sfx&quot;, &quot;shocked&quot;, 1, true),
                 MessageBox{message=&quot;B: Arg!&quot;},
                 MessageBox{message=&quot;Sally: B! {p80}Are you ok?!&quot;}
@@ -3726,6 +3684,7 @@ return function(self)
         Ease(rHideLayer, &quot;offsety&quot;, -8*32, 1),
         Wait(1),
         Parallel {
+            Animate(self.scene.objectLookup.B.sprite, &quot;idleup&quot;),
             Animate(self.scene.objectLookup.Sonic.sprite, &quot;idleup&quot;),
             Animate(self.scene.objectLookup.Scratch.sprite, &quot;idleup&quot;),
             Animate(self.scene.objectLookup.Grounder.sprite, &quot;idleup&quot;),
@@ -3738,7 +3697,153 @@ return function(self)
         },
         MessageBox{message=&quot;R: Uncle B?&quot;},
         PlayAudio(&quot;music&quot;, &quot;btheme&quot;, 1, true),
-        
+        Parallel {
+            self.scene.player:hop(),
+            self.scene.objectLookup.Sonic:hop(),
+        },
+        MessageBox{message=&quot;Sonic and Sally: R!&quot;},
+        Do(function() self.scene.objectLookup.R.sprite:swapLayer(&quot;objects&quot;) end),
+        self.scene.objectLookup.R:hop(),
+        MessageBox{message=&quot;R: Uncle B!&quot;},
+        Do(function() self.scene.objectLookup.R.sprite:setAnimation(&quot;walkdown&quot;) end),
+        Ease(self.scene.objectLookup.R, &quot;y&quot;, self.scene.objectLookup.B.y, 2, &quot;linear&quot;),
+        Parallel {
+            Animate(self.scene.objectLookup.Sonic.sprite, &quot;idleright&quot;),
+            Animate(self.scene.objectLookup.Scratch.sprite, &quot;idleright&quot;),
+            Animate(self.scene.objectLookup.Grounder.sprite, &quot;idleleft&quot;),
+            Animate(self.scene.objectLookup.Coconuts.sprite, &quot;idleleft&quot;)
+        },
+        Do(function()
+            self.scene.objectLookup.R.sprite:setAnimation(&quot;hug&quot;)
+            self.scene.objectLookup.B.sprite:setAnimation(&quot;lookdown&quot;)
+            self.scene.objectLookup.R.x = self.scene.objectLookup.B.x + 28
+            self.scene.objectLookup.R.y = self.scene.objectLookup.B.y + 4
+        end),
+        MessageBox{message=&quot;R: I was so scared... {p40}t-they took everyone, but...&quot;, textSpeed=3},
+        AudioFade(&quot;music&quot;, 1, 0, 1),
+        Wait(1),
+        MessageBox{message=&quot;R: Uncle B?...&quot;, textSpeed=3},
+        Wait(1),
+        Parallel {
+            PlayAudio(&quot;music&quot;, &quot;bremembers&quot;, 1),
+            Serial {
+                Wait(1),
+                MessageBox{message=&quot;B: I...&quot;, textSpeed=3, closeAction=Wait(2)},
+                Wait(1),
+                MessageBox{message=&quot;B: ...remember...&quot;, textSpeed=3, closeAction=Wait(2)}
+            }
+        },
+        PlayAudio(&quot;music&quot;, &quot;bheart&quot;, 1, true, true),
+        Do(function()
+            self.scene.objectLookup.R.sprite:setAnimation(&quot;hug&quot;)
+            self.scene.objectLookup.B.sprite:setAnimation(&quot;hug_r&quot;)
+            self.scene.objectLookup.R.x = self.scene.objectLookup.B.x + 28
+            self.scene.objectLookup.R.y = self.scene.objectLookup.B.y - 1
+        end),
+        MessageBox{message=&quot;B: R!!{p80} I thought I lost you!&quot;},
+        Wait(3),
+        Do(function()
+            self.scene.objectLookup.R.sprite:setAnimation(&quot;idleleft&quot;)
+            self.scene.objectLookup.B.sprite:setAnimation(&quot;kneel_worry_right&quot;)
+            self.scene.objectLookup.R.x = self.scene.objectLookup.B.x + 60
+            self.scene.objectLookup.R.y = self.scene.objectLookup.B.y
+        end),
+        MessageBox{message=&quot;B: What happened to your arm!?&quot;},
+        MessageBox{message=&quot;R: I lost it protecting J... {p80}then they threw me down here 'cause they didn't wanna fix me up.&quot;},
+        MessageBox{message=&quot;B: What about the others?&quot;},
+        MessageBox{message=&quot;R: They got turned back into Robotnik's slaves...&quot;},
+        Animate(self.scene.objectLookup.B.sprite, &quot;pose&quot;),
+        self.scene.objectLookup.B:hop(),
+        MessageBox{message=&quot;B: T-They weren't scrapped! {p80}So there's still hope...&quot;},
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        MessageBox{message=&quot;Sally: B...{p40} I--&quot;, textSpeed=3},
+        Animate(self.scene.objectLookup.B.sprite, &quot;idleup&quot;),
+        Wait(1),
+        MessageBox{message=&quot;B: You may still refer to me as \&quot;B\&quot;, if you wish my dear...&quot;},
+        Wait(1),
+        Animate(self.scene.objectLookup.B.sprite, &quot;idledown&quot;),
+        MessageBox{message=&quot;B: But I prefer to go by \&quot;Ben\&quot;.&quot;},
+        self.scene.player:hop(),
+        MessageBox{message=&quot;Sally: You remember your name?!&quot;},
+        Animate(self.scene.objectLookup.B.sprite, &quot;pose&quot;),
+        Wait(1),
+        PlayAudio(&quot;music&quot;, &quot;btriumphant&quot;, 1, true),
+        MessageBox{message=&quot;B: My name is {h Benjamin Cavanaugh Windom}.&quot;, textSpeed=3},
+        Do(function() self.scene.player.state = &quot;shock&quot; end),
+        Animate(self.scene.objectLookup.Sonic.sprite, &quot;shock&quot;),
+        Parallel {
+            self.scene.player:hop(),
+            self.scene.objectLookup.Sonic:hop()
+        },
+        MessageBox{message=&quot;Sonic and Sally: You're {h Ben Windom}?!&quot;},
+        Wait(1),
+        MessageBox{message=&quot;B: Mmm. {p80}It's all still a bit hazy{p80}, but at least I can remember who I am!&quot;},
+        Do(function() self.scene.player.state = &quot;idleup&quot; end),
+        Animate(self.scene.objectLookup.Sonic.sprite, &quot;idleup&quot;),
+        MessageBox{message=&quot;B: ...and that's thanks to you, Sally.&quot;},
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        Do(function() self.scene.audio:playMusic(&quot;bheart2&quot;, 1, true, 35) end),
+        MessageBox{message=&quot;B: Sally, we've been down here much too long{p80}-- we have to get back to Knothole{p80}, we have to get back home.&quot;},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
+        MessageBox{message=&quot;Sally: I-I know, I'm just not sure we can, Ben... {p40}I've just tried and failed so many times...&quot;, textSpeed=3},
+        Wait(1),
+        MessageBox{message=&quot;Ben: You don't have to do it all on your own, Sally... {p40}let's try again{p40}, together.&quot;, textSpeed=3},
+        Wait(1),
+        Do(function() self.scene.player.state = &quot;thinking&quot; end),
+        MessageBox{message=&quot;Sally: T-Together.&quot;, textSpeed=3},
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
+        PlayAudio(&quot;sfx&quot;, &quot;cheetarun&quot;, 1, true),
+        Do(function()
+            self.scene.objectLookup.Cheetah2.hidden = false
+            self.scene.objectLookup.Cheetah2.sprite:setAnimation(&quot;runup&quot;)
+        end),
+        Ease(self.scene.objectLookup.Cheetah2, &quot;y&quot;, function() return self.scene.player.y + 60 end, 6, &quot;linear&quot;),
+        Do(function()
+            self.scene.objectLookup.Cheetah2.sprite:setAnimation(&quot;idleup&quot;)
+            self.scene.player.state = &quot;shock&quot;
+        end),
+        Parallel {
+            Animate(self.scene.objectLookup.B.sprite, &quot;shock&quot;),
+            Animate(self.scene.objectLookup.R.sprite, &quot;idledown&quot;),
+            Animate(self.scene.objectLookup.Sonic.sprite, &quot;idledown&quot;),
+            Animate(self.scene.objectLookup.Scratch.sprite, &quot;idleright&quot;),
+            Animate(self.scene.objectLookup.Grounder.sprite, &quot;idleleft&quot;),
+            Animate(self.scene.objectLookup.Coconuts.sprite, &quot;idleleft&quot;),
+            self.scene.objectLookup.Scratch:hop(),
+            self.scene.objectLookup.Grounder:hop(),
+            self.scene.objectLookup.Coconuts:hop(),
+            self.scene.player:hop()
+        },
+        Wait(1),
+        PlayAudio(&quot;music&quot;, &quot;sonicscared&quot;, 1, true, true),
+        MessageBox{message=&quot;Sonic: ...&quot;, textSpeed=3},
+        PlayAudio(&quot;sfx&quot;, &quot;cheetabreathe&quot;, 1, true),
+        Do(function()
+            self.scene.player.state = &quot;idledown&quot;
+        end),
+        Animate(self.scene.objectLookup.B.sprite, &quot;idledown&quot;),
+        MessageBox{message=&quot;Sally: Sonic...&quot;, textSpeed=3},
+        MessageBox{message=&quot;B: Stay behind us, Sonic.&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sonic: No.&quot;, textSpeed=3},
+        Do(function() self.scene.objectLookup.Sonic.sprite:setAnimation(&quot;walkdown&quot;) end),
+        Ease(self.scene.objectLookup.Sonic, &quot;y&quot;, function() return self.scene.objectLookup.Sonic.y + 20 end, 2, &quot;linear&quot;),
+        Animate(self.scene.objectLookup.Sonic.sprite, &quot;idledown&quot;),
+        MessageBox{message=&quot;Sonic: It's too fast for any of you to fight...&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sally: What are you saying?&quot;},
+        MessageBox{message=&quot;Sonic: It only wants me...&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sonic: Sal, take R and B and get out of here! {p80}I can't do much, but I can at least buy you some time!&quot;},
+        Do(function()
+            GameState:addBackToParty(&quot;sonic_handicapped&quot;)
+            GameState:removeFromParty(&quot;sally_tired&quot;)
+            GameState.leader = &quot;sonic_handicapped&quot;
+        end),
+        self.scene:enterBattle {
+            opponents = {&quot;cheetah3&quot;},
+            initiative = &quot;cinematic&quot;,
+            boss = true,
+            music = &quot;sonicscared&quot;
+        }
     }
 end</property>
     <property name="sprite" type="file" value="../art/sprites/b.png"/>
@@ -3766,7 +3871,7 @@ end</property>
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
-    <property name="defaultAnim" value="idleup"/>
+    <property name="defaultAnim" value="idleleft"/>
     <property name="hidden" type="bool" value="true"/>
     <property name="sprite" type="file" value="../art/sprites/grounder.png"/>
    </properties>
@@ -3780,13 +3885,54 @@ end</property>
     <property name="sprite" type="file" value="../art/sprites/coconuts.png"/>
    </properties>
   </object>
-  <object id="344" name="R" type="BasicNPC" gid="2374" x="2336" y="3552" width="64" height="96">
+  <object id="345" name="Inspect7" type="BasicNPC" gid="37" x="2592" y="2080" width="32" height="64">
+   <properties>
+    <property name="disappearOnFlag" type="bool" value="true"/>
+    <property name="ghost" type="bool" value="true"/>
+    <property name="item" type="file" value="../data/accessories/DogTag.lua"/>
+    <property name="onInteract">local BlockPlayer = require &quot;actions/BlockPlayer&quot;
+local MessageBox = require &quot;actions/MessageBox&quot;
+local Spawn = require &quot;actions/Spawn&quot;
+local DialogueChoice = require &quot;actions/DialogueChoice&quot;
+local Do = require &quot;actions/Do&quot;
+
+return function(self)
+    return BlockPlayer {
+        Do(function() self.scene.player.state = &quot;idleup&quot; end),
+        MessageBox{message=&quot;Sonic: I thought I saw something...&quot;},
+        DialogueChoice(
+            &quot;Investigate?&quot;,
+            {
+                {&quot;Yes&quot;,
+                    function(menu)
+                        menu:close()
+                        local item = require(self.object.properties.item:sub(4, -5))
+                        GameState:grantItem(item, 1)
+                        self.scene:run(Spawn(BlockPlayer{
+                            MessageBox{message=&quot;Found a {h &quot;..(item.name)..&quot;}!&quot;, sfx=&quot;levelup&quot;},
+                            Do(function() self:permanentRemove() end)
+                        }))
+                    end},
+                {&quot;No&quot;,
+                    function(menu)
+                        menu:close()
+                    end}
+            }
+        )
+    }
+end</property>
+    <property name="sprite" type="file" value="../art/sprites/sparkle.png"/>
+   </properties>
+  </object>
+  <object id="347" name="Cheetah2" type="BasicNPC" gid="2374" x="2304" y="4128" width="64" height="96">
    <properties>
     <property name="align" value="bottom_center"/>
     <property name="alignOffsetY" type="float" value="-32"/>
-    <property name="defaultAnim" value="idledown"/>
+    <property name="defaultAnim" value="idleup"/>
+    <property name="ghost" type="bool" value="true"/>
     <property name="hidden" type="bool" value="true"/>
-    <property name="sprite" type="file" value="../art/sprites/r.png"/>
+    <property name="ignoreMapCollision" type="bool" value="true"/>
+    <property name="sprite" type="file" value="../art/sprites/cheeta.png"/>
    </properties>
   </object>
  </objectgroup>

@@ -5,7 +5,7 @@ return {
 	desc = "Increases movement speed",
 	type = ItemType.Legs,
 	color = {50,50,50,255},
-	usableBy = {"sally", "antoine", "rotor", "logan"},
+	usableBy = {"sally", "sally_tired", "antoine", "rotor", "logan"},
 	stats = {
 		defense = 1
 	},
