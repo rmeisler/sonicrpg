@@ -72,5 +72,13 @@ return {
             frames = {{2,0},{2,1}},
 			speed = 0.02
         },
+		hack = {
+            frames = {{3,0},{0,5}},
+			speed = 0.3
+        },
+		vomit = {
+            frames = {{3,0},{4,0},{4,1}},
+			speed = 0.1
+        },
     }
 }

@@ -38,7 +38,7 @@ function CreditsSplashScene:onEnter()
 	-- Setup music
 	self.audio:registerAs("music", "sonicrpglogo", love.audio.newSource("audio/music/credits.ogg", "static"))
 	self.audio:registerAs("music", "credits", love.audio.newSource("audio/music/credits.ogg", "static"))
-	self.audio:registerAs("music", "ffta_sonicgenesis", love.audio.newSource("audio/music/ffta_sonicgenesis.ogg", "static"))
+	self.audio:registerAs("music", "sonicinspired", love.audio.newSource("audio/music/sonicinspired.ogg", "static"))
 	
 	self.bgColor = {0,0,0,255}
 	self.logoColor = {255,255,255,0}
@@ -81,7 +81,7 @@ function CreditsSplashScene:onEnter()
 		
 		Spawn(Serial {
 			Wait(6),
-			PlayAudio("music", "ffta_sonicgenesis", 1.0)
+			PlayAudio("music", "sonicinspired", 1.0, true, true),
 		}),
 
 		Parallel {
@@ -127,7 +127,7 @@ Jesse Rose/GreenCauldron08
 AmeixaRoxa
 Asher L.
 Diego Leal E (Robotnik Boss Theme)
-Julia Jayhan Handschin (Ep 6 Credits Theme)
+Julia Jayhan Handschin (Fastest Thing Alive Cover)
 Ilya Rappu/PicnikSonik
 F0XShadow
 Michael Tavera
@@ -264,8 +264,8 @@ Ilya Rappu/PicnikSonik
 
 
 
-       Part 2 coming January 2027...
-
+     This episode is dedicated to everyone
+  who is still out there making art without AI!
 	
 	
 	
@@ -294,7 +294,7 @@ Ilya Rappu/PicnikSonik
 		false
 	)
 	return Serial {
-		Ease(text.transform, "y", -4200, 0.01, "linear"),
+		Ease(text.transform, "y", -4600, 0.01, "linear"),
 		Do(function()
 			print("done")
 		end)

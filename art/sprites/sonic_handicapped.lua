@@ -43,6 +43,10 @@ return {
 		laugh = {
 			frames = {{9,5}}
 		},
+		laugh2 = {
+			frames = {{6,3},{7,3}},
+			speed = 0.2
+		},
 		legpain1 = {
 			frames = {{2,5}}
 		},
@@ -128,6 +132,13 @@ return {
 			speed = 0.2
 		},
 		
+		idlerightsmile = {
+            frames = {{10,0}}
+        },
+		idleleftsmile = {
+			frames = {{10,1}}
+		},
+		
 		smileright = {
             frames = {{7,0}}
         },
@@ -142,6 +153,9 @@ return {
 		},
 		worriedlookright = {
             frames = {{5,3}}
+        },
+		worriedlookleft = {
+            frames = {{9,2}}
         },
 		
 		worriedlookupright = {

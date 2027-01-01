@@ -8,7 +8,7 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 64,
+  nextobjectid = 72,
   properties = {
     ["ignorenight"] = true,
     ["onload"] = "actions/sallyhut_scrapheap.lua",
@@ -339,7 +339,8 @@ return {
           properties = {
             ["align"] = "bottom_left",
             ["alignOffsetY"] = -32,
-            ["defaultAnim"] = "idleleft",
+            ["defaultAnim"] = "idleup",
+            ["ignoreMapCollision"] = true,
             ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    if self.scene.objectLookup.Sally.state == NPC.STATE_TOUCHING then\n        return Action()\n    end\n\n    local lastState = self.scene.player.state\n    return BlockPlayer {\n        Animate(self.sprite, \"pose\"),\n        self:hop(),\n        MessageBox{message=\"Breezie: I'm helping!\"},\n        Animate(self.sprite, \"idleleft\"),\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
             ["sprite"] = "../art/sprites/breezie.png"
           }
@@ -459,6 +460,166 @@ return {
           visible = true,
           properties = {
             ["ghost"] = true
+          }
+        },
+        {
+          id = 64,
+          name = "Scratch",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = 288,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/scratch.png"
+          }
+        },
+        {
+          id = 65,
+          name = "Grounder",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 416,
+          y = 320,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/grounder.png"
+          }
+        },
+        {
+          id = 66,
+          name = "Coconuts",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 448,
+          y = 352,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/coconuts.png"
+          }
+        },
+        {
+          id = 67,
+          name = "B",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = 384,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/b.png"
+          }
+        },
+        {
+          id = 68,
+          name = "R",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 384,
+          y = 416,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/r.png"
+          }
+        },
+        {
+          id = 69,
+          name = "Sonic2",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 416,
+          y = 448,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleleft",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/sonic_handicapped.png"
+          }
+        },
+        {
+          id = 70,
+          name = "Cheetah",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 192,
+          y = 448,
+          width = 160,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idleup",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/cheeta.png"
+          }
+        },
+        {
+          id = 71,
+          name = "PowerRing",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 352,
+          y = 480,
+          width = 32,
+          height = 32,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "idle",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/powerring.png"
           }
         }
       }

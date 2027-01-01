@@ -148,7 +148,7 @@ return {
 	{
         type = "map",
         file = "maps/robot_wasteland8.lua",
-		primary = true -- testing
+		--primary = true -- testing
     },
 	{
         type = "map",
@@ -807,6 +807,11 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/sonictheme2.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
 		file = "audio/music/sonictheme3.ogg",
 		category = "music"
 	},
@@ -859,12 +864,33 @@ return {
 	},
 	{
 		type = "sound",
+		file = "audio/music/sonicinspired.ogg",
+		category = "music",
+		looping = true
+	},
+	{
+		type = "sound",
 		file = "audio/music/tumbling.ogg",
 		category = "music"
 	},
 	{
 		type = "sound",
 		file = "audio/music/robotwasteland.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/youareready.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/sonictheend1.ogg",
+		category = "music"
+	},
+	{
+		type = "sound",
+		file = "audio/music/sonictheend2.ogg",
 		category = "music"
 	},
 	{
