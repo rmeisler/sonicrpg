@@ -9,7 +9,7 @@ return {
             frames = {{0,0}}
         },
 		idleup = {
-            frames = {{0,0}}
+            frames = {{5,0}}
         },
 		idleleft = {
             frames = {{2,0}}
@@ -21,7 +21,7 @@ return {
             frames = {{0,0}}
         },
 		walkup = {
-            frames = {{0,0}}
+            frames = {{5,0}}
         },
 		walkleft = {
             frames = {{0,0}}
@@ -32,5 +32,17 @@ return {
 		pose = {
             frames = {{1,0}}
         },
+		lookdownleft = {
+			frames = {{7,0}}
+		},
+		crydown = {
+			frames = {{4,0}}
+		},
+		surprisedown = {
+			frames = {{6,0}}
+		},
+		sadleft = {
+			frames = {{8,0}}
+		},
     }
 }

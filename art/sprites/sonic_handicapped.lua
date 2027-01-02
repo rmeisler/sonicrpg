@@ -138,6 +138,12 @@ return {
 		idleleftsmile = {
 			frames = {{10,1}}
 		},
+		crouch_wonder = {
+			frames = {{10,5}}
+		},
+		use_ring = {
+			frames = {{10,4}}
+		},
 		
 		smileright = {
             frames = {{7,0}}

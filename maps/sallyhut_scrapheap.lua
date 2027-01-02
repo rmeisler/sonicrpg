@@ -8,7 +8,7 @@ return {
   height = 20,
   tilewidth = 32,
   tileheight = 32,
-  nextobjectid = 72,
+  nextobjectid = 73,
   properties = {
     ["ignorenight"] = true,
     ["onload"] = "actions/sallyhut_scrapheap.lua",
@@ -339,7 +339,7 @@ return {
           properties = {
             ["align"] = "bottom_left",
             ["alignOffsetY"] = -32,
-            ["defaultAnim"] = "idleup",
+            ["defaultAnim"] = "idledown",
             ["ignoreMapCollision"] = true,
             ["onInteract"] = "local Serial = require \"actions/Serial\"\nlocal Do = require \"actions/Do\"\nlocal MessageBox = require \"actions/MessageBox\"\nlocal Menu = require \"actions/Menu\"\nlocal BlockPlayer = require \"actions/BlockPlayer\"\nlocal PlayAudio = require \"actions/PlayAudio\"\nlocal Wait = require \"actions/Wait\"\nlocal Ease = require \"actions/Ease\"\nlocal Parallel = require \"actions/Parallel\"\nlocal Animate = require \"actions/Animate\"\nlocal Action = require \"actions/Action\"\nlocal AudioFade = require \"actions/AudioFade\"\nlocal DialogueChoice = require \"actions/DialogueChoice\"\n\nlocal Transform = require \"util/Transform\"\nlocal Layout = require \"util/Layout\"\n\nlocal NPC = require \"object/NPC\"\n\nreturn function(self)\n    if self.scene.objectLookup.Sally.state == NPC.STATE_TOUCHING then\n        return Action()\n    end\n\n    local lastState = self.scene.player.state\n    return BlockPlayer {\n        Animate(self.sprite, \"pose\"),\n        self:hop(),\n        MessageBox{message=\"Breezie: I'm helping!\"},\n        Animate(self.sprite, \"idleleft\"),\n        Do(function()\n            self.scene.player.state = lastState\n            self:refreshKeyHint()\n        end)\n    }\nend",
             ["sprite"] = "../art/sprites/breezie.png"
@@ -620,6 +620,26 @@ return {
             ["hidden"] = true,
             ["nocollision"] = true,
             ["sprite"] = "../art/sprites/powerring.png"
+          }
+        },
+        {
+          id = 72,
+          name = "Sonic3",
+          type = "BasicNPC",
+          shape = "rectangle",
+          x = 416,
+          y = 448,
+          width = 64,
+          height = 96,
+          rotation = 0,
+          gid = 6839,
+          visible = true,
+          properties = {
+            ["align"] = "bottom_left",
+            ["defaultAnim"] = "liftring_idle",
+            ["hidden"] = true,
+            ["nocollision"] = true,
+            ["sprite"] = "../art/sprites/sonicbattle.png"
           }
         }
       }
