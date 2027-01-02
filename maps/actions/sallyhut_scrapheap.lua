@@ -319,28 +319,63 @@ if not scene.updateHookAdded then
 					PlayAudio("music", "sonictheme2", 0.7, true),
 					Animate(scene.objectLookup.Sonic3.sprite, "liftring"),
 					Wait(1),
+					Do(function()
+						local powerring = scene.objectLookup.PowerRing
+						powerring.hidden = false
+						powerring.x = scene.objectLookup.Sonic3.x - powerring.sprite.w - 40
+						powerring.y = scene.objectLookup.Sonic3.y - powerring.sprite.h - 12
+					end),
 					Animate(scene.objectLookup.Sonic3.sprite, "ring_chargerun1"),
 					PlayAudio("sfx", "sonicrun", 1, true),
 					Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_chargerun2") end),
 					Wait(3),
 					Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_runleft") end),
 					Parallel {
+						Do(function()
+							local powerring = scene.objectLookup.PowerRing
+							powerring.x = scene.objectLookup.Sonic3.x - powerring.sprite.w - 40
+							powerring.y = scene.objectLookup.Sonic3.y - 32 + powerring.sprite.h
+						end),
 						Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x - 6*32 end, 6),
 						Ease(scene.objectLookup.Sonic3, "y", function() return scene.objectLookup.Sonic3.y + 32 end, 8)
 					},
 					PlayAudio("sfx", "sonicrunturn", 1, true, false, nil, true),
 					Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_runright") end),
-					Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x + 10*32 end, 7),
+					Parallel {
+						Do(function()
+							local powerring = scene.objectLookup.PowerRing
+							powerring.x = scene.objectLookup.Sonic3.x + 90
+							powerring.y = scene.objectLookup.Sonic3.y - 32 + powerring.sprite.h
+						end),
+						Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x + 10*32 end, 7)
+					},
 					Repeat(Serial {
 						PlayAudio("sfx", "sonicrunturn", 1, true, false, nil, true),
 						Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_runleft") end),
-						Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x - 10*32 end, 7),
+						Parallel {
+							Do(function()
+								local powerring = scene.objectLookup.PowerRing
+								powerring.x = scene.objectLookup.Sonic3.x - powerring.sprite.w - 40
+								powerring.y = scene.objectLookup.Sonic3.y - 32 + powerring.sprite.h
+							end),
+							Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x - 10*32 end, 7)
+						},
 						PlayAudio("sfx", "sonicrunturn", 1, true, false, nil, true),
 						Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_runright") end),
-						Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x + 10*32 end, 7)
+						Parallel {
+							Do(function()
+								local powerring = scene.objectLookup.PowerRing
+								powerring.x = scene.objectLookup.Sonic3.x + 90
+								powerring.y = scene.objectLookup.Sonic3.y - 32 + powerring.sprite.h
+							end),
+							Ease(scene.objectLookup.Sonic3, "x", function() return scene.objectLookup.Sonic3.x + 10*32 end, 7)
+						}
 					}, 16),
 					PlayAudio("sfx", "sonicrunturn", 1, true, false, nil, true),
-					Do(function() scene.objectLookup.Sonic3.sprite:setAnimation("ring_runleft") end),
+					Do(function()
+						scene.objectLookup.Sonic3.sprite:setAnimation("ring_runleft")
+						scene.objectLookup.PowerRing.hidden = true
+					end),
 					Parallel {
 						Ease(scene.objectLookup.Sonic3, "x", scene.objectLookup.Sonic3.x, 4),
 						Ease(scene.objectLookup.Sonic3, "y", scene.objectLookup.Sonic3.y, 6)

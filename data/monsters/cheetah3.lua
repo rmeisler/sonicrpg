@@ -201,33 +201,8 @@ return {
 			return Serial {
 				Wait(1),
 				PlayAudio("sfx", "cheetabreathe", 1, true),
-				Animate(target.sprite, "worried1"),
-				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
-				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
 				Wait(1),
-				MessageBox{message="Sonic: Come on hedgehog{p60}, you're just gettin' scared over nothin'!"},
-				Animate(target.sprite, "worried2"),
-				Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
-				Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-				MessageBox{message="Sonic: Look at it. {p80}Nothing special about it..."},
-				Animate(target.sprite, "smileleft"),
-				MessageBox{message="Sonic: It's just another bot... {p60}*deep breath* {p80}just another bot..."},
-				Animate(target.sprite, "idle"),
-			}
-		elseif self.turn == 1 then
-			self.turn = self.turn + 1
-			return Serial {
-				PlayAudio("sfx", "cheetabreathe", 1, true),
-				Parallel {
-					Telegraph(self, "Cheetah stares at Sonic...{p80}", {500,500,500,50}, 2),
-					Serial {
-						Animate(target.sprite, "worried1"),
-						Ease(target.sprite.transform, "y", target.sprite.transform.y - 50, 8, "linear"),
-						Ease(target.sprite.transform, "y", target.sprite.transform.y, 8, "linear"),
-						Wait(3.5),
-						Animate(target.sprite, "idle")
-					}
-				}
+				MessageBox{message="Sonic: Let's go cat bot! {p80}You and me, right now!"}
 			}
 		elseif self.phase == "standard" then
 			local sonicXForm = self.scene.partyByName[GameState.leader].sprite.transform
@@ -479,36 +454,6 @@ return {
 											Wait(2),
 											PlayAudio("sfx", "cheetabreathe", 1, true),
 											Wait(2),
-											IfElse(
-												function() return GameState:isEquipped("sonic_handicapped", ItemType.Accessory, "Dog Tag") end,
-												-- If Muttski flag, he shows up to defend Sonic. Cheetah looks confused, decides to disengage. Muttski leaves
-												--     Trio shows up, first Scratch, then Grounder, then Coconuts on opponent side. Coconuts picks up Sonic and jumps away
-												Serial {
-													Ease(self.muttski.transform, "x", function() return target.sprite.transform.x - 60 end, 3),
-													Wait(1),
-													PlayAudio("sfx", "cheetabreathe", 1, true),
-													Wait(1),
-													Ease(self.sprite.transform, "x", -100, 1),
-													Telegraph(target, self.name.." disengaged.", {255,255,255,50}, 1),
-													Wait(1),
-													Do(function() self.muttski:setAnimation("happy") end),
-													Wait(1),
-													Ease(self.muttski.transform, "x", function() return target.sprite.transform.x + 150 end, 3)
-												},
-												-- If no flag, suddenly a cage falls over Cheetah. Cheetah looks confused. Grounder shows up, then Scratch, then Coconuts
-												--     Coconuts picks up Sonic and jumps away
-												Serial {
-													Parallel {
-														Ease(self.cageFront.transform, "y", function() return self.sprite.transform.y - 175 end, 8),
-														Ease(self.cageBack.transform, "y", function() return self.sprite.transform.y - 175 end, 8)
-													},
-													PlayAudio("sfx", "explosion", 1, true),
-													self.scene:screenShake(20, 40),
-													Wait(1),
-													PlayAudio("sfx", "cheetabreathe", 1, true),
-													Wait(1)
-												}
-											),
 
 											PlayAudio("music", "dumbbots", 1, true, true),
 											Wait(1),

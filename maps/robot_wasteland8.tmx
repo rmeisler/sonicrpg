@@ -3657,7 +3657,7 @@ return function(self)
         MessageBox{message=&quot;Sally: Just let me say this, Sonic.&quot;, textSpeed=3},
         Wait(1),
         Do(function() self.scene.player.state = &quot;idleup&quot; end),
-        MessageBox{message=&quot;Sally: I know you can't remember any of this, but... {p40}I didn't keep my promise to you. {p40}I kept putting the mission above everything else{p40}, including bringing your family to Knothole.&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sally: I know you can't remember any of this, but... {p40}I didn't keep my promise to you. {p40}I kept putting the mission above everything else{p60}, including bringing your family to Knothole.&quot;, textSpeed=3},
         Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
         MessageBox{message=&quot;Sally: The truth is{p60}, I was being selfish. {p80}I wasn't thinking about what might happen to them, and that ended up costing you so much... {p100} I'm so sorry, B.&quot;},
         Wait(2),
@@ -3678,7 +3678,7 @@ return function(self)
                 MessageBox{message=&quot;Sally: B! {p80}Are you ok?!&quot;}
             }
         },
-        MessageBox{message=&quot;B: It's the signal... {p40}it's meant for me. {p40}I followed it here.&quot;, textSpeed=3},
+        MessageBox{message=&quot;B: It's the signal... {p40}it's meant for me.{p40}\nI followed it here.&quot;, textSpeed=3},
         MessageBox{message=&quot;Sally: Signal? {p80}What kind of signal would be meant for you?&quot;},
         PlayAudio(&quot;sfx&quot;, &quot;openchasm&quot;, 1, true),
         Ease(rHideLayer, &quot;offsety&quot;, -8*32, 1),
@@ -3708,7 +3708,7 @@ return function(self)
         Do(function() self.scene.objectLookup.R.sprite:setAnimation(&quot;walkdown&quot;) end),
         Ease(self.scene.objectLookup.R, &quot;y&quot;, self.scene.objectLookup.B.y, 2, &quot;linear&quot;),
         Parallel {
-            Animate(self.scene.objectLookup.Sonic.sprite, &quot;idleright&quot;),
+            Animate(self.scene.objectLookup.Sonic.sprite, &quot;smileright&quot;),
             Animate(self.scene.objectLookup.Scratch.sprite, &quot;idleright&quot;),
             Animate(self.scene.objectLookup.Grounder.sprite, &quot;idleleft&quot;),
             Animate(self.scene.objectLookup.Coconuts.sprite, &quot;idleleft&quot;)
@@ -3755,7 +3755,6 @@ return function(self)
         Animate(self.scene.objectLookup.B.sprite, &quot;pose&quot;),
         self.scene.objectLookup.B:hop(),
         MessageBox{message=&quot;B: T-They weren't scrapped! {p80}So there's still hope...&quot;},
-        AudioFade(&quot;music&quot;, 1, 0, 0.5),
         MessageBox{message=&quot;Sally: B...{p40} I--&quot;, textSpeed=3},
         Animate(self.scene.objectLookup.B.sprite, &quot;idleup&quot;),
         Wait(1),
@@ -3765,6 +3764,7 @@ return function(self)
         MessageBox{message=&quot;B: But I prefer to go by \&quot;Ben\&quot;.&quot;},
         self.scene.player:hop(),
         MessageBox{message=&quot;Sally: You remember your name?!&quot;},
+        AudioFade(&quot;music&quot;, 1, 0, 0.5),
         Animate(self.scene.objectLookup.B.sprite, &quot;pose&quot;),
         Wait(1),
         PlayAudio(&quot;music&quot;, &quot;btriumphant&quot;, 1, true),
@@ -3786,12 +3786,12 @@ return function(self)
         MessageBox{message=&quot;B: Sally, we've been down here much too long{p80}-- we have to get back to Knothole{p80}, we have to get back home.&quot;},
         Wait(1),
         Do(function() self.scene.player.state = &quot;worriedleft&quot; end),
-        MessageBox{message=&quot;Sally: I-I know, I'm just not sure we can, Ben... {p40}I've just tried and failed so many times...&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sally: I-I know, I'm just not sure we can, Ben...{p40}\nI've just tried and failed so many times...&quot;, textSpeed=3},
         Wait(1),
-        MessageBox{message=&quot;Ben: You don't have to do it all on your own, Sally... {p40}let's try again{p40}, together.&quot;, textSpeed=3},
+        MessageBox{message=&quot;Ben: You don't have to do it all on your own, Sally... {p40}we'll try again{p60}, together.&quot;, textSpeed=3},
         Wait(1),
         Do(function() self.scene.player.state = &quot;thinking&quot; end),
-        MessageBox{message=&quot;Sally: T-Together.&quot;, textSpeed=3},
+        MessageBox{message=&quot;Sally: T-Together.&quot;, textSpeed=2},
         AudioFade(&quot;music&quot;, 1, 0, 0.5),
         PlayAudio(&quot;sfx&quot;, &quot;cheetarun&quot;, 1, true),
         Do(function()
@@ -3830,9 +3830,9 @@ return function(self)
         Ease(self.scene.objectLookup.Sonic, &quot;y&quot;, function() return self.scene.objectLookup.Sonic.y + 20 end, 2, &quot;linear&quot;),
         Animate(self.scene.objectLookup.Sonic.sprite, &quot;idledown&quot;),
         MessageBox{message=&quot;Sonic: It's too fast for any of you to fight...&quot;, textSpeed=3},
-        MessageBox{message=&quot;Sally: What are you saying?&quot;},
+        MessageBox{message=&quot;Sally: What are you saying!?&quot;},
         MessageBox{message=&quot;Sonic: It only wants me...&quot;, textSpeed=3},
-        MessageBox{message=&quot;Sonic: Sal, take R and B and get out of here! {p80}I can't do much, but I can at least buy you some time!&quot;},
+        MessageBox{message=&quot;Sonic: Sal, take R and B and get out of here!{p80}\nI can't do much, but I can at least buy you some time!&quot;},
         Do(function()
             GameState:addBackToParty(&quot;sonic_handicapped&quot;)
             GameState:removeFromParty(&quot;sally_tired&quot;)
